@@ -19,7 +19,7 @@ As a staff member, I want to view available classrooms and reserve one with a si
 **Maintain Classroom - Priority 4 - Deadline:** \
 As a registrar, I want to maintain classroom and time slot information while having the ability to handle escalations and view booking statistics, so that I can ensure the scheduling system operates smoothly and address any conflicts or issues that arise.
 
-**Prevent Double Booking - Priority 3 - Deadline:** \ 
+**Prevent Double Booking - Priority 3 - Deadline:** \
 As any user making concurrent bookings, I want the system to prevent double bookings by allowing only one successful reservation per time slot, so that I receive immediate feedback on booking success or failure without conflicts arising later.
 
 **Cancel Booking - Priority 2  - Deadline:** \
@@ -31,13 +31,13 @@ As any user of the system, I want all booking operations and queries to respond 
 **Get System Overview - Priority 5 - Deadline:** \
 As an admin, I want to view a list of all current bookings across all classrooms and time slots, so that I can get an overview of system usage without needing to modify or interfere with individual reservations.
 
-**View Booking History - Priority 4  - Deadline:** \ 
+**View Booking History - Priority 4  - Deadline:** \
 As a staff member, I want to view my complete booking history, so that I can track my past reservations and better plan future classroom needs.
 
 **Manage Accounts - Priority 5 - Deadline:** \
 As a registrar, I want to manually release bookings or block abusive accounts when necessary, so that I can handle escalations and maintain fair access to classroom resources.
 
-**View Booking Logs - Priority 5 - Deadline:** \ 
+**View Booking Logs - Priority 5 - Deadline:** \
 As a registrar, I want to view detailed statistics and logs of all booking activities, so that I can analyze usage patterns and optimize classroom allocation.
 
 **Sign In - Priority 1 - Deadline:** \
