@@ -13,7 +13,7 @@ The project team is split into three developers and a project manager. Each deve
 ## User Stories
 Constructing user stories provides a way to identify product requirements that most pertain to real-world users. These user stories are reflected in the team’s GitLab issues. User stories were drafted using AI; see Prompt 1.2 in `prompts.md`.
 
-**Reserve Classroom - Priority: 2 - Deadline: ASRs: Usability, Performance, Reliability ADRs: [ADR1](docs/decisions/ADR1-Frontend.md), [ADR2](docs/decisions/ADR2-Backend.md), [ADR3](docs/decisions/ADR3-DBMS.md) ** \
+**Reserve Classroom - Priority: 2 - Deadline: ASRs: Usability, Performance, Reliability ADRs: [ADR1](docs/decisions/ADR1-Frontend.md), [ADR2](docs/decisions/ADR2-Backend.md), [ADR3](docs/decisions/ADR3-DBMS.md)** \
 As a staff member, I want to view available classrooms and reserve one with a single click, so that I can quickly secure a room for my class without navigating through complex booking processes.
 
 **Maintain Classroom - Priority 4 - Deadline:  ASRs: Security, Maintainabilty, Usability ADRs: [ADR1](docs/decisions/ADR1-Frontend.md), [ADR2](docs/decisions/ADR2-Backend.md), [ADR3](docs/decisions/ADR3-DBMS.md)** \
