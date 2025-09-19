@@ -137,20 +137,20 @@ The scenarios then construct a Quality Attribute Utility Tree
 ## Milestones and Deliverables
 We will have two development deliverables as per [[1]](#ref1). At this stage it is too early to identify what goals we will set for Cycle 2 as it follows from what we achieve in Cycle 1. Cycle 1 dedicates time to developing a prototype.
 
-### Milestone 1 - Monorepo Initialization
+### Milestone 1 - Monorepo Initialization - [(Link to Milestone 1)](https://gitlab.csc.uvic.ca/courses/2025091/SENG350_COSI/teams/group_7_proj/-/milestones/2#tab-issues)
 This milestone is fulfilled by setting up our project structure for the prototype, including: frontend, backend, and database folders; git pre-commit hooks; linters; static analysis tools.
 
-### Milestone 2 - Building the scaffolding
+### Milestone 2 - Building the scaffolding - [(Link to Milestone 2)](https://gitlab.csc.uvic.ca/courses/2025091/SENG350_COSI/teams/group_7_proj/-/milestones/3#tab-issues)
 Once the project structure is setup per Miletone 1, we will begin to flesh out scaffolding code for each software layer.
 
 Frontend: initialize a React project and a frontend server.\
 Backend: initialize a NestJS project and create empty API endpoints for frontend.\
 Data: create a Postgres server, prototype database schema, and interface the dbms with the Backend.
 
-### Milestone 3 - Minimum Viable Product
+### Milestone 3 - Minimum Viable Product - [(Link to Milestone 3)](https://gitlab.csc.uvic.ca/courses/2025091/SENG350_COSI/teams/group_7_proj/-/milestones/4#tab-issues)
 At this stage, the product will satisfy the functional requirements mandated in [[2]](#ref2) and in the section [functional requirements](#functional-requirements).
 
-### Milestone 4 - Release
+### Milestone 4 - Release - [(Link to Milestone 4)](https://gitlab.csc.uvic.ca/courses/2025091/SENG350_COSI/teams/group_7_proj/-/milestones/5#tab-issues)
 Now we will complete the remaining sister deliverables; namely:
 - Docker container of application
 - User Manual
