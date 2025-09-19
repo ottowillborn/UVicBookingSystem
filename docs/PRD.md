@@ -46,7 +46,7 @@ As any user, I want to sign in securely using JWT or Auth.js authentication, so 
 **Document API - Priority 1 - Deadline: ASRs: Maintainabilty, Interoperability ADRs: [ADR2](docs/decisions/ADR2-Backend.md)** \
 As a developer/administrator, I want comprehensive API documentation through Swagger or equivalent tools, so that I can understand and integrate with the system's endpoints effectively.
 
-**Configure Docker - Priority 1 - Deadline: ASRs: Maintainabilty, Porability, Reliability ADRs: ** \
+**Configure Docker - Priority 1 - Deadline: ASRs: Maintainabilty, Porability, Reliability ADRs:** \
 As a system operator, I want to deploy and run the entire application using a single `docker compose` command, so that I can easily set up the system in any environment without complex configuration.
 
 **Handle Booking Conflicts - Priority 2 - Deadline: ASRs: Reliability, Usability, Performance ADRs: [ADR1](docs/decisions/ADR1-Frontend.md), [ADR2](docs/decisions/ADR2-Backend.md)** \
