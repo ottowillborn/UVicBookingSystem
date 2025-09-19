@@ -35,13 +35,11 @@ E.g. Given there are 100 users presently using a system,  reserve timeslot reque
 ## Test Structure
 Keep a separate folder that contains all testing scripts. This folder will be split up into subfolders for unit, integration, and performance tests. Unit tests should be updated every time new functionality is added and will be run any time new code is merged as part of the CI pipeline along with integration tests. Performance tests should be run weekly to make sure that the system is performing optimally.
 
-
-
-Scenario 1: Staff can view available classrooms and reserve with one click (H)
-Scenario 2: Only one successful booking per classroom/time slot (H)
-Scenario 3: Queries and operations respond <2s, avg ~0.5s (M)
-Scenario 4: Different user types with tailored privileges (M)
-Scenario 5: Cancellation frees up the booked room (M)
+- Scenario 1: Staff can view available classrooms and reserve with one click (H)
+- Scenario 2: Only one successful booking per classroom/time slot (H)
+- Scenario 3: Queries and operations respond <2s, avg ~0.5s (M)
+- Scenario 4: Different user types with tailored privileges (M)
+- Scenario 5: Cancellation frees up the booked room (M)
 
 
 

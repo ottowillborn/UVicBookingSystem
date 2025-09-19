@@ -40,7 +40,7 @@ Trade Off:
 | Scalability | SQLite | Zero configuration, embedded database, perfect for small applications | Single-user write access, no network access, limited concurrent performance |
 | Reliability | PostgreSQL | ACID compliance, robust transaction handling, proven reliability, backup/recovery tools | ACID compliance, robust transaction handling, proven reliability, backup/recovery tools |
 | Reliability | SQLite |  File-based, simple backup (copy file), fewer failure points | Limited transaction isolation, potential corruption with concurrent access |
-| Maintainability  | Industry standard, extensive tooling, team familiarity, rich ecosystem | Additional infrastructure to manage, more complex deployment |
+| Maintainability | PostgreSQL | Industry standard, extensive tooling, team familiarity, rich ecosystem | Additional infrastructure to manage, more complex deployment |
 | Maintainability  | SQLite | No server maintenance, simple deployment, embedded with application | Limited tooling, database administration through application code | 
 
 
