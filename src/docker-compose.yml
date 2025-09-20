@@ -1,0 +1,9 @@
+version: '3.8'
+services:
+  db:
+    build: 
+      context: ./db
+      dockerfile: dockerfile
+    ports:
+      - "5432:5432" # docker doesn't automatically cascade ports to the native machine
+    

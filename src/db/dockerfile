@@ -2,6 +2,8 @@ FROM postgres:latest
 
 ENV POSTGRES_DB=bookings
 ENV POSTGRES_USER=dev
+
+# change in prod... store password in git untracked file and pass env var using `-e`
 ENV POSTGRES_PASSWORD=dev
 
 COPY schema.sql /docker-entrypoint-initdb.d/
