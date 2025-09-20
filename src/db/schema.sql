@@ -4,11 +4,11 @@ CREATE TABLE IF NOT EXISTS rooms (
     url TEXT
 );
 
-CREATE TYPE RECORDING_CAPABILITY AS ENUM {
-    "none",
-    "normal",
-    "enhanced"
-};
+CREATE TYPE RECORDING_CAPABILITY AS ENUM (
+    'none',
+    'normal',
+    'enhanced'
+);
 
 CREATE TABLE IF NOT EXISTS av_equipment (
     room TEXT PRIMARY KEY REFERENCES rooms(room) ON DELETE CASCADE,
@@ -27,11 +27,11 @@ CREATE TABLE IF NOT EXISTS computer_interfaces (
     has_3_5_audio BOOLEAN
 )
 
-CREATE TYPE USER_PERMS AS ENUM {
-    "basic",
-    "registrar",
-    "admin"
-}
+CREATE TYPE USER_PERMS AS ENUM (
+    'basic',
+    'registrar',
+    'admin'
+)
 
 CREATE TABLE IF NOT EXISTS users (
     user_id id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
