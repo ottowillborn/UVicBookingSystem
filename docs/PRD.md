@@ -208,7 +208,7 @@ Data: create a Postgres server, prototype database schema, and interface the dbm
 ### Milestone 3 - Minimum Viable Product - [(Link to Milestone 3)](https://gitlab.csc.uvic.ca/courses/2025091/SENG350_COSI/teams/group_7_proj/-/milestones/4#tab-issues)  
 **Predicted Timeline:** Sep 25, 2025–Oct 4, 2025  
 
-At this stage, the product will satisfy the functional requirements mandated in [[2]](#ref2) and in the section [functional requirements](#functional-requirements).
+At this stage, the product will satisfy the functional requirements mandated in [[2](#ref2)] and in the section [functional requirements](#functional-requirements).
 
 ### Milestone 4 - Release - [(Link to Milestone 4)](https://gitlab.csc.uvic.ca/courses/2025091/SENG350_COSI/teams/group_7_proj/-/milestones/5#tab-issues)  
 **Predicted Timeline:** Oct 4, 2025–Oct 5, 2025  
