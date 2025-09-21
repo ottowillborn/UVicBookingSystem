@@ -12,7 +12,7 @@ The project team is split into three developers and a project manager. Each deve
 
 ## User Stories
 Constructing user stories provides a way to identify product requirements that most pertain to real-world users. These user stories are reflected in the team’s GitLab issues.
-User stories were drafted using the help of AI; see Prompt 1.2 in `prompts.md` but after analysis were altered to better fit the project.
+User stories were drafted using the help of AI; see Prompt 1.2 in `prompts.md` but after analysis, they were altered to better fit the project.
 
 - **Book Classroom**  
 **Priority:** High  
