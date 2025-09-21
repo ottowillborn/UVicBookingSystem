@@ -33,14 +33,24 @@ Latency
 E.g. Given there are 100 users presently using a system,  reserve timeslot requests will take no more than 2 seconds to respond with an average of 0.5 seconds.
 
 ## Test Structure
-Keep a separate folder that contains all testing scripts. This folder will be split up into subfolders for unit, integration, and performance tests. Unit tests should be updated every time new functionality is added and will be run any time new code is merged as part of the CI pipeline along with integration tests. Performance tests should be run weekly to make sure that the system is performing optimally.
+Keep a separate folder that contains all testing scripts. This folder will be split up into subfolders for unit, integration, and performance tests. Unit tests should be updated every time new functionality is added and will be run any time new code is merged as part of the CI pipeline along with integration tests. Performance tests should be run weekly to make sure that the system is performing optimally.  
 
-- Scenario 1: Staff can view available classrooms and reserve with one click (H)
-- Scenario 2: Only one successful booking per classroom/time slot (H)
-- Scenario 3: Queries and operations respond <2s, avg ~0.5s (M)
-- Scenario 4: Different user types with tailored privileges (M)
-- Scenario 5: Cancellation frees up the booked room (M)
+## Scenario Testing  
 
+### Scenario 1: Easy app startup with docker command (H)  
+This scenario will be validated once we can build (and continue to build) our application with  Docker commands such as “docker compose build” and “docker compose up”. We can also put our build commands and configurations into a build script.  
+
+### Scenario 2: Only one successful booking per classroom/time slot (H)  
+This scenario will be validated by running performance tests with Jmeter simulating multiple users trying to book for the same time slot and maintaining atomicity. That is, if the app is successful, after testing with multiple users trying to book the same room at the same time concurrently, there are no errors or double bookings.  
+
+### Scenario 3: Queries and operations respond <2s, avg ~0.5s (M)  
+This scenario will be validated by integration and performance tests. In an early stage, we can measure the response of time-sensitive operations and queries by using a timer such as performance.now() in TypeScript. At the performance stage we can check the response time of the actions taken by the virtual users.  
+
+### Scenario 4: Different user types with tailored privileges (M)  
+This scenario will be validated at each stage of testing. If the users can maintain their roles and privileges as expected, then this scenario has been successfully completed.  
+
+### Scenario 5: Cancellation frees up the booked room (M)  
+This scenario will be validated at each stage of testing. At the unit stage, the cancellation should free the booked room. At the integration stage, the freed room should update the UI to show that the room is now available. In the performance stage, users acting consecutively should be able to book (user 1), cancel (user 1), and book (user 2) the same room with no issue.  
 
 
 
