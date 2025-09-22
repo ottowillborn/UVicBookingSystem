@@ -50,6 +50,7 @@ CREATE TABLE users (
 
 CREATE EXTENSION btree_gist;
 
+-- See Prompt 2.1 in docs/prompts.md
 CREATE TABLE bookings (
     id SERIAL PRIMARY KEY,
     room_id INTEGER REFERENCES rooms(id) ON DELETE CASCADE,

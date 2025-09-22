@@ -1,7 +1,7 @@
 ## Prompt 1.1 with ChatGPT
 “If I give you an image of a utility tree and my 5 scenarios, can you generate a new utility tree similar to the one given along with explanations?”
 
-Which ultimately resulted in the following Mermaid code:
+### Response
 
 ```mmd
 graph TD
@@ -37,3 +37,31 @@ graph TD
 
 ## Prompt 1.2 with Claude AI
 “From this document, can you, in bullet point form, come up with 15 user stories for the functionality and quality requirements?”
+
+## Prompt 2.1 with Gemini
+"From this database schema used to schedule room bookings, how can I add a constraint so booking times for the same room cannot overlap"
+
+### Response:
+
+Enable the GIST Extension: First, you need to enable the btree_gist extension in your database. This extension provides the GiST (Generalized Search Tree) operator classes needed for the exclusion constraint. You only need to do this once.
+
+```sql
+CREATE EXTENSION btree_gist;
+```
+
+Modify the bookings table: Instead of the UNIQUE constraint, you'll add the EXCLUDE constraint. This constraint checks for overlaps between the time ranges (tstzrange) for a given room. The syntax USING GIST specifies the index type to use for this check. The WITH && operator checks for overlap.
+
+```sql
+CREATE TABLE bookings (
+    id SERIAL PRIMARY KEY,
+    room_id INTEGER REFERENCES rooms(id) ON DELETE CASCADE,
+    user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+    start_time TIMESTAMP NOT NULL,
+    end_time TIMESTAMP NOT NULL,
+    -- New exclusion constraint for no-overlap
+    EXCLUDE USING GIST (
+        room_id WITH =,
+        tsrange(start_time, end_time) WITH &&
+    )
+);
+```
