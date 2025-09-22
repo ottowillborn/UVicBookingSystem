@@ -1,4 +1,3 @@
-version: '3.8'
 services:
   db:
     build: 
@@ -6,4 +5,12 @@ services:
       dockerfile: dockerfile
     ports:
       - "5432:5432" # docker doesn't automatically cascade ports to the native machine
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - db
     
