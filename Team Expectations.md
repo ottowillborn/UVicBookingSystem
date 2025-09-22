@@ -27,5 +27,5 @@ source: R. M. Felder & R. Brent, Effective Teaching, North Carolina State Univer
 # Acknowledged
 
 * *Otto*
-* *team member 2*
+* *Markus*
 * ...
