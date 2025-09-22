@@ -6,20 +6,20 @@ CREATE TYPE ROOM_TYPE AS ENUM (
 
 CREATE TABLE rooms (
     id SERIAL PRIMARY KEY,
-    name VARCHAR(255) NOT NULL,
-    type ROOM_TYPE,
-    capacity INTEGER,
-    building VARCHAR(255),
-    url VARCHAR(255)
+    name TEXT NOT NULL,
+    type ROOM_TYPE NOT NULL,
+    capacity INTEGER NOT NULL,
+    building TEXT,
+    url TEXT
 );
 
-CREATE TABLE room_tech_equipment (
+CREATE TABLE room_tech (
     room_id INTEGER PRIMARY KEY REFERENCES rooms(id) ON DELETE CASCADE,
     num_projectors INTEGER DEFAULT 0,
     num_document_cameras INTEGER DEFAULT 0
 );
 
-CREATE TABLE room_audio_visual_features (
+CREATE TABLE room_av (
     room_id INTEGER PRIMARY KEY REFERENCES rooms(id) ON DELETE CASCADE,
     has_computer BOOLEAN DEFAULT FALSE,
     has_webcam BOOLEAN DEFAULT FALSE,
@@ -39,19 +39,25 @@ CREATE TABLE room_connector_types (
 
 CREATE TYPE USER_PERMS AS ENUM (
     'basic',
-    'registrar',
-    'admin'
+    'registrar'
 );
 
 CREATE TABLE users (
-    user_email PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
+    user_email TEXT UNIQUE NOT NULL,
     user_permission USER_PERMS NOT NULL
 );
 
+CREATE EXTENSION btree_gist;
+
 CREATE TABLE bookings (
+    id SERIAL PRIMARY KEY,
     room_id INTEGER REFERENCES rooms(id) ON DELETE CASCADE,
-    user_email TEXT REFERENCES users(user_email) ON DELETE CASCADE,
+    user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
     start_time TIMESTAMP NOT NULL,
     end_time TIMESTAMP NOT NULL,
-    PRIMARY KEY(room_id, user_id)
+    EXCLUDE USING GIST (
+        room_id WITH =,
+        tsrange(start_time, end_time) WITH &&
+    )
 );
