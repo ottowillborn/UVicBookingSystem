@@ -15,13 +15,17 @@ Note, however, that if you make the list fairly thorough without being unrealist
 ----
 source: R. M. Felder & R. Brent, Effective Teaching, North Carolina State University, 2000.
 
-# Team Expectations for Team ______________
+# Team Expectations for Team 7
 
-1. *your expectations go here*
-2.
+1. We will provide regular updates on progress and raise blockers/concerns using Discord and/or the weekly lab meetings.
+2. We will complete tasks on time, and if delays happen, they will be communicated early to allow for compensation.
+3. We will follow coding standards, write meaningful commit messages, and test our work before merging. Each member takes ownership of their contributions.
+4. We will actively participate in discussions, provide constructive feedback, and help others when possible to ensure team success.
+5. We will maintain a positive and respectful environment, valuing all contributions and resolving conflicts constructively.
+
 
 # Acknowledged
 
-* *team member 1*
+* *Otto*
 * *team member 2*
 * ...
