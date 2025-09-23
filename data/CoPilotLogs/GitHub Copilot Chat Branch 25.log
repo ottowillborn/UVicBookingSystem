@@ -83,3 +83,37 @@
 2025-09-23 09:31:25.684 [info] message 0 returned. finish reason: [stop]
 2025-09-23 09:31:25.685 [info] request done: requestId: [8efc6443-d501-4848-a3de-32572ea48faa] model deployment ID: []
 2025-09-23 09:31:25.686 [info] ccreq:00115ea3.copilotmd | success | gpt-4.1 | 2791ms | [panel/editAgent]
+2025-09-23 10:16:02.379 [info] Logged in as zakacat
+2025-09-23 10:16:02.921 [info] FetcherService: electron-fetch succeeded
+2025-09-23 10:16:03.002 [info] FetcherService: electron-fetch succeeded
+2025-09-23 10:16:03.003 [info] Got Copilot token for zakacat
+2025-09-23 10:16:03.036 [info] copilot token chat_enabled: true, sku: free_limited_copilot
+2025-09-23 10:16:03.371 [info] Fetched model metadata in 1031ms 0f60cd0c-c310-4172-a128-e4e887abea32
+2025-09-23 10:16:03.378 [info] ccreq:2c6e0936.copilotmd | markdown
+2025-09-23 10:16:03.700 [warning] Tool mcp_pylance_mcp_s_pylanceRunCodeSnippet failed validation: object has unsupported schema keyword 'minimum'
+2025-09-23 10:16:07.515 [info] message 0 returned. finish reason: [tool_calls]
+2025-09-23 10:16:07.515 [info] request done: requestId: [9c3a37f2-5b54-47d6-bd14-b32780443fa7] model deployment ID: []
+2025-09-23 10:16:07.518 [info] ccreq:990644b3.copilotmd | success | gpt-4.1 | 3818ms | [panel/editAgent]
+2025-09-23 10:16:09.603 [warning] Tool mcp_pylance_mcp_s_pylanceRunCodeSnippet failed validation: object has unsupported schema keyword 'minimum'
+2025-09-23 10:16:11.556 [info] message 0 returned. finish reason: [stop]
+2025-09-23 10:16:11.556 [info] request done: requestId: [9c3a37f2-5b54-47d6-bd14-b32780443fa7] model deployment ID: []
+2025-09-23 10:16:11.557 [info] ccreq:0dd03f6a.copilotmd | success | gpt-4.1 | 1955ms | [panel/editAgent]
+2025-09-23 10:16:45.956 [warning] Tool mcp_pylance_mcp_s_pylanceRunCodeSnippet failed validation: object has unsupported schema keyword 'minimum'
+2025-09-23 10:16:51.340 [info] message 0 returned. finish reason: [tool_calls]
+2025-09-23 10:16:51.340 [info] request done: requestId: [517081e1-fb52-4e60-8b1a-c34fc313d1bd] model deployment ID: []
+2025-09-23 10:16:51.341 [info] ccreq:26c318f0.copilotmd | success | gpt-4.1 | 5386ms | [panel/editAgent]
+2025-09-23 10:16:53.726 [info] message 0 returned. finish reason: [stop]
+2025-09-23 10:16:53.726 [info] request done: requestId: [41d182e5-5396-4039-8cce-a599442605bf] model deployment ID: []
+2025-09-23 10:16:53.729 [info] ccreq:c9857618.copilotmd | success | gpt-4o-mini | 2282ms | [healApplyPatch]
+2025-09-23 10:16:55.817 [warning] Tool mcp_pylance_mcp_s_pylanceRunCodeSnippet failed validation: object has unsupported schema keyword 'minimum'
+2025-09-23 10:16:57.285 [info] message 0 returned. finish reason: [tool_calls]
+2025-09-23 10:16:57.285 [info] request done: requestId: [517081e1-fb52-4e60-8b1a-c34fc313d1bd] model deployment ID: []
+2025-09-23 10:16:57.287 [info] ccreq:bf2d6da0.copilotmd | success | gpt-4.1 | 1469ms | [panel/editAgent]
+2025-09-23 10:16:57.348 [warning] Tool mcp_pylance_mcp_s_pylanceRunCodeSnippet failed validation: object has unsupported schema keyword 'minimum'
+2025-09-23 10:16:59.426 [info] message 0 returned. finish reason: [tool_calls]
+2025-09-23 10:16:59.427 [info] request done: requestId: [517081e1-fb52-4e60-8b1a-c34fc313d1bd] model deployment ID: []
+2025-09-23 10:16:59.428 [info] ccreq:f9e5c42d.copilotmd | success | gpt-4.1 | 2081ms | [panel/editAgent]
+2025-09-23 10:17:01.494 [warning] Tool mcp_pylance_mcp_s_pylanceRunCodeSnippet failed validation: object has unsupported schema keyword 'minimum'
+2025-09-23 10:17:03.385 [info] message 0 returned. finish reason: [stop]
+2025-09-23 10:17:03.385 [info] request done: requestId: [517081e1-fb52-4e60-8b1a-c34fc313d1bd] model deployment ID: []
+2025-09-23 10:17:03.387 [info] ccreq:a1835605.copilotmd | success | gpt-4.1 | 1893ms | [panel/editAgent]
