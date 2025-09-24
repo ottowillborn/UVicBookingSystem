@@ -45,6 +45,7 @@ CREATE TYPE USER_PERMS AS ENUM (
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     user_email TEXT UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
     user_permission USER_PERMS NOT NULL
 );
 
