@@ -39,6 +39,7 @@ variables:
 # This job is responsible for building your Docker image.
 build_job:
   stage: build
+  tags: build
   script:
     # 'docker build --pull': Builds the Docker image from your Dockerfile.
     #   '--pull' ensures that base images are always the latest available.
@@ -52,6 +53,7 @@ build_job:
 # This job pulls the newly built image and runs your application's tests inside the container.
 test_job:
   stage: test
+  tags: build
   script:
     # 'docker pull': Explicitly pulls the image to ensure the latest version
     #                is used, especially important with multiple runners or caches.
@@ -65,6 +67,7 @@ test_job:
 # This is typically done for stable releases from your main development branch.
 push_latest_job:
   stage: push
+  tags: build
   script:
     # Pull the image built in the previous stage to ensure we're tagging the correct one.
     - docker pull $CONTAINER_IMAGE
