@@ -1,13 +1,7 @@
-CREATE TYPE ROOM_TYPE AS ENUM (
-    'lecture theatre',
-    'classroom',
-    'other'
-);
-
 CREATE TABLE rooms (
     id SERIAL PRIMARY KEY,
     name TEXT NOT NULL,
-    type ROOM_TYPE NOT NULL,
+    type TEXT,
     capacity INTEGER NOT NULL,
     building TEXT,
     url TEXT
