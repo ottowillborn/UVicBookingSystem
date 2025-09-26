@@ -1,15 +1,20 @@
 import React from 'react';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+import { AuthForms } from './components/AuthForms';
+import { Home } from './components/Home';
 
 function App() {
+  const isSignedIn = !!localStorage.getItem('token');
   return (
-    <div className="App">
-      <header className="App-header">
-        <p>
-          UVIC Room Booking System
-        </p>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/auth" element={<AuthForms />} />
+        <Route
+          path="/"
+          element={isSignedIn ? <Home /> : <Navigate to="/auth" replace />}
+        />
+      </Routes>
+    </Router>
   );
 }
 
