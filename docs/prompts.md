@@ -65,3 +65,5 @@ CREATE TABLE bookings (
     )
 );
 ```
+## Prompt 3.0 with Copilot
+"Give a rundown for implementing a JWT auth system in this nest backend" (the backend was passed as context to Copilot)
