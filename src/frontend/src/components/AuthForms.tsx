@@ -54,7 +54,7 @@ const titleStyle: React.CSSProperties = {
 
 export const AuthForms: React.FC = () => {
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
-  const [form, setForm] = useState({ email: '', password: '', permission: 'basic' });
+  const [form, setForm] = useState({ email: '', password: '', permission: 'staff' });
   const [loading, setLoading] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const navigate = useNavigate();
@@ -143,8 +143,9 @@ export const AuthForms: React.FC = () => {
           value={form.permission}
           onChange={handleChange}
         >
-          <option value="basic">Basic</option>
+          <option value="staff">Staff</option>
           <option value="registrar">Registrar</option>
+          <option value="admin">Admin</option>
         </select>
       )}
       <button style={buttonStyle} type="submit" disabled={loading}>

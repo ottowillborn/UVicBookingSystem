@@ -32,8 +32,9 @@ CREATE TABLE room_connector_types (
 );
 
 CREATE TYPE USER_PERMS AS ENUM (
-    'basic',
-    'registrar'
+    'staff',
+    'registrar',
+    'admin'
 );
 
 CREATE TABLE users (
