@@ -5,12 +5,6 @@ services:
       dockerfile: dockerfile
     ports:
       - "5432:5432" # docker doesn't automatically cascade ports to the native machine
-  db_init:
-    build:
-      context: ./db_init
-      dockerfile: dockerfile
-    depends_on:
-      - db
   frontend:
     build:
       context: ./frontend
@@ -23,3 +17,5 @@ services:
       dockerfile: dockerfile
     ports:
       - "4000:4000"
+    depends_on:
+      - db
