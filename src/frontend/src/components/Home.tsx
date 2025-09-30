@@ -37,7 +37,7 @@ export const Home: React.FC = () => {
         onClick={() => navigate('/bookings-history')}
         style={buttonStyle('#10b981', '#34d399')}
       >
-        View Bookings / History
+        View Booking History
       </button>
 
       <button onClick={handleLogout} style={buttonStyle('#ef4444', '#f59e42')}>
