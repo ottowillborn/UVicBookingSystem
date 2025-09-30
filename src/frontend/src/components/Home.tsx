@@ -10,35 +10,52 @@ export const Home: React.FC = () => {
   };
 
   return (
-    <div style={{
-      minHeight: '100vh',
-      background: '#f6f8fa',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      fontSize: 28,
-      fontWeight: 600,
-      color: '#222'
-    }}>
+    <div
+      style={{
+        minHeight: '100vh',
+        background: '#f6f8fa',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 20, // spacing between buttons
+        fontSize: 28,
+        fontWeight: 600,
+        color: '#222',
+      }}
+    >
       Welcome Home!
+
       <button
-        onClick={handleLogout}
-        style={{
-          marginTop: 32,
-          padding: '12px 32px',
-          fontSize: 16,
-          borderRadius: 6,
-          border: 'none',
-          background: 'linear-gradient(90deg, #ef4444 0%, #f59e42 100%)',
-          color: '#fff',
-          fontWeight: 600,
-          cursor: 'pointer',
-          boxShadow: '0 2px 12px rgba(0,0,0,0.07)'
-        }}
+        onClick={() => navigate('/room-booking-home')}
+        style={buttonStyle('#3b82f6', '#06b6d4')}
       >
+        Book a Room
+      </button>
+
+      <button
+        onClick={() => navigate('/bookings-history')}
+        style={buttonStyle('#10b981', '#34d399')}
+      >
+        View Bookings / History
+      </button>
+
+      <button onClick={handleLogout} style={buttonStyle('#ef4444', '#f59e42')}>
         Log Out
       </button>
     </div>
   );
 };
+
+// helper to generate consistent gradient button styles
+const buttonStyle = (color1: string, color2: string): React.CSSProperties => ({
+  padding: '12px 32px',
+  fontSize: 16,
+  borderRadius: 6,
+  border: 'none',
+  background: `linear-gradient(90deg, ${color1} 0%, ${color2} 100%)`,
+  color: '#fff',
+  fontWeight: 600,
+  cursor: 'pointer',
+  boxShadow: '0 2px 12px rgba(0,0,0,0.07)',
+});
