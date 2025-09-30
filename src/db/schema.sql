@@ -1,6 +1,6 @@
 CREATE TABLE rooms (
     id SERIAL PRIMARY KEY,
-    name TEXT NOT NULL,
+    name TEXT UNIQUE NOT NULL,
     type TEXT,
     capacity INTEGER NOT NULL,
     building TEXT,
