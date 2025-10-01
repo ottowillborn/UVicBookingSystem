@@ -240,3 +240,26 @@ Fed claud our idea of showing a schedule for each day. it started with showing C
 ### response:
 
 Very large file called `room-booking-home.tsx` (now named `Room-Booking.tsx`). The current file has all the same structure but the one Claud gave us used client side data as a place holder. It was up to use to alter it so the front end was calling the backend to get current data and book rooms.
+
+## prompt 5.1 Chat GPT: format timestamp string
+
+### Propmt
+
+turn this string format yyy-mm-dd to a postgress timestamp friendly format
+
+### Response
+
+```ts
+private toTimestamp(date: string, time12h: string): string {
+    // date: "YYYY-MM-DD", time12h: "hh:mm AM/PM"
+    const m = time12h.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+    if (!m) throw new BadRequestException(`Invalid time: ${time12h}`);
+    let [_, hh, mm, mer] = m;
+    let h = parseInt(hh, 10);
+    if (mer.toUpperCase() === 'PM' && h !== 12) h += 12;
+    if (mer.toUpperCase() === 'AM' && h === 12) h = 0;
+    const HH = String(h).padStart(2, '0');
+    // Return as "YYYY-MM-DD HH:MM:SS" for Postgres timestamp (no TZ)
+    return `${date} ${HH}:${mm}:00`;
+  }
+```
