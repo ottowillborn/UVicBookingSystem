@@ -1,38 +1,21 @@
 # .gitlab-ci.yml - Your GitLab CI/CD Pipeline Definition
 
-# This 'default' section defines global settings that apply to all jobs
-# unless a job specifically overrides them.
 default:
-  # We use a Docker image that includes the Docker client to interact with the Docker daemon.
   image: docker:24.0.5
-  # The 'services' keyword allows you to link other Docker images as services.
-  # 'docker:24.0.5-dind' provides the Docker daemon (Docker-in-Docker) necessary
-  # for building and running Docker images within the CI/CD environment.
-  services:
-    - docker:24.0.5-dind
-  # The 'before_script' section defines commands that run before each job's script.
-  # Here, we log into the GitLab Container Registry using predefined CI/CD variables.
-  # This is essential for pushing your Docker images to the registry.
+  # Remove the services section entirely
   before_script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
 
-# 'stages' define the order of execution for your pipeline.
-# Jobs within the same stage run in parallel, and stages run sequentially.
 stages:
   - build
   - test
   - push
 
-# 'variables' allow you to define custom variables or override predefined ones.
 variables:
-  # DOCKER_HOST and DOCKER_TLS_CERTDIR are crucial for secure communication
-  # with the Docker daemon when using Docker-in-Docker.
-  DOCKER_HOST: tcp://docker:2376
-  DOCKER_TLS_CERTDIR: "/certs"
-  # CONTAINER_IMAGE is a custom variable that constructs the full image name and tag.
-  # $CI_REGISTRY_IMAGE: The address of the registry tied to this project.
-  # $CI_COMMIT_REF_SLUG: A sanitized version of the branch or tag name,
-  #                      suitable for use in Docker image tags (e.g., 'main', 'feature-branch-1').
+  # Remove DOCKER_HOST and DOCKER_TLS_CERTDIR
+  # Or set them to empty values
+  DOCKER_HOST: ""
+  DOCKER_TLS_CERTDIR: ""
   CONTAINER_IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
 
 # --- Build Stage ---
