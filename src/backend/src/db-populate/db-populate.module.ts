@@ -43,7 +43,7 @@ export class DbPopulateModule implements OnModuleInit {
         let retries = 0;
         const dbConfig = {
             user: 'dev',
-            host: 'host.docker.internal',
+            host: 'db',
             database: 'bookings',
             password: 'dev',
             port: 5432,
