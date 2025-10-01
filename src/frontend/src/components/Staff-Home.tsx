@@ -1,11 +1,11 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
-export const Home: React.FC = () => {
+export const StaffHome: React.FC = () => {
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    localStorage.removeItem('token');
+    localStorage.removeItem('access_token');
     navigate('/auth', { replace: true });
   };
 
@@ -24,7 +24,7 @@ export const Home: React.FC = () => {
         color: '#222',
       }}
     >
-      Welcome Home!
+      Welcome Home Staff User!
 
       <button
         onClick={() => navigate('/room-booking-home')}

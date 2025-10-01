@@ -1,19 +1,34 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import { AuthForms } from './components/AuthForms';
-import { Home } from './components/Home';
+import { StaffHome } from './components/Staff-Home';
+import { RegistrarHome } from './components/Registrar-Home';
+import { AdminHome } from './components/Admin-Home';
 import RoomBookingHome from './components/room-booking-home';
+import { decodeClaims } from './lib/auth';
+
+function RoleLanding() {
+  const token = localStorage.getItem('access_token');
+  if (!token) return <Navigate to="/auth" replace />;
+
+  const claims = decodeClaims(token);
+  const role = claims?.permission;
+
+  if (role === 'staff') return <Navigate to="/bookings/staff" replace />;
+  if (role === 'registrar') return <Navigate to="/bookings/registrar" replace />;
+  return <Navigate to="/admin" replace />;
+}
 
 function App() {
-  const isSignedIn = !!localStorage.getItem('token');
+  const isSignedIn = !!localStorage.getItem('access_token');
   return (
     <Router>
       <Routes>
+        <Route path="/" element={<RoleLanding />} />
         <Route path="/auth" element={<AuthForms />} />
-        <Route
-          path="/"
-          element={isSignedIn ? <Home /> : <Navigate to="/auth" replace />}
-        />
+        <Route path="/admin" element={<AdminHome />} />
+        <Route path="/bookings/registrar" element={<RegistrarHome />} />
+        <Route path="/bookings/staff" element={<StaffHome />} />
         <Route path="/room-booking-home" element={<RoomBookingHome />} />
       </Routes>
     </Router>
