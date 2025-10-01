@@ -17,7 +17,7 @@ export class RoomsService {
 
   async findAll(): Promise<Room[]> {
     const res = await this.pool.query<Room>(
-      'SELECT id, name, type, capacity, building, url FROM rooms ORDER BY id ASC'
+      'SELECT id, name, type, capacity, building, url FROM rooms ORDER BY building ASC'
     );
     return res.rows;
   }
