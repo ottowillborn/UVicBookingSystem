@@ -228,3 +228,15 @@ for future: endpoint with filter options
             const rooms = await res.json();
 
             ```
+
+## Prompt 4.1 Claud: booking system
+
+Getting help making the booking system and view for staff users
+
+### Prompt:
+
+Fed claud our idea of showing a schedule for each day. it started with showing Claud an image of a similar booking system like the uvic library one and trying to replicte
+
+### response:
+
+Very large file called `room-booking-home.tsx` (now named `Room-Booking.tsx`). The current file has all the same structure but the one Claud gave us used client side data as a place holder. It was up to use to alter it so the front end was calling the backend to get current data and book rooms.

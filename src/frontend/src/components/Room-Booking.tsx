@@ -1,3 +1,5 @@
+// Maybe with the help of prompt 
+
 import React, { useEffect, useMemo, useState } from 'react';
 import { Calendar, Clock, MapPin, Plus, X, Edit2, Trash2, User, LogOut } from 'lucide-react';
 import { api } from '../lib/api';           
@@ -198,9 +200,9 @@ export default function RoomBookingHome() {
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <header className="bg-white shadow-sm border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+        <div className="max-w-screen-2xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">
+            <h1 className="text-xl sm:text-2xl font-bold text-gray-900">
               {role === 'registrar' ? 'Manage Study Room Bookings' : 'Book a Study Room'}
             </h1>
             <p className="text-sm text-gray-600 mt-1 flex items-center gap-2">
@@ -217,10 +219,10 @@ export default function RoomBookingHome() {
               {bookingsError && <span className="text-red-600">{bookingsError}</span>}
             </p>
           </div>
-          <div className="flex gap-3">
+          <div className="flex gap-2 sm:gap-3">
             <button
               onClick={() => setShowMyBookings(!showMyBookings)}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
+              className="px-3 py-1.5 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
             >
               <User className="w-4 h-4" />
               {role === 'registrar' ? 'All Bookings' : 'My Bookings'} ({myBookings.length})
@@ -229,7 +231,7 @@ export default function RoomBookingHome() {
             {role === 'staff' && (
               <button
                 onClick={() => setShowBookingModal(true)}
-                className="px-4 py-2 bg-gradient-to-r from-red-500 to-orange-400 text-white rounded-lg hover:from-red-600 hover:to-orange-500 transition-colors flex items-center gap-2"
+                className="px-3 py-1.5 text-sm bg-gradient-to-r from-red-500 to-orange-400 text-white rounded-lg hover:from-red-600 hover:to-orange-500 transition-colors flex items-center gap-2"
               >
                 <Plus className="w-4 h-4" />
                 New Booking
@@ -238,7 +240,7 @@ export default function RoomBookingHome() {
 
             <button
               onClick={handleLogout}
-              className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors flex items-center gap-2"
+              className="px-3 py-1.5 text-sm bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors flex items-center gap-2"
             >
               <LogOut className="w-4 h-4" />
               Log Out
@@ -248,7 +250,7 @@ export default function RoomBookingHome() {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 py-6">
+      <main className="max-w-screen-2xl mx-auto w-full px-3 sm:px-6 lg:px-8 py-4">
         {showMyBookings && (
           <div className="mb-6 bg-white rounded-lg shadow-sm border border-gray-200 p-6">
             <h2 className="text-xl font-semibold mb-4">
@@ -296,50 +298,48 @@ export default function RoomBookingHome() {
 
         {/* Schedule Grid */}
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-          <div className="relative max-h-[70vh] overflow-auto bg-white">
-            <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-2 bg-white z-40" />
-            <table className="w-full border-collapse">
+          <div className="relative overflow-auto bg-white max-h-[calc(100vh-220px)]">
+            <table className="w-full border-collapse bg-white table-fixed">
+              <colgroup>
+                <col className="w-28" />
+                {rooms.map(r => (
+                  <col key={r.id} className="w-[200px]" />
+                ))}
+              </colgroup>
+
               <thead>
                 <tr className="bg-gray-100">
                   <th
-                    className="sticky left-0 top-0 z-30 bg-gray-100 border border-gray-300 p-3 text-left font-semibold text-gray-700 w-24"
+                    className="sticky left-0 top-0 z-[80] bg-gray-100 border border-gray-300 p-3 text-left text-gray-700 w-28"
                   >
-                    Room ➡️
-                    Time ⬇️
+                    <div className="font-semibold">Room ➡️</div>
+                    <div className="font-semibold">Time ⬇️</div>
                   </th>
                   {rooms.map(room => (
                     <th
                       key={room.id}
-                      className="sticky top-0 z-20 bg-gray-100 border border-gray-300 p-3 text-center font-semibold text-gray-700"
+                      className="sticky top-0 z-[60] bg-gray-100 border border-gray-300 p-3 text-center font-semibold text-gray-700"
                     >
-                      <div>
-                        {room.name}
-                      </div>
-                      <div className="text-xs font-normal text-gray-500 mt-1">
-                        <span className="block capitalize">
-                          {room.building || '—'}
-                        </span>
-                        {room.type && (
-                          <span className="block capitalize">
-                            {room.type}
-                          </span>
-                        )}
-                        <span className="block">
-                          Capacity: {room.capacity ?? '—'}
-                        </span>
+                      <div>{room.name}</div>
+                      <div className="text-xs font-normal text-gray-500 mt-1 leading-tight">
+                        <span className="block capitalize">{room.building || '—'}</span>
+                        {room.type && <span className="block capitalize">{room.type}</span>}
+                        <span className="block">Capacity: {room.capacity ?? '—'}</span>
                       </div>
                     </th>
                   ))}
                 </tr>
               </thead>
+
               <tbody>
                 {TIME_SLOTS.map((time, timeIdx) => (
                   <tr key={time}>
                     <td
-                      className="sticky left-0 z-10 bg-gray-50 border border-gray-300 p-3 text-sm font-medium text-gray-600"
+                      className="sticky left-0 z-[50] bg-gray-50 border border-gray-300 p-3 text-sm font-medium text-gray-600"
                     >
                       {time}
                     </td>
+
                     {rooms.map(room => {
                       const booking = getBookingForSlot(room.id, time);
                       const isStartOfBooking = booking && booking.time === time;
@@ -356,7 +356,11 @@ export default function RoomBookingHome() {
                         const isMyBooking = booking.userId === currentUserId;
 
                         return (
-                          <td key={room.id} rowSpan={span} className={`border border-gray-300 p-3 ${isMyBooking ? 'bg-blue-100' : 'bg-blue-50'}`}>
+                          <td
+                            key={room.id}
+                            rowSpan={span}
+                            className={`border border-gray-300 p-3 ${isMyBooking ? 'bg-blue-100' : 'bg-blue-50'}`}
+                          >
                             <div className="flex items-center justify-between">
                               <span className="text-sm font-medium text-gray-800">{booking.title}</span>
                               <div className="flex gap-1">
@@ -382,13 +386,19 @@ export default function RoomBookingHome() {
                       }
 
                       return (
-                        <td key={room.id} className="border border-gray-300 p-3 hover:bg-gray-50 cursor-pointer" />
+                        <td
+                          key={room.id}
+                          className="border border-gray-300 p-3 hover:bg-gray-50 cursor-pointer"
+                        />
                       );
                     })}
                   </tr>
                 ))}
               </tbody>
             </table>
+
+            {/* left guard mask ON TOP */}
+            {/* <div className="pointer-events-none absolute inset-y-0 left-0 w-4 bg-white z-[90]" /> */}
           </div>
         </div>
       </main>
@@ -414,7 +424,7 @@ export default function RoomBookingHome() {
                   <option value="">Select a room</option>
                   {rooms.map(room => (
                     <option key={room.id} value={room.id}>
-                      {room.name}{room.capacity ? ` (${room.capacity})` : ''} – {room.building}
+                      {room.name} – {room.building}
                     </option>
                   ))}
                 </select>
@@ -489,7 +499,7 @@ export default function RoomBookingHome() {
                 >
                   {rooms.map(room => (
                     <option key={room.id} value={room.id}>
-                      {room.name}{room.capacity ? ` (${room.capacity})` : ''} – {room.building}
+                      {room.name} – {room.building}
                     </option>
                   ))}
                 </select>
@@ -539,4 +549,5 @@ export default function RoomBookingHome() {
       )}
     </div>
   );
+
 }
