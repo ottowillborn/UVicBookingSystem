@@ -4,7 +4,7 @@ import { AuthForms } from './components/AuthForms';
 import { StaffHome } from './components/Staff-Home';
 import { RegistrarHome } from './components/Registrar-Home';
 import { AdminHome } from './components/Admin-Home';
-import RoomBookingHome from './components/room-booking-home';
+import RoomBookingHome from './components/Room-Booking';
 import { decodeClaims } from './lib/auth';
 
 function RoleLanding() {

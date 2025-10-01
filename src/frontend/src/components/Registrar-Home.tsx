@@ -30,14 +30,14 @@ export const RegistrarHome: React.FC = () => {
         onClick={() => navigate('/room-booking-home')}
         style={buttonStyle('#3b82f6', '#06b6d4')}
       >
-        Book a Room
+        Manage Rooms
       </button>
 
       <button
-        onClick={() => navigate('/bookings-history')}
+        onClick={() => navigate('/escalations')}
         style={buttonStyle('#10b981', '#34d399')}
       >
-        View Booking History
+        Escalations
       </button>
 
       <button onClick={handleLogout} style={buttonStyle('#ef4444', '#f59e42')}>
