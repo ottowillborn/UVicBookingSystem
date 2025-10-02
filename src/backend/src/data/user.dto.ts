@@ -11,7 +11,7 @@ export class DtoUser {
 
     @IsString()
     @IsNotEmpty()
-    @IsIn(['basic', 'registrar', 'admin'])
+    @IsIn(['staff', 'registrar', 'admin'])
     user_permission: string;
 
     @IsInt()
