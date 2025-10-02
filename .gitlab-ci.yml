@@ -1,13 +1,7 @@
 default:
-  image: docker:24.0.5
-  services:
-    - docker:24.0.5-dind
+  image: alpine:3.20   # or any small Linux base
   before_script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
-
-variables:
-    DOCKER_HOST: tcp://docker:2375
-    DOCKER_TLS_CERTDIR: ""   # disable TLS
 
 stages:
   - build
