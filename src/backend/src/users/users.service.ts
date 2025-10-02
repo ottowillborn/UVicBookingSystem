@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { Pool } from 'pg';
 import { PG_POOL } from '../db-access/db-access.module';
+import { DtoUser } from '../data/user.dto';
 import { CreateUserDto } from './dto/create-user.dto';
-
 
 @Injectable()
 export class UsersService {
@@ -11,11 +11,10 @@ export class UsersService {
   constructor(@Inject(PG_POOL) private readonly pool: Pool) {}
 
   // Create a new user in the database
-  async create(createUserDto: { user_email: string; password: string; user_permission: string }) {
-    const { user_email, password, user_permission } = createUserDto;
+  async create(user_dto: DtoUser) {
     const result = await this.pool.query(
       'INSERT INTO users (user_email, password, user_permission) VALUES ($1, $2, $3) RETURNING *',
-      [user_email, password, user_permission]
+      [user_dto.user_email, user_dto.password, user_dto.user_permission]
     );
     return result.rows[0];
   }

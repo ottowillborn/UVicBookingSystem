@@ -47,3 +47,15 @@ Trade Off:
 Decision: We will use PostgreSQL with the pg js/ts library for backend integration. Postgres is widely understood among our team members. PostgreSQL was chosen over SQLite because it is a standalone server database; this allows for clear separation of the backend/data layers.\
 Current Status: Accepted\
 Consequences: PostgreSQL can be cumbersome to set up compared to an integrated DBMS like SQLite, and it requires a server to host the DBMS.
+
+
+## ADR4: DTO Placement
+Context: Where to place DTO classes in the backend for database objects.
+| ASR | Option | Pros | Cons |
+| :---: | :---: | :---: | :---: |
+| Maintainability | Centralized | All in one file / module; easier to manage | possibly importing unnecessary classes |
+| Maintainability | Spread amongst services | closer to the relevant service syntactically | modifications to db schema require modifying multiple files |
+
+
+Decision: We will place all DTO classes in a central `db` module.
+Current status: Accepted

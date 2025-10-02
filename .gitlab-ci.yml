@@ -1,0 +1,23 @@
+default: {}
+
+stages:
+  - build
+  - test
+  - push
+
+variables:
+  COMPOSE_FILE: src/docker-compose.yml
+  # Example: build images with a tag like registry.gitlab.com/namespace/project/service:branch
+  IMAGE_TAG: $CI_COMMIT_REF_SLUG
+
+build_job:
+  stage: build
+  script:
+    - docker compose -f src/docker-compose.yml build
+test_job:
+  stage: test
+  script:
+    - docker compose -f src/docker-compose.yml up -d
+    - docker compose -f src/docker-compose.yml exec backend npm install
+    - docker compose -f src/docker-compose.yml exec backend npm run test
+    - docker compose -f src/docker-compose.yml down

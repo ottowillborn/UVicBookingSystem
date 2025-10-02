@@ -6,9 +6,10 @@ import { UsersModule } from './users/users.module';
 import { DbAccessModule } from './db-access/db-access.module';
 import { RoomsModule } from './rooms/rooms.module';
 import { BookingsModule } from './bookings/bookings.module';
+import { DbPopulateModule } from './data/db-populate.module';
 
 @Module({
-  imports: [UsersModule, AuthModule, DbAccessModule, RoomsModule, BookingsModule],
+  imports: [UsersModule, AuthModule, DbAccessModule, RoomsModule, BookingsModule, DbPopulateModule],
   controllers: [AppController],
   providers: [AppService],
 })
