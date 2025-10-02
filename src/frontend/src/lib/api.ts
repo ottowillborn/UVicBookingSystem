@@ -1,4 +1,4 @@
-// Used to add bearer token to each api request after sign in
+// Used to add/retrieve bearer token to each api request after sign in
 // Axios client
 import axios from 'axios';
 

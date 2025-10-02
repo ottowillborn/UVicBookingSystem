@@ -5,18 +5,25 @@ import { Calendar, Clock, MapPin, Plus, X, Edit2, Trash2, User, LogOut } from 'l
 import { api } from '../lib/api';           
 import { decodeClaims } from '../lib/auth';  
 
+type RawBooking = {
+  id: number | string;
+  room_id: number | string;
+  user_id: number | string;
+  start_time: string;   // ISO
+  end_time: string;     // ISO
+  title?: string;
+};
+
+// The minimal shape  UI will use
 interface Booking {
   id: string;
   roomId: string;
-  roomName: string;
-  time: string;
-  endTime: string;
-  title: string;
   userId: string;
-  userName: string;
+  time: string;      
+  endTime: string;   
+  title: string;
   date: string;
 }
-
 type Role = 'staff' | 'registrar' | 'admin';
 
 interface Room {
@@ -78,6 +85,32 @@ export default function RoomBookingHome() {
   // const [selectedDate, setSelectedDate] = useState('2025-09-30');
   const [selectedDate, setSelectedDate] = useState<string>(new Date().toISOString().slice(0, 10)); // YYYY-MM-DD
 
+  const labelFromLocalTimestamp = (ts: string) => {
+    const m = ts.match(/^\d{4}-\d{2}-\d{2}[ T](\d{2}):(\d{2})/);
+    if (!m) return ts;
+    let h = Number(m[1]);
+    const min = m[2];
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12; if (h === 0) h = 12;
+    return `${h}:${min} ${ampm}`;
+  };
+
+  const dateFromLocalTimestamp = (ts: string) => ts.slice(0, 10);
+
+  const mapRawBooking = (b: RawBooking): Booking => {
+    // b.start_time / b.end_time are naive local timestamps from DB
+    return {
+      id: String(b.id),
+      roomId: String(b.room_id),
+      userId: String(b.user_id),
+      time: labelFromLocalTimestamp(b.start_time),
+      endTime: labelFromLocalTimestamp(b.end_time),
+      title: b.title ?? 'Reserved',
+      date: dateFromLocalTimestamp(b.start_time),
+    };
+  };
+  
+
   useEffect(() => {
     let ignore = false;
     (async () => {
@@ -86,8 +119,11 @@ export default function RoomBookingHome() {
       try {
         const params: any = { date: selectedDate };
         if (role === 'staff') params.includeMasked = 'true';
-        const { data } = await api.get<Booking[]>('/bookings', { params });
-        if (!ignore) setBookings(data);
+
+        const { data } = await api.get<RawBooking[]>('/bookings', { params });
+        const mapped = data.map(mapRawBooking);
+
+        if (!ignore) setBookings(mapped);
       } catch (e: any) {
         if (!ignore) setBookingsError(e?.response?.data?.message || 'Failed to load bookings');
       } finally {
@@ -97,6 +133,10 @@ export default function RoomBookingHome() {
     return () => { ignore = true; };
   }, [selectedDate, role]);
 
+  const roomById = useMemo(
+    () => new Map(rooms.map(r => [String(r.id), r])),
+    [rooms]
+  );
 
   // UI state
   const [showBookingModal, setShowBookingModal] = useState(false);
@@ -117,35 +157,42 @@ export default function RoomBookingHome() {
   };
 
   const handleCreateBooking = async () => {
-
     if (role !== 'staff') return; // registrar cannot create
     const { roomId, time, endTime, title } = newBooking;
     if (!roomId || !time || !endTime || !title) return alert('Please fill in all fields');
     try {
-      const { data } = await api.post<Booking>('/bookings', {
-        roomId, time, endTime, title, date: selectedDate
+      await api.post('/bookings', {
+        date: selectedDate,          
+        time,
+        endTime,
+        title,
+        roomId: Number(roomId),
       });
-      setBookings(prev => [...prev, data]);
+
+      await refetchBookingsForDay();
       setShowBookingModal(false);
       setNewBooking({ roomId: '', time: '', endTime: '', title: '' });
     } catch (e: any) {
+      console.error('Create booking failed:', e?.response?.data || e);
       alert(e?.response?.data?.message || 'Failed to create booking');
     }
-    
   };
 
   const handleUpdateBooking = async () => {
     if (role !== 'staff' || !editingBooking) return;
     try {
-      const { data } = await api.put<Booking>(`/bookings/${editingBooking.id}`, {
-        roomId: editingBooking.roomId,
+      await api.put(`/bookings/${editingBooking.id}`, {
+        date: selectedDate,
         time: editingBooking.time,
         endTime: editingBooking.endTime,
         title: editingBooking.title,
+        roomId: Number(editingBooking.roomId),
       });
-      setBookings(prev => prev.map(b => (b.id === data.id ? data : b)));
+
+      await refetchBookingsForDay();
       setEditingBooking(null);
     } catch (e: any) {
+      console.error('Update booking failed:', e?.response?.data || e);
       alert(e?.response?.data?.message || 'Failed to update booking');
     }
   };
@@ -154,7 +201,7 @@ export default function RoomBookingHome() {
     if (!window.confirm('Are you sure you want to cancel this booking?')) return;
     try {
       await api.delete(`/bookings/${id}`);
-      setBookings(prev => prev.filter(b => b.id !== id));
+      await refetchBookingsForDay();
     } catch (e: any) {
       alert(e?.response?.data?.message || 'Failed to delete booking');
     }
@@ -177,10 +224,8 @@ export default function RoomBookingHome() {
     return {
       ...b,
       title: "Reserved",
-      userName: "Hidden"
     };
   });
-
 
   const getBookingForSlot = (roomId: string, time: string) => {
     return bookings.find(b => 
@@ -195,6 +240,22 @@ export default function RoomBookingHome() {
     const endIdx = TIME_SLOTS.indexOf(booking.endTime);
     return endIdx > startIdx ? endIdx - startIdx : 1;
   };
+
+  const refetchBookingsForDay = async () => {
+    setBookingsLoading(true);
+    setBookingsError(null);
+    try {
+      const params: any = { date: selectedDate };
+      if (role === 'staff') params.includeMasked = 'true';
+      const { data } = await api.get<RawBooking[]>('/bookings', { params });
+      setBookings(data.map(mapRawBooking));
+    } catch (e: any) {
+      setBookingsError(e?.response?.data?.message || 'Failed to load bookings');
+    } finally {
+      setBookingsLoading(false);
+    }
+  };
+    
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -268,7 +329,9 @@ export default function RoomBookingHome() {
                       <p className="font-semibold text-gray-900">{booking.title}</p>
                       <p className="text-sm text-gray-600 flex items-center gap-2">
                         <MapPin className="w-3 h-3" />
-                        {booking.roomName} • <Clock className="w-3 h-3" />
+                        {(roomById.get(booking.roomId)?.name ?? 'Unknown room')}
+                        {/* - {roomById.get(booking.roomId)?.building ?? 'Unknown building'} */}
+                        • <Clock className="w-3 h-3" />
                         {booking.time} - {booking.endTime}
                       </p>
                     </div>
@@ -491,10 +554,7 @@ export default function RoomBookingHome() {
                 <label className="block text-sm font-medium text-gray-700 mb-1">Room</label>
                 <select
                   value={editingBooking.roomId}
-                  onChange={(e) => {
-                    const room = rooms.find(r => r.id === e.target.value);
-                    setEditingBooking({ ...editingBooking, roomId: e.target.value, roomName: room?.name || '' });
-                  }}
+                  onChange={(e) => setEditingBooking({ ...editingBooking, roomId: e.target.value })}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
                   {rooms.map(room => (

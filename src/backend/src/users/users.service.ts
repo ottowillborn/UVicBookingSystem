@@ -1,7 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { Pool } from 'pg';
-import { CreateUserDto } from './dto/create-user.dto';
 import { PG_POOL } from '../db-access/db-access.module';
+import { CreateUserDto } from './dto/create-user.dto';
+
 
 @Injectable()
 export class UsersService {
