@@ -13,6 +13,15 @@ export type Booking = {
   end_time: Date;
 };
 
+export type AdminBooking = {
+  id: number;
+  room_name: string;
+  user_email: string;
+  title: string;
+  start_time: Date;
+  end_time: Date;
+};
+
 @Injectable()
 export class BookingsService {
     constructor(@Inject(PG_POOL) private readonly pool: Pool) {}
@@ -49,6 +58,35 @@ export class BookingsService {
         return row;
         });
     }
+
+ async findAll(): Promise<AdminBooking[]> {
+    // Query to get all bookings with user emails and room names
+    const query = `
+        SELECT
+            b.id,
+            b.room_id,
+            b.user_id,
+            b.title,
+            b.start_time,
+            b.end_time,
+            u.user_email AS user_email,
+            r.name AS room_name
+        FROM
+            bookings b
+        JOIN
+            users u ON b.user_id = u.id
+        JOIN
+            rooms r ON b.room_id = r.id
+        ORDER BY
+            b.start_time ASC;
+    `;
+    
+    const res = await this.pool.query(query);
+
+    return res.rows.map(row => {
+        return row;
+    });
+}
 
 
     async createBooking(dto: CreateBookingDto, userId: number) {

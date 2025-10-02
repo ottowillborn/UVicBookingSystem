@@ -6,6 +6,7 @@ import { RegistrarHome } from './components/Registrar-Home';
 import { AdminHome } from './components/Admin-Home';
 import RoomBookingHome from './components/Room-Booking';
 import { decodeClaims } from './lib/auth';
+import AdminBookingView from './components/AdminBookingView';
 
 function RoleLanding() {
   const token = localStorage.getItem('access_token');
@@ -27,6 +28,7 @@ function App() {
         <Route path="/" element={<RoleLanding />} />
         <Route path="/auth" element={<AuthForms />} />
         <Route path="/admin" element={<AdminHome />} />
+         <Route path="/admin/all-bookings" element={<AdminBookingView />} /> 
         <Route path="/bookings/registrar" element={<RegistrarHome />} />
         <Route path="/bookings/staff" element={<StaffHome />} />
         <Route path="/room-booking-home" element={<RoomBookingHome />} />
