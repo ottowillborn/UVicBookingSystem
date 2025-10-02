@@ -34,10 +34,10 @@ export const AdminHome: React.FC = () => {
       </button>
 
       <button
-        onClick={() => navigate('/bookings-history')}
-        style={buttonStyle('#10b981', '#34d399')}
+        onClick={() => navigate('/admin/all-bookings')} 
+        style={buttonStyle('#3b82f6', '#06b6d4')}
       >
-        System Analytics
+        View All Bookings
       </button>
 
       <button onClick={handleLogout} style={buttonStyle('#ef4444', '#f59e42')}>
