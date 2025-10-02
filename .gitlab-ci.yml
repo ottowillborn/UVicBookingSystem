@@ -5,11 +5,16 @@ stages:
   - test
   - push
 
+variables:
+  IMAGE_TAG: $CI_COMMIT_REF_SLUG
+
 build_job:
   stage: build
   script:
-    - docker build --pull -t $CONTAINER_IMAGE .
-    - docker push $CONTAINER_IMAGE
+    - export CONTAINER_IMAGE="${CI_REGISTRY_IMAGE}:${IMAGE_TAG}"
+    - echo "Building $CONTAINER_IMAGE"
+    - docker build --pull -t "$CONTAINER_IMAGE" .
+    - docker push "$CONTAINER_IMAGE"
 
 test_job:
   stage: test
