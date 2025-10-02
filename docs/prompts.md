@@ -239,7 +239,7 @@ Fed claud our idea of showing a schedule for each day. it started with showing C
 
 ### response:
 
-Very large file called `room-booking-home.tsx` (now named `Room-Booking.tsx`). The current file has all the same structure but the one Claud gave us used client side data as a place holder. It was up to use to alter it so the front end was calling the backend to get current data and book rooms.
+Very large file called `room-booking-home.tsx` (located in AI produced files folder). The current file has all the same structure but the one Claud gave us used client side data as a place holder. It was up to use to alter it so the front end was calling the backend to get current data and book rooms.
 
 ## prompt 5.1 Chat GPT: format timestamp string
 
@@ -251,15 +251,122 @@ turn this string format yyy-mm-dd to a postgress timestamp friendly format
 
 ```ts
 private toTimestamp(date: string, time12h: string): string {
-    // date: "YYYY-MM-DD", time12h: "hh:mm AM/PM"
-    const m = time12h.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
-    if (!m) throw new BadRequestException(`Invalid time: ${time12h}`);
-    let [_, hh, mm, mer] = m;
-    let h = parseInt(hh, 10);
-    if (mer.toUpperCase() === 'PM' && h !== 12) h += 12;
-    if (mer.toUpperCase() === 'AM' && h === 12) h = 0;
-    const HH = String(h).padStart(2, '0');
-    // Return as "YYYY-MM-DD HH:MM:SS" for Postgres timestamp (no TZ)
-    return `${date} ${HH}:${mm}:00`;
+    const labelFromLocalTimestamp = (ts: string) => {
+    const m = ts.match(/^\d{4}-\d{2}-\d{2}[ T](\d{2}):(\d{2})/);
+    if (!m) return ts;
+    let h = Number(m[1]);
+    const min = m[2];
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12; if (h === 0) h = 12;
+    return `${h}:${min} ${ampm}`;
+    };
+}
+```
+
+## prompt 6.1 CHatGTP: How to get JWT info from front end
+
+### Prompt:
+
+I have a JWT token sent from the backend to the front end that contains sub, email, and permission. How do I access it from frontend. permissions are staff, registrar, and admin
+
+### Response:
+
+`api.ts`
+
+```ts
+// Used to add/retrieve bearer token to each api request after sign in
+// Axios client
+import axios from "axios";
+
+export const api = axios.create({
+  baseURL: process.env.VITE_APP_API_URL || "http://localhost:4000",
+});
+
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("token");
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+```
+
+`auth.ts`
+
+```ts
+// DecodeClaims + types
+
+export type Role = "staff" | "registrar" | "admin";
+export type Claims = { sub: string; email?: string; permission?: Role };
+
+// Function to decode access token to get user and permissions
+export function decodeClaims(token: string | null): Claims | null {
+  if (!token) return null;
+  try {
+    const [, payload] = token.split(".");
+    const json = atob(payload.replace(/-/g, "+").replace(/_/g, "/"));
+    return JSON.parse(json);
+  } catch {
+    return null;
   }
+}
+```
+
+## prompt 7.1 CHatGTP: how to mock db query
+
+### prompt
+
+this is my function
+
+```ts
+const query = `
+            SELECT
+                b.id,
+                b.room_id,
+                b.user_id,
+                b.title,
+                b.start_time,
+                b.end_time,
+                u.user_email AS user_email,
+                r.name AS room_name
+            FROM
+                bookings b
+            JOIN
+                users u ON b.user_id = u.id
+            JOIN
+                rooms r ON b.room_id = r.id
+            ORDER BY
+                b.start_time ASC;
+        `;
+
+const res = await this.pool.query(query);
+```
+
+how do I mock the db query
+
+### Response
+
+```ts
+const fakeRows = [
+  {
+    id: 1,
+    room_id: 1,
+    user_id: 1,
+    title: "Mid Study",
+    start_time: new Date("2025-10-02T10:00:00"),
+    end_time: new Date("2025-10-02T11:00:00"),
+    user_email: "user1@example.com",
+    room_name: "Room A",
+  },
+  {
+    id: 2,
+    room_id: 11,
+    user_id: 222,
+    title: "Exam Study",
+    start_time: new Date("2025-10-02T12:00:00"),
+    end_time: new Date("2025-10-02T13:30:00"),
+    user_email: "user2@example.com",
+    room_name: "Room B",
+  },
+];
+
+mockPool.query.mockResolvedValueOnce({ rows: fakeRows });
 ```

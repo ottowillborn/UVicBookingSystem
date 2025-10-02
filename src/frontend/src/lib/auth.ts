@@ -1,3 +1,4 @@
+// obtained with prompt 6.1
 // DecodeClaims + types
 
 export type Role = 'staff' | 'registrar' | 'admin';

@@ -7,12 +7,6 @@ import { decodeClaims } from '../lib/auth';
 
 type Role = 'staff' | 'registrar' | 'admin';
 
-// type Claims = {
-//   sub: string;        
-//   permission: Role;
-//   email?: string;
-// };
-
 type RawBooking = {
   id: number;
   room_id: number;
@@ -126,7 +120,7 @@ export default function RoomBookingHome() {
       setBookingsError(null);
       try {
         const params: any = { date: selectedDate };
-        if (role === 'staff') params.includeMasked = 'true';
+        // if (role === 'staff') params.includeMasked = 'true';
 
         const { data } = await api.get<RawBooking[]>('/bookings', { params });
         const mapped = data.map(mapRawBooking);
@@ -255,7 +249,7 @@ export default function RoomBookingHome() {
     setBookingsError(null);
     try {
       const params: any = { date: selectedDate };
-      if (role === 'staff') params.includeMasked = 'true';
+      // if (role === 'staff') params.includeMasked = 'true';
       const { data } = await api.get<RawBooking[]>('/bookings', { params });
       setBookings(data.map(mapRawBooking));
     } catch (e: any) {

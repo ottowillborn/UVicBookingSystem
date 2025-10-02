@@ -1,3 +1,4 @@
+// obtained with prompt 6.1
 // Used to add/retrieve bearer token to each api request after sign in
 // Axios client
 import axios from 'axios';

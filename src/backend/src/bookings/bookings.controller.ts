@@ -9,17 +9,16 @@ export class BookingsController {
   constructor(private readonly bookings: BookingsService) {}
 
   @Get()
-  async list(
-    @Req() req: any,
-    @Query('date') date: string,
-    @Query('includeMasked') includeMasked?: string,
-  ) {
+  async list(@Req() req: any, @Query('date') date: string,) {
     // if true, user info for other users hidden
-    const includeMaskedBool = includeMasked === 'true';
+
+    const role = req.user.permission;
 
     const currentUserId = req.user.userId;
 
-    return this.bookings.findDate(date, includeMaskedBool, currentUserId);
+    const includeMasked = role === 'registrar' || role === 'admin';
+
+    return this.bookings.findDate(date, includeMasked, currentUserId);
   }
 
   @Get('all')

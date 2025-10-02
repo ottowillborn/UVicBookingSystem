@@ -59,34 +59,34 @@ export class BookingsService {
         });
     }
 
- async findAll(): Promise<AdminBooking[]> {
-    // Query to get all bookings with user emails and room names
-    const query = `
-        SELECT
-            b.id,
-            b.room_id,
-            b.user_id,
-            b.title,
-            b.start_time,
-            b.end_time,
-            u.user_email AS user_email,
-            r.name AS room_name
-        FROM
-            bookings b
-        JOIN
-            users u ON b.user_id = u.id
-        JOIN
-            rooms r ON b.room_id = r.id
-        ORDER BY
-            b.start_time ASC;
-    `;
-    
-    const res = await this.pool.query(query);
+    async findAll(): Promise<AdminBooking[]> {
+        // Query to get all bookings with user emails and room names
+        const query = `
+            SELECT
+                b.id,
+                b.room_id,
+                b.user_id,
+                b.title,
+                b.start_time,
+                b.end_time,
+                u.user_email AS user_email,
+                r.name AS room_name
+            FROM
+                bookings b
+            JOIN
+                users u ON b.user_id = u.id
+            JOIN
+                rooms r ON b.room_id = r.id
+            ORDER BY
+                b.start_time ASC;
+        `;
+        
+        const res = await this.pool.query(query);
 
-    return res.rows.map(row => {
-        return row;
-    });
-}
+        return res.rows.map(row => {
+            return row;
+        });
+    }
 
 
     async createBooking(dto: CreateBookingDto, userId: number) {
@@ -94,7 +94,6 @@ export class BookingsService {
         const endTs   = this.toTimestamp(dto.date, dto.endTime);
         const roomId  = Number(dto.roomId);
 
-        // Optional: ensure end > start
         if (endTs <= startTs) {
         throw new BadRequestException('endTime must be after time');
         }
