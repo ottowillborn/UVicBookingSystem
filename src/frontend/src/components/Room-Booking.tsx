@@ -5,35 +5,54 @@ import { Calendar, Clock, MapPin, Plus, X, Edit2, Trash2, User, LogOut } from 'l
 import { api } from '../lib/api';           
 import { decodeClaims } from '../lib/auth';  
 
+type Role = 'staff' | 'registrar' | 'admin';
+
+// type Claims = {
+//   sub: string;        
+//   permission: Role;
+//   email?: string;
+// };
+
 type RawBooking = {
-  id: number | string;
-  room_id: number | string;
-  user_id: number | string;
-  start_time: string;   // ISO
-  end_time: string;     // ISO
+  id: number;
+  room_id: number;
+  user_id: number;
+  start_time: string;   // "YYYY-MM-DD HH:MM:SS"
+  end_time: string;     // same
   title?: string;
 };
 
 // The minimal shape  UI will use
 interface Booking {
-  id: string;
-  roomId: string;
-  userId: string;
-  time: string;      
-  endTime: string;   
+  id: number;
+  roomId: number;
+  userId: number;
+  time: string;       // "10:00 AM"
+  endTime: string;    // "5:30 PM"
   title: string;
-  date: string;
+  date: string;       // "YYYY-MM-DD"
 }
-type Role = 'staff' | 'registrar' | 'admin';
 
 interface Room {
-  id: string;
+  id: number;
   name: string;
   type: string;
   capacity: number;
   building: string;
   url: string;
 }
+
+const labelFromLocalTimestamp = (ts: string) => {
+  const m = ts.match(/^\d{4}-\d{2}-\d{2}[ T](\d{2}):(\d{2})/);
+  if (!m) return ts;
+  let h = Number(m[1]);
+  const min = m[2];
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12; if (h === 0) h = 12;
+  return `${h}:${min} ${ampm}`;
+};
+
+const dateFromLocalTimestamp = (ts: string) => ts.slice(0, 10);
 
 const TIME_SLOTS = [
   '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM', '12:00 PM', '12:30 PM',
@@ -45,8 +64,9 @@ export default function RoomBookingHome() {
 
   // who am i
   const claims = useMemo(() => decodeClaims(localStorage.getItem('access_token')), []);
+  
   const role = (claims?.permission as Role) || 'staff';
-  const currentUserId = claims?.sub || '';
+  const currentUserId = Number(claims?.sub ?? -1);
 
   // Rooms (server)
   // Start a empty state variable to hold all rooms
@@ -85,24 +105,12 @@ export default function RoomBookingHome() {
   // const [selectedDate, setSelectedDate] = useState('2025-09-30');
   const [selectedDate, setSelectedDate] = useState<string>(new Date().toISOString().slice(0, 10)); // YYYY-MM-DD
 
-  const labelFromLocalTimestamp = (ts: string) => {
-    const m = ts.match(/^\d{4}-\d{2}-\d{2}[ T](\d{2}):(\d{2})/);
-    if (!m) return ts;
-    let h = Number(m[1]);
-    const min = m[2];
-    const ampm = h >= 12 ? 'PM' : 'AM';
-    h = h % 12; if (h === 0) h = 12;
-    return `${h}:${min} ${ampm}`;
-  };
-
-  const dateFromLocalTimestamp = (ts: string) => ts.slice(0, 10);
-
   const mapRawBooking = (b: RawBooking): Booking => {
     // b.start_time / b.end_time are naive local timestamps from DB
     return {
-      id: String(b.id),
-      roomId: String(b.room_id),
-      userId: String(b.user_id),
+      id: Number(b.id),
+      roomId: Number(b.room_id),
+      userId: Number(b.user_id),
       time: labelFromLocalTimestamp(b.start_time),
       endTime: labelFromLocalTimestamp(b.end_time),
       title: b.title ?? 'Reserved',
@@ -134,7 +142,7 @@ export default function RoomBookingHome() {
   }, [selectedDate, role]);
 
   const roomById = useMemo(
-    () => new Map(rooms.map(r => [String(r.id), r])),
+    () => new Map(rooms.map(r => [r.id, r])),
     [rooms]
   );
 
@@ -150,6 +158,12 @@ export default function RoomBookingHome() {
     endTime: '',
     title: ''
   });
+
+  // Only show MY bookings in the panel (unless registrar/admin)
+  const panelBookings = useMemo(() => {
+    if (role === 'registrar' || role === 'admin') return bookings;
+    return bookings.filter(b => b.userId === currentUserId);
+  }, [bookings, role, currentUserId]);
 
   const handleLogout = () => {
     localStorage.removeItem('access_token');
@@ -197,7 +211,7 @@ export default function RoomBookingHome() {
     }
   };
 
-  const handleDeleteBooking = async (id: string) => {
+  const handleDeleteBooking = async (id: number) => {
     if (!window.confirm('Are you sure you want to cancel this booking?')) return;
     try {
       await api.delete(`/bookings/${id}`);
@@ -210,24 +224,19 @@ export default function RoomBookingHome() {
   // helpers 
   // const myBookings = role === 'registrar' ? bookings : bookings.filter(b => b.userId === currentUserId);
   const myBookings = bookings.map(b => {
-    if (role === 'registrar') {
+    if (role === 'registrar' || role === "admin") {
       // Registrar can see everything
       return b;
     } 
-
     // Staff can see their own
-    if (b.userId === currentUserId) {
+    if (role === 'staff' && b.userId === currentUserId) {
       return b;
     }
-
     // Rest is hidden for staff
-    return {
-      ...b,
-      title: "Reserved",
-    };
+    return { ...b, title: "Reserved" };
   });
 
-  const getBookingForSlot = (roomId: string, time: string) => {
+  const getBookingForSlot = (roomId: number, time: string) => {
     return bookings.find(b => 
       b.roomId === roomId && 
       b.time === time && 
@@ -286,7 +295,7 @@ export default function RoomBookingHome() {
               className="px-3 py-1.5 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
             >
               <User className="w-4 h-4" />
-              {role === 'registrar' ? 'All Bookings' : 'My Bookings'} ({myBookings.length})
+              {role === 'registrar' || role === 'admin' ? 'All Bookings' : 'My Bookings'} ({panelBookings.length})
             </button>
 
             {role === 'staff' && (
@@ -315,39 +324,58 @@ export default function RoomBookingHome() {
         {showMyBookings && (
           <div className="mb-6 bg-white rounded-lg shadow-sm border border-gray-200 p-6">
             <h2 className="text-xl font-semibold mb-4">
-              {role === 'registrar' ? 'All Bookings' : 'My Bookings'}
+              {role === 'registrar' || role === 'admin' ? 'All Bookings' : 'My Bookings'}
             </h2>
-            {myBookings.length === 0 ? (
+
+            {panelBookings.length === 0 ? (
               <p className="text-gray-500">
-                {role === 'registrar' ? 'No bookings on this date.' : 'You have no bookings yet.'}
+                {role === 'registrar' || role === 'admin'
+                  ? 'No bookings on this date.'
+                  : 'You have no bookings yet.'}
               </p>
             ) : (
               <div className="space-y-3">
-                {myBookings.map(booking => (
-                  <div key={booking.id} className="flex items-center justify-between p-4 bg-blue-50 rounded-lg border border-blue-200">
+                {panelBookings.map(booking => (
+                  <div
+                    key={booking.id}
+                    className="flex items-center justify-between p-4 bg-blue-50 rounded-lg border border-blue-200"
+                  >
                     <div>
                       <p className="font-semibold text-gray-900">{booking.title}</p>
                       <p className="text-sm text-gray-600 flex items-center gap-2">
                         <MapPin className="w-3 h-3" />
                         {(roomById.get(booking.roomId)?.name ?? 'Unknown room')}
-                        {/* - {roomById.get(booking.roomId)?.building ?? 'Unknown building'} */}
+                        {/* - {roomById.get(String(booking.roomId))?.building ?? 'Unknown building'} */}
                         • <Clock className="w-3 h-3" />
                         {booking.time} - {booking.endTime}
                       </p>
                     </div>
+
                     <div className="flex gap-2">
+                      {/* Staff can edit/cancel their own bookings */}
                       {role === 'staff' && booking.userId === currentUserId && (
                         <>
-                          <button onClick={() => setEditingBooking(booking)} className="p-2 text-blue-600 hover:bg-blue-100 rounded-lg transition-colors">
+                          <button
+                            onClick={() => setEditingBooking(booking)}
+                            className="p-2 text-blue-600 hover:bg-blue-100 rounded-lg transition-colors"
+                          >
                             <Edit2 className="w-4 h-4" />
                           </button>
-                          <button onClick={() => handleDeleteBooking(booking.id)} className="p-2 text-red-600 hover:bg-red-100 rounded-lg transition-colors">
+                          <button
+                            onClick={() => handleDeleteBooking(booking.id)}
+                            className="p-2 text-red-600 hover:bg-red-100 rounded-lg transition-colors"
+                          >
                             <Trash2 className="w-4 h-4" />
                           </button>
                         </>
                       )}
-                      {role === 'registrar' && (
-                        <button onClick={() => handleDeleteBooking(booking.id)} className="p-2 text-red-600 hover:bg-red-100 rounded-lg transition-colors">
+
+                      {/* Registrar/Admin can cancel any booking */}
+                      {(role === 'registrar' || role === 'admin') && (
+                        <button
+                          onClick={() => handleDeleteBooking(booking.id)}
+                          className="p-2 text-red-600 hover:bg-red-100 rounded-lg transition-colors"
+                        >
                           <Trash2 className="w-4 h-4" />
                         </button>
                       )}
@@ -554,7 +582,7 @@ export default function RoomBookingHome() {
                 <label className="block text-sm font-medium text-gray-700 mb-1">Room</label>
                 <select
                   value={editingBooking.roomId}
-                  onChange={(e) => setEditingBooking({ ...editingBooking, roomId: e.target.value })}
+                  onChange={(e) => setEditingBooking({ ...editingBooking, roomId: Number(e.target.value) })}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
                   {rooms.map(room => (
