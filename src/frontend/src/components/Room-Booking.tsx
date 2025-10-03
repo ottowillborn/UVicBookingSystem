@@ -21,7 +21,7 @@ type RawBooking = {
 interface Booking {
   id: number;
   room_id: number;
-  userId: number;
+  user_id: number;
   start_time: string;       // "10:00 AM"
   end_time: string;    // "5:30 PM"
   title: string;
@@ -37,23 +37,34 @@ interface Room {
   url: string;
 }
 
-const labelFromLocalTimestamp = (ts: string) => {
-  const m = ts.match(/^\d{4}-\d{2}-\d{2}[ T](\d{2}):(\d{2})/);
-  if (!m) return ts;
-  let h = Number(m[1]);
-  const min = m[2];
-  const ampm = h >= 12 ? 'PM' : 'AM';
-  h = h % 12; if (h === 0) h = 12;
-  return `${h}:${min} ${ampm}`;
-};
-
-const dateFromLocalTimestamp = (ts: string) => ts.slice(0, 10);
-
 const TIME_SLOTS = [
   '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM', '12:00 PM', '12:30 PM',
   '1:00 PM', '1:30 PM', '2:00 PM', '2:30 PM', '3:00 PM', '3:30 PM',
   '4:00 PM', '4:30 PM', '5:00 PM', '5:30 PM'
 ];
+
+// turn "10:30:00" or ISO "...T10:30:00Z" into "10:30 AM"
+function toSlotLabel(input: string): string {
+  // already like "h:mm AM/PM"
+  const ampm = input.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if (ampm) {
+    const h = String(Number(ampm[1])); // normalize 01 -> 1
+    return `${h}:${ampm[2]} ${ampm[3].toUpperCase()}`;
+  }
+  // "HH:MM" or "HH:MM:SS"
+  let m = input.match(/^(\d{2}):(\d{2})(?::\d{2})?$/);
+  // ISO "...T HH:MM[:SS]"
+  if (!m) m = input.match(/T(\d{2}):(\d{2})/);
+  if (m) {
+    let H = Number(m[1]); const M = m[2];
+    const ap = H >= 12 ? 'PM' : 'AM';
+    H = H % 12; if (H === 0) H = 12;
+    return `${H}:${M} ${ap}`;
+  }
+  return input; // fallback
+}
+
+const dayKey = (isoOrYmd: string) => isoOrYmd.slice(0, 10); // "YYYY-MM-DD"
 
 export default function RoomBookingHome() {
 
@@ -105,11 +116,11 @@ export default function RoomBookingHome() {
     return {
       id: Number(b.id),
       room_id: Number(b.room_id),
-      userId: Number(b.user_id),
-      start_time: labelFromLocalTimestamp(b.start_time),
-      end_time: labelFromLocalTimestamp(b.end_time),
+      user_id: Number(b.user_id),
+      start_time: toSlotLabel(b.start_time),
+      end_time: toSlotLabel(b.end_time),
       title: b.title ?? 'Reserved',
-      day: b.day,
+      day: b.day.slice(0, 10),
     };
   };
   
@@ -158,7 +169,7 @@ export default function RoomBookingHome() {
   // Only show MY bookings in the panel (unless registrar/admin)
   const panelBookings = useMemo(() => {
     if (role === 'registrar' || role === 'admin') return bookings;
-    return bookings.filter(b => b.userId === currentUserId);
+    return bookings.filter(b => b.user_id === currentUserId);
   }, [bookings, role, currentUserId]);
 
   const handleLogout = () => {
@@ -217,35 +228,6 @@ export default function RoomBookingHome() {
     }
   };
 
-  // helpers 
-  // const myBookings = role === 'registrar' ? bookings : bookings.filter(b => b.userId === currentUserId);
-  const myBookings = bookings.map(b => {
-    if (role === 'registrar' || role === "admin") {
-      // Registrar can see everything
-      return b;
-    } 
-    // Staff can see their own
-    if (role === 'staff' && b.userId === currentUserId) {
-      return b;
-    }
-    // Rest is hidden for staff
-    return { ...b, title: "Reserved" };
-  });
-
-  const getBookingForSlot = (room_id: number, start_time: string) => {
-    return bookings.find(b => 
-      b.room_id === room_id && 
-      b.start_time === start_time && 
-      b.day === selectedDate
-    );
-  };
-
-  const getBookingSpan = (booking: Booking) => {
-    const startIdx = TIME_SLOTS.indexOf(booking.start_time);
-    const endIdx = TIME_SLOTS.indexOf(booking.end_time);
-    return endIdx > startIdx ? endIdx - startIdx : 1;
-  };
-
   const refetchBookingsForDay = async () => {
     setBookingsLoading(true);
     setBookingsError(null);
@@ -261,6 +243,45 @@ export default function RoomBookingHome() {
     }
   };
     
+  const timeFmt = new Intl.DateTimeFormat(undefined, {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,                // force "2:30 PM"
+  });
+
+  const dateFmt = new Intl.DateTimeFormat(undefined, {
+    weekday: 'short',            // "Fri"
+    month: 'short',              // "Oct"
+    day: 'numeric',              // "3"
+    year: 'numeric',             // "2025"
+  });
+
+  // top of file, outside component
+  function dateFromDayAndSlot(dayIsoOrYmd: string, slot: string): Date {
+    const d = new Date(dayIsoOrYmd); // "YYYY-MM-DD" or ISO
+    const y = d.getUTCFullYear(), m = d.getUTCMonth(), dd = d.getUTCDate();
+    const mm = slot.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+    if (!mm) return new Date(NaN);
+    let h = Number(mm[1]) % 12;
+    if (mm[3].toUpperCase() === 'PM') h += 12;
+    const min = Number(mm[2]);
+    return new Date(y, m, dd, h, min, 0, 0);
+  }
+
+
+  // Normalize selected date to "YYYY-MM-DD"
+  const normalizedSelDate =
+    typeof selectedDate === 'string'
+      ? selectedDate.slice(0, 10)
+      : new Date(selectedDate).toISOString().slice(0, 10);
+
+  // Find booking that starts at this slot
+  const getBookingForSlot = (roomId: number, timeLabel: string) =>
+    bookings.find(b =>
+      b.room_id === roomId &&
+      b.day === normalizedSelDate &&
+      b.start_time === timeLabel
+    );
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -331,53 +352,68 @@ export default function RoomBookingHome() {
               </p>
             ) : (
               <div className="space-y-3">
-                {panelBookings.map(booking => (
-                  <div
-                    key={booking.id}
-                    className="flex items-center justify-between p-4 bg-blue-50 rounded-lg border border-blue-200"
-                  >
-                    <div>
-                      <p className="font-semibold text-gray-900">{booking.title}</p>
-                      <p className="text-sm text-gray-600 flex items-center gap-2">
-                        <MapPin className="w-3 h-3" />
-                        {(roomById.get(booking.room_id)?.name ?? 'Unknown room')}
-                        {/* - {roomById.get(String(booking.roomId))?.building ?? 'Unknown building'} */}
-                        • <Clock className="w-3 h-3" />
-                        {booking.start_time} - {booking.end_time}
-                      </p>
-                    </div>
+                {panelBookings.map((booking) => {
+                  const start = dateFromDayAndSlot(booking.day, booking.start_time);
+                  const end   = dateFromDayAndSlot(booking.day, booking.end_time);
 
-                    <div className="flex gap-2">
-                      {/* Staff can edit/cancel their own bookings */}
-                      {role === 'staff' && booking.userId === currentUserId && (
-                        <>
-                          <button
-                            onClick={() => setEditingBooking(booking)}
-                            className="p-2 text-blue-600 hover:bg-blue-100 rounded-lg transition-colors"
-                          >
-                            <Edit2 className="w-4 h-4" />
-                          </button>
+                  return (
+                    <div
+                      key={booking.id}
+                      className="flex items-center justify-between p-4 bg-blue-50 rounded-lg border border-blue-200"
+                    >
+                      <div>
+                        <p className="font-semibold text-gray-900">{booking.title}</p>
+
+                        <p className="text-sm text-gray-600 flex flex-wrap items-center gap-2">
+                          <MapPin className="w-3 h-3" />
+                          {(roomById.get(booking.room_id)?.name ?? 'Unknown room')}
+                          •
+                          {/* date */}
+                          <span className="inline-flex items-center gap-1">
+                            <Calendar className="w-3 h-3" />
+                            {dateFmt.format(start)}
+                          </span>
+                          •
+                          {/* time range */}
+                          <span className="inline-flex items-center gap-1">
+                            <Clock className="w-3 h-3" />
+                            {timeFmt.format(start)} – {timeFmt.format(end)}
+                          </span>
+                        </p>
+                      </div>
+
+                      <div className="flex gap-2">
+                        {/* Staff can edit/cancel their own bookings */}
+                        {role === 'staff' && booking.user_id === currentUserId && (
+                          <>
+                            <button
+                              onClick={() => setEditingBooking(booking)}
+                              className="p-2 text-blue-600 hover:bg-blue-100 rounded-lg transition-colors"
+                            >
+                              <Edit2 className="w-4 h-4" />
+                            </button>
+                            <button
+                              onClick={() => handleDeleteBooking(booking.id)}
+                              className="p-2 text-red-600 hover:bg-red-100 rounded-lg transition-colors"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </>
+                        )}
+
+                        {/* Registrar/Admin can cancel any booking */}
+                        {(role === 'registrar' || role === 'admin') && (
                           <button
                             onClick={() => handleDeleteBooking(booking.id)}
                             className="p-2 text-red-600 hover:bg-red-100 rounded-lg transition-colors"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
-                        </>
-                      )}
-
-                      {/* Registrar/Admin can cancel any booking */}
-                      {(role === 'registrar' || role === 'admin') && (
-                        <button
-                          onClick={() => handleDeleteBooking(booking.id)}
-                          className="p-2 text-red-600 hover:bg-red-100 rounded-lg transition-colors"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      )}
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
@@ -389,8 +425,8 @@ export default function RoomBookingHome() {
             <table className="w-full border-collapse bg-white table-fixed">
               <colgroup>
                 <col className="w-28" />
-                {rooms.map(r => (
-                  <col key={r.id} className="w-[200px]" />
+                {rooms.map(rm => (
+                  <col key={rm.id} className="w-[200px]" />
                 ))}
               </colgroup>
 
@@ -402,6 +438,7 @@ export default function RoomBookingHome() {
                     <div className="font-semibold">Room ➡️</div>
                     <div className="font-semibold">Time ⬇️</div>
                   </th>
+                  {/* Map rooms to headers */}
                   {rooms.map(room => (
                     <th
                       key={room.id}
@@ -417,7 +454,8 @@ export default function RoomBookingHome() {
                   ))}
                 </tr>
               </thead>
-
+              
+              {/* Time slots for the grid */}
               <tbody>
                 {TIME_SLOTS.map((time, timeIdx) => (
                   <tr key={time}>
@@ -429,23 +467,30 @@ export default function RoomBookingHome() {
 
                     {rooms.map(room => {
                       const booking = getBookingForSlot(room.id, time);
-                      const isStartOfBooking = booking && booking.start_time === time;
+                      const isStartOfBooking = Boolean(booking);
+                      const timeIdx = TIME_SLOTS.indexOf(time);
+                      
+                      // Check if booking exist for time slot
                       const isPartOfBooking = bookings.some(b => {
-                        const startIdx = TIME_SLOTS.indexOf(b.start_time);
-                        const endIdx = TIME_SLOTS.indexOf(b.end_time);
-                        return b.room_id === room.id && timeIdx > startIdx && timeIdx < endIdx && b.day === selectedDate;
+                        if (b.room_id !== room.id) return false;
+                        if (b.day !== normalizedSelDate) return false;
+
+                        const startIdx = TIME_SLOTS.indexOf(b.start_time.slice(0, 5));
+                        const endIdx = TIME_SLOTS.indexOf(b.end_time.slice(0, 5));
+                        return startIdx !== -1 && endIdx !== -1 && timeIdx > startIdx && timeIdx < endIdx;
                       });
-
                       if (isPartOfBooking) return null;
+                      
+                      if (isStartOfBooking && booking) { // Timeslot needs to be filled
+                        const span = 
+                          TIME_SLOTS.indexOf(booking.end_time) - 
+                          TIME_SLOTS.indexOf(booking.start_time);
 
-                      if (isStartOfBooking && booking) {
-                        const span = getBookingSpan(booking);
-                        const isMyBooking = booking.userId === currentUserId;
-
+                        const isMyBooking = booking.user_id === currentUserId;
                         return (
                           <td
                             key={room.id}
-                            rowSpan={span}
+                            rowSpan={Math.max(1, span)}
                             className={`border border-gray-300 p-3 ${isMyBooking ? 'bg-blue-100' : 'bg-blue-50'}`}
                           >
                             <div className="flex items-center justify-between">
