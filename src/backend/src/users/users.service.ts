@@ -1,21 +1,14 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { Pool } from 'pg';
+import { PG_POOL } from '../db-access/db-access.module';
 import { DtoUser } from '../data/user.dto';
+import { CreateUserDto } from './dto/create-user.dto';
 
 @Injectable()
 export class UsersService {
-  private pool: Pool;
 
   // Initialize the PostgreSQL connection pool
-  constructor() {
-    this.pool = new Pool({
-      host: process.env.DB_HOST || 'db',
-      port: 5432,
-      user: process.env.DB_USER || 'dev',
-      password: process.env.DB_PASSWORD || 'dev',
-      database: process.env.DB_NAME || 'bookings',
-    });
-  }
+  constructor(@Inject(PG_POOL) private readonly pool: Pool) {}
 
   // Create a new user in the database
   async create(user_dto: DtoUser) {
