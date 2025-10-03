@@ -1,7 +1,7 @@
 import { Inject, Injectable, BadRequestException } from '@nestjs/common';
 import { Pool } from 'pg';
 import { PG_POOL } from '../db-access/db-access.module';
-import { DtoBooking } from '../data/booking.dto';
+import { DtoBooking, isTimeValid } from '../data/booking.dto';
 
 export type Booking = {
     id: number;
@@ -24,19 +24,6 @@ export type AdminBooking = {
 @Injectable()
 export class BookingsService {
     constructor(@Inject(PG_POOL) private readonly pool: Pool) { }
-
-    private toTimestamp(date: string, time12h: string): string {
-        // date: "YYYY-MM-DD", time12h: "hh:mm AM/PM"
-        const m = time12h.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
-        if (!m) throw new BadRequestException(`Invalid time: ${time12h}`);
-        let [_, hh, mm, mer] = m;
-        let h = parseInt(hh, 10);
-        if (mer.toUpperCase() === 'PM' && h !== 12) h += 12;
-        if (mer.toUpperCase() === 'AM' && h === 12) h = 0;
-        const HH = String(h).padStart(2, '0');
-        // Return as "YYYY-MM-DD HH:MM:SS" for Postgres timestamp (no TZ)
-        return `${date} ${HH}:${mm}:00`;
-    }
 
     async findDate(date: string, includeMasked: boolean, currentUserId: number): Promise<Booking[]> {
 
@@ -87,13 +74,14 @@ export class BookingsService {
         });
     }
 
-    async createBooking(user_id: number, dto: DtoBooking) {
-        const start_time = dto.start_time;
-        const end_time = dto.end_time;
+    static validate(dto: DtoBooking) {
+        if(!isTimeValid(dto)) throw new BadRequestException(
+            'End time must be after start time'
+        );
+    }
 
-        if (end_time <= start_time) {
-            throw new BadRequestException('End time must be after start time');
-        }
+    async createBooking(user_id: number, dto: DtoBooking) {
+        BookingsService.validate(dto);
 
         // TODO: conflict check to prevent double bookings
         return (await this.pool.query(`
@@ -101,6 +89,35 @@ export class BookingsService {
             VALUES ($1, $2, $3, $4, $5, $6)
             RETURNING *`,
             [dto.room_id, user_id, dto.title, dto.day, dto.start_time, dto.end_time]
-        ))[0];
+        )).rows[0];
+    }
+
+    async updateBooking(user_id: number, dto: DtoBooking) {
+        BookingsService.validate(dto);
+
+        return (await this.pool.query(`
+            UPDATE bookings
+            SET
+                room_id = $1,
+                title = $2,
+                day = $3,
+                start_time = $4,
+                end_time = $5
+            WHERE
+                id = $6 AND
+                user_id = $7
+            RETURNING *`,
+            [dto.room_id, dto.title, dto.day, dto.start_time, dto.end_time, dto.id, user_id]
+        )).rows[0];
+    }
+
+    async deleteBooking(user_id: number, booking_id: number) {
+        return (await this.pool.query(`
+            DELETE FROM bookings
+            WHERE
+                id = $1 AND
+                user_id = $2`,
+            [booking_id, user_id]
+        )).rows[0];
     }
 }
