@@ -101,6 +101,7 @@ export class BookingsService {
             SELECT id
             FROM bookings
             WHERE room_id = $1
+            AND day = $4
             AND (
                     -- New booking starts during an existing booking
                     (start_time < $2 AND end_time > $2)
@@ -115,17 +116,20 @@ export class BookingsService {
         `;
 
         // query for any conflicting bookings
-        const { rows: conflictRows } = await this.pool.query(conflictQuery, [dto.room_id, dto.start_time, dto.end_time]);
+        const { rows: conflictRows } = await this.pool.query(conflictQuery, [dto.room_id, dto.start_time, dto.end_time, dto.day]);
 
         if (conflictRows.length > 0) {
             // A conflicting booking was found. Throw an error.
             throw new ConflictException('The requested time slot for this room is already booked.');
         }
-        return (await this.pool.query(`
+        const result = await this.pool.query(`
             INSERT INTO bookings (room_id, user_id, title, day, start_time, end_time)
             VALUES ($1, $2, $3, $4, $5, $6)
             RETURNING *`,
             [dto.room_id, user_id, dto.title, dto.day, dto.start_time, dto.end_time]
-        ))[0];
+        );
+
+        // return the newly created booking
+        return result.rows[0];
     }
 }
