@@ -1,4 +1,4 @@
-import { Inject, Injectable, BadRequestException } from '@nestjs/common';
+import { Inject, Injectable, BadRequestException, ConflictException } from '@nestjs/common';
 import { Pool } from 'pg';
 import { PG_POOL } from '../db-access/db-access.module';
 import { DtoBooking, isTimeValid } from '../data/booking.dto';
@@ -83,7 +83,32 @@ export class BookingsService {
     async createBooking(user_id: number, dto: DtoBooking) {
         BookingsService.validate(dto);
 
-        // TODO: conflict check to prevent double bookings
+        
+        // conflict check to prevent double bookings
+        const conflictQuery = `
+            SELECT id
+            FROM bookings
+            WHERE room_id = $1
+            AND (
+                    -- New booking starts during an existing booking
+                    (start_time < $2 AND end_time > $2)
+                    -- New booking ends during an existing booking
+                OR (start_time < $3 AND end_time > $3)
+                    -- New booking completely contains an existing booking
+                OR (start_time >= $2 AND end_time <= $3)
+                    -- Existing booking completely contains the new booking
+                    -- (start_time <= $2 AND end_time >= $3)
+            )
+            LIMIT 1;
+        `;
+
+        // query for any conflicting bookings
+        const { rows: conflictRows } = await this.pool.query(conflictQuery, [dto.room_id, dto.start_time, dto.end_time]);
+
+        if (conflictRows.length > 0) {
+            // A conflicting booking was found. Throw an error.
+            throw new ConflictException('The requested time slot for this room is already booked.');
+        }
         return (await this.pool.query(`
             INSERT INTO bookings (room_id, user_id, title, day, start_time, end_time)
             VALUES ($1, $2, $3, $4, $5, $6)
