@@ -91,7 +91,7 @@ export class BookingsService {
         const start_time = dto.start_time;
         const end_time = dto.end_time;
 
-        if (end_time < start_time) {
+        if (end_time <= start_time) {
             throw new BadRequestException('End time must be after start time');
         }
 
