@@ -1,30 +1,29 @@
 import { Inject, Injectable, BadRequestException } from '@nestjs/common';
 import { Pool } from 'pg';
 import { PG_POOL } from '../db-access/db-access.module';
-import { CreateBookingDto } from './dto/create-booking.dto';
-
+import { DtoBooking } from '../data/booking.dto';
 
 export type Booking = {
-  id: number;
-  room_id: number;
-  user_id: number;
-  title: string;
-  start_time: Date;
-  end_time: Date;
+    id: number;
+    room_id: number;
+    user_id: number;
+    title: string;
+    start_time: Date;
+    end_time: Date;
 };
 
 export type AdminBooking = {
-  id: number;
-  room_name: string;
-  user_email: string;
-  title: string;
-  start_time: Date;
-  end_time: Date;
+    id: number;
+    room_name: string;
+    user_email: string;
+    title: string;
+    start_time: Date;
+    end_time: Date;
 };
 
 @Injectable()
 export class BookingsService {
-    constructor(@Inject(PG_POOL) private readonly pool: Pool) {}
+    constructor(@Inject(PG_POOL) private readonly pool: Pool) { }
 
     private toTimestamp(date: string, time12h: string): string {
         // date: "YYYY-MM-DD", time12h: "hh:mm AM/PM"
@@ -42,20 +41,20 @@ export class BookingsService {
     async findDate(date: string, includeMasked: boolean, currentUserId: number): Promise<Booking[]> {
 
         const query = `
-            SELECT id, room_id, user_id, title, start_time, end_time
+            SELECT *
             FROM bookings
-            WHERE start_time::date = $1::date
+            WHERE day = $1
             ORDER BY id ASC;
         `;
 
         const res = await this.pool.query(query, [date]);
 
         return res.rows.map(row => {
-        if (!includeMasked && row.user_id !== currentUserId) {
-            // mask other users’ bookings
-            return { ...row, user_id: null };
-        }
-        return row;
+            if (!includeMasked && row.user_id !== currentUserId) {
+                // mask other users’ bookings
+                return { ...row, user_id: null };
+            }
+            return row;
         });
     }
 
@@ -80,7 +79,7 @@ export class BookingsService {
             ORDER BY
                 b.start_time ASC;
         `;
-        
+
         const res = await this.pool.query(query);
 
         return res.rows.map(row => {
@@ -88,25 +87,20 @@ export class BookingsService {
         });
     }
 
+    async createBooking(dto: DtoBooking) {
+        const start_time = dto.start_time;
+        const end_time = dto.start_time;
 
-    async createBooking(dto: CreateBookingDto, userId: number) {
-        const startTs = this.toTimestamp(dto.date, dto.time);
-        const endTs   = this.toTimestamp(dto.date, dto.endTime);
-        const roomId  = Number(dto.roomId);
-
-        if (endTs <= startTs) {
-        throw new BadRequestException('endTime must be after time');
+        if (end_time < start_time) {
+            throw new BadRequestException('endTime must be after time');
         }
 
         // TODO: conflict check to prevent double bookings
-
-        // NOTE: this assumes you have a title column. If not, see the note below.
-        const q = `
-        INSERT INTO bookings (room_id, user_id, title, start_time, end_time)
-        VALUES ($1, $2, $3, $4, $5)
-        RETURNING id, room_id, user_id, title, start_time, end_time;
-        `;
-        const { rows } = await this.pool.query(q, [roomId, userId, dto.title, startTs, endTs]);
-        return rows[0];
+        return (await this.pool.query(`
+            INSERT INTO bookings (room_id, user_id, title, day, start_time, end_time)
+            VALUES ($1, $2, $3, $4, $5, $6)
+            RETURNING *`,
+            [dto.room_id, dto.user_id, dto.title, dto.day, dto.start_time, dto.end_time]
+        ))[0];
     }
 }

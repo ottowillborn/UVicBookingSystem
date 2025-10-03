@@ -8,13 +8,13 @@ CREATE TABLE rooms (
 );
 
 CREATE TABLE room_tech (
-    room_id INTEGER PRIMARY KEY REFERENCES rooms(id) ON DELETE CASCADE,
+    room_id INTEGER PRIMARY KEY REFERENCES rooms (id) ON DELETE CASCADE,
     num_projectors INTEGER DEFAULT 0,
     num_document_cameras INTEGER DEFAULT 0
 );
 
 CREATE TABLE room_av (
-    room_id INTEGER PRIMARY KEY REFERENCES rooms(id) ON DELETE CASCADE,
+    room_id INTEGER PRIMARY KEY REFERENCES rooms (id) ON DELETE CASCADE,
     has_computer BOOLEAN DEFAULT FALSE,
     has_webcam BOOLEAN DEFAULT FALSE,
     has_lecture_capture BOOLEAN DEFAULT FALSE,
@@ -25,7 +25,7 @@ CREATE TABLE room_av (
 );
 
 CREATE TABLE room_connector_types (
-    room_id INTEGER PRIMARY KEY REFERENCES rooms(id) ON DELETE CASCADE,
+    room_id INTEGER PRIMARY KEY REFERENCES rooms (id) ON DELETE CASCADE,
     has_hdmi_connector BOOLEAN DEFAULT FALSE,
     has_vga_connector BOOLEAN DEFAULT FALSE,
     has_35mm_audio_connector BOOLEAN DEFAULT FALSE
@@ -44,20 +44,13 @@ CREATE TABLE users (
     user_permission USER_PERMS NOT NULL
 );
 
-CREATE EXTENSION btree_gist;
-
 -- See Prompt 2.1 in docs/prompts.md
 CREATE TABLE bookings (
     id SERIAL PRIMARY KEY,
-    room_id INTEGER REFERENCES rooms(id) ON DELETE CASCADE,
-    user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+    room_id INTEGER REFERENCES rooms (id) ON DELETE CASCADE,
+    user_id INTEGER REFERENCES users (id) ON DELETE CASCADE,
     title TEXT,
-    start_time TIMESTAMP NOT NULL,
-    end_time TIMESTAMP NOT NULL,
-    EXCLUDE USING GIST (
-        room_id WITH =,
-        tsrange(start_time, end_time) WITH &&
-    )
+    day DATE NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL
 );
-
-

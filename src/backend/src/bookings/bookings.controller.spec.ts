@@ -3,7 +3,7 @@ import { BookingsController } from './bookings.controller';
 import { BookingsService } from './bookings.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { HttpException, HttpStatus } from '@nestjs/common';
-import type { CreateBookingDto } from './dto/create-booking.dto';
+import type { DtoBooking } from '../data/booking.dto';
 
 describe('BookingsController', () => {
   let controller: BookingsController;
@@ -100,15 +100,14 @@ describe('BookingsController', () => {
   });
 
   describe('POST /bookings (createBooking)', () => {
-    it('forwards dto & userId to service and returns created row', async () => {
-      const req = makeReq(55, 'staff', "staff@user.ca");
-
-      const dto: CreateBookingDto = {
-        date: '2025-10-02',
-        time: '10:00 AM',
-        endTime: '5:30 PM',
+    it('forwards dto to service and returns created row', async () => {
+      const dto: DtoBooking = {
+        day: '2025-10-02',
+        start_time: '10:00 AM',
+        end_time: '5:30 PM',
         title: 'Group Study',
-        roomId: 16 as any, // adjust if your DTO enforces number
+        room_id: 16 as any, // adjust if your DTO enforces number
+        user_id: 55
       } as any;
 
       const createdRow = {
@@ -116,13 +115,14 @@ describe('BookingsController', () => {
         room_id: 16,
         user_id: 55,
         title: 'Group Study',
-        start_time: new Date('2025-10-02T10:00:00'),
-        end_time: new Date('2025-10-02T17:30:00'),
+        day: '2025-10-02',
+        start_time: '10:00:00',
+        end_time: '17:30:00',
       };
 
       mockBookingsService.createBooking.mockResolvedValueOnce(createdRow as any);
 
-      const result = await controller.createBooking(dto, req);
+      const result = await controller.createBooking(dto);
 
       expect(mockBookingsService.createBooking).toHaveBeenCalledTimes(1);
       expect(mockBookingsService.createBooking).toHaveBeenCalledWith(dto, 55);

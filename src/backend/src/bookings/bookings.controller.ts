@@ -1,12 +1,12 @@
 import { Controller, Get, Post, UseGuards, Query, Body, Req, HttpException, HttpStatus } from '@nestjs/common';
 import { BookingsService } from './bookings.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-import { CreateBookingDto } from './dto/create-booking.dto';
+import type { DtoBooking } from '../data/booking.dto';
 
 @Controller('bookings')
 @UseGuards(JwtAuthGuard)
 export class BookingsController {
-  constructor(private readonly bookings: BookingsService) {}
+  constructor(private readonly bookings: BookingsService) { }
 
   @Get()
   async list(@Req() req: any, @Query('date') date: string,) {
@@ -35,7 +35,7 @@ export class BookingsController {
   }
 
   @Post()
-  async createBooking(@Body() dto: CreateBookingDto, @Req() req: any) {
-    return this.bookings.createBooking(dto, req.user.userId);
+  async createBooking(@Body() dto: DtoBooking) {
+    return this.bookings.createBooking(dto);
   }
 }
