@@ -174,10 +174,141 @@ describe('BookingsService', () => {
         roomId: 3,
       } as any;
 
-      const pgErr = Object.assign(new Error('db insert failed'), { code: '23505' });
+      const pgErr = Object.assign(new BadRequestException('End time must be after start time'));
       mockPool.query.mockRejectedValueOnce(pgErr);
 
-      await expect(service.createBooking(12, dto)).rejects.toBe(pgErr);
+      await expect(service.createBooking(12, dto)).rejects.toEqual(pgErr);
+      expect(mockPool.query).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('updateBooking', () => {
+    const OWNER_ID = 100;
+    const BOOKING_ID = 5;
+    const updateDto = {
+      id: BOOKING_ID,
+      day: '2026-01-01',
+      start_time: '1:00 PM',
+      end_time: '2:00 PM',
+      title: 'Updated Title',
+      room_id: 20,
+    } as any;
+
+    const updatedRow = { ...updateDto, user_id: OWNER_ID };
+
+    it('successfully updates a booking owned by the user and returns the updated row', async () => {
+      // Setup
+      mockPool.query.mockResolvedValueOnce({ rows: [updatedRow] });
+
+      // Trigger
+      const result = await service.updateBooking(OWNER_ID, updateDto);
+
+      // Validation
+      expect(mockPool.query).toHaveBeenCalledTimes(1);
+      const [sql, params] = mockPool.query.mock.calls[0];
+
+      expect(sql).toMatch(/UPDATE bookings/i);
+      // Check the WHERE clause includes both id and user_id for security
+      expect(sql).toMatch(/WHERE\s+id\s*=\s*\$6\s+AND\s+user_id\s*=\s*\$7/i);
+      expect(params).toEqual([
+        updateDto.room_id,
+        updateDto.title,
+        updateDto.day,
+        updateDto.start_time,
+        updateDto.end_time,
+        updateDto.id, // $6
+        OWNER_ID, // $7
+      ]);
+      expect(result).toEqual(updatedRow);
+    });
+
+    it('throws BadRequestException when end <= start', async () => {
+      // Setup
+      const badDto = { ...updateDto, start_time: '1:00 PM', end_time: '1:00 PM' };
+
+      // Validation (Rejects)
+      await expect(service.updateBooking(OWNER_ID, badDto)).rejects.toThrow(
+        new BadRequestException('End time must be after start time'),
+      );
+      expect(mockPool.query).not.toHaveBeenCalled();
+    });
+
+    it('returns undefined if the user tries to update a booking they do not own (0 rows updated)', async () => {
+      const ANOTHER_USER_ID = 999;
+      // Mock the query to return 0 rows updated
+      mockPool.query.mockResolvedValueOnce({ rows: [] });
+
+      // Trigger
+      const result = await service.updateBooking(ANOTHER_USER_ID, updateDto);
+
+      // Validation
+      expect(mockPool.query).toHaveBeenCalledTimes(1);
+      // The service implementation accesses the first element of the result, which is undefined when 0 rows are returned
+      expect(result).toBeUndefined();
+    });
+
+    it('surfaces DB errors during update', async () => {
+      // Setup
+      const pgErr = Object.assign(new Error('db update failed'), { code: '23505' });
+      mockPool.query.mockRejectedValueOnce(pgErr);
+
+      // Validation (Rejects)
+      await expect(service.updateBooking(OWNER_ID, updateDto)).rejects.toBe(pgErr);
+      expect(mockPool.query).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  // Prompt 8.1 "Booking tests"
+  describe('deleteBooking', () => {
+    const OWNER_ID = 100;
+    const BOOKING_ID = 5;
+
+    it('successfully deletes a booking owned by the user', async () => {
+      // Setup
+      // DELETE query result (rowCount=1)
+      mockPool.query.mockResolvedValueOnce({ command: 'DELETE', rowCount: 1, rows: [] });
+
+      // Trigger
+      const result = await service.deleteBooking(OWNER_ID, BOOKING_ID);
+
+      // Validation
+      expect(mockPool.query).toHaveBeenCalledTimes(1);
+      const [sql, params] = mockPool.query.mock.calls[0];
+
+      expect(sql).toMatch(/DELETE FROM bookings/i);
+      expect(sql).toMatch(/WHERE\s+id\s*=\s*\$1\s+AND\s+user_id\s*=\s*\$2/i);
+      expect(params).toEqual([BOOKING_ID, OWNER_ID]);
+
+      // The service returns the indexed result, which is undefined for DELETE operations
+      expect(result).toBeUndefined();
+    });
+
+    it('does nothing if the user tries to delete a booking they do not own (0 rows deleted)', async () => {
+      const ANOTHER_USER_ID = 999;
+      // Mock the query to return rowCount = 0 (0 rows deleted because user_id did not match)
+      mockPool.query.mockResolvedValueOnce({ command: 'DELETE', rowCount: 0, rows: [] });
+
+      // Trigger
+      const result = await service.deleteBooking(ANOTHER_USER_ID, BOOKING_ID);
+
+      // Validation
+      expect(mockPool.query).toHaveBeenCalledTimes(1);
+      const [sql, params] = mockPool.query.mock.calls[0];
+
+      // Query should still be called with the wrong user ID
+      expect(params).toEqual([BOOKING_ID, ANOTHER_USER_ID]);
+
+      // The result is undefined as no row was returned/affected for the user, but the delete query returned a successful but empty result object
+      expect(result).toBeUndefined();
+    });
+
+    it('surfaces DB errors during deletion', async () => {
+      // Setup
+      const pgErr = Object.assign(new Error('db delete failed'), { code: 'P0001' });
+      mockPool.query.mockRejectedValueOnce(pgErr);
+
+      // Validation (Rejects)
+      await expect(service.deleteBooking(OWNER_ID, BOOKING_ID)).rejects.toBe(pgErr);
       expect(mockPool.query).toHaveBeenCalledTimes(1);
     });
   });

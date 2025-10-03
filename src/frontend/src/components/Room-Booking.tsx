@@ -203,11 +203,12 @@ export default function RoomBookingHome() {
     if (role !== 'staff' || !editingBooking) return;
     try {
       await api.put(`/bookings/${editingBooking.id}`, {
-        date: selectedDate,
-        time: editingBooking.start_time,
-        endTime: editingBooking.end_time,
-        title: editingBooking.title,
+        id: editingBooking.id,
         room_id: Number(editingBooking.room_id),
+        title: editingBooking.title,
+        day: selectedDate,
+        start_time: editingBooking.start_time,
+        end_time: editingBooking.end_time,
       });
 
       await refetchBookingsForDay();

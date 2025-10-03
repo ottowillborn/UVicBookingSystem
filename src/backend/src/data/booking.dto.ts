@@ -1,6 +1,11 @@
-import { IsString, IsInt, IsNotEmpty, IsDate } from 'class-validator'
+import { BadRequestException } from '@nestjs/common';
+import { IsString, IsInt, IsNotEmpty, IsDate, IsOptional } from 'class-validator'
 
 export class DtoBooking {
+    @IsInt()
+    @IsOptional()
+    id: number;
+    
     @IsInt()
     @IsNotEmpty()
     room_id: number;
@@ -8,7 +13,7 @@ export class DtoBooking {
     @IsString()
     title: string
 
-    @IsDate()
+    @IsString()
     @IsNotEmpty()
     day: string
 
@@ -19,4 +24,9 @@ export class DtoBooking {
     @IsString()
     @IsNotEmpty()
     end_time: string
+}
+
+// can't add a method to a dto class
+export function isTimeValid(dto: DtoBooking) {
+    return dto.end_time > dto.start_time;
 }

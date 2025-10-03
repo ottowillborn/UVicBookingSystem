@@ -1,7 +1,7 @@
-import { Controller, Get, Post, UseGuards, Query, Body, Req, HttpException, HttpStatus } from '@nestjs/common';
+import { Controller, Get, Post, UseGuards, Query, Body, Req, HttpException, HttpStatus, Put, Param, ParseIntPipe, Delete } from '@nestjs/common';
 import { BookingsService } from './bookings.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-import type { DtoBooking } from '../data/booking.dto';
+import { DtoBooking } from '../data/booking.dto';
 
 @Controller('bookings')
 @UseGuards(JwtAuthGuard)
@@ -36,8 +36,19 @@ export class BookingsController {
 
   @Post()
   async createBooking(@Req() req: any, @Body() dto: DtoBooking) {
-
     const user_id = req.user.userId;
     return this.bookings.createBooking(user_id, dto);
+  }
+
+  @Put(':id')
+  async updateBooking(@Req() req: any, @Body() dto: DtoBooking) {
+    const user_id = req.user.userId;
+    return this.bookings.updateBooking(user_id, dto);
+  }
+
+  @Delete(':id')
+  async deleteBooking(@Req() req: any, @Param('id') booking_id) {
+    const user_id = req.user.userId;
+    return this.bookings.deleteBooking(user_id, booking_id);
   }
 }
