@@ -11,20 +11,21 @@ type RawBooking = {
   id: number;
   room_id: number;
   user_id: number;
-  start_time: string;   // "YYYY-MM-DD HH:MM:SS"
-  end_time: string;     // same
+  day: string;
+  start_time: string;   /// "10:00 AM"
+  end_time: string;     // "5:30 PM"
   title?: string;
 };
 
 // The minimal shape  UI will use
 interface Booking {
   id: number;
-  roomId: number;
+  room_id: number;
   userId: number;
-  time: string;       // "10:00 AM"
-  endTime: string;    // "5:30 PM"
+  start_time: string;       // "10:00 AM"
+  end_time: string;    // "5:30 PM"
   title: string;
-  date: string;       // "YYYY-MM-DD"
+  day: string;       // "YYYY-MM-DD"
 }
 
 interface Room {
@@ -103,12 +104,12 @@ export default function RoomBookingHome() {
     // b.start_time / b.end_time are naive local timestamps from DB
     return {
       id: Number(b.id),
-      roomId: Number(b.room_id),
+      room_id: Number(b.room_id),
       userId: Number(b.user_id),
-      time: labelFromLocalTimestamp(b.start_time),
-      endTime: labelFromLocalTimestamp(b.end_time),
+      start_time: labelFromLocalTimestamp(b.start_time),
+      end_time: labelFromLocalTimestamp(b.end_time),
       title: b.title ?? 'Reserved',
-      date: dateFromLocalTimestamp(b.start_time),
+      day: b.day,
     };
   };
   
@@ -147,9 +148,10 @@ export default function RoomBookingHome() {
   
 
   const [newBooking, setNewBooking] = useState({
-    roomId: '',
-    time: '',
-    endTime: '',
+    room_id: '',
+    day: '',
+    start_time: '',
+    end_time: '',
     title: ''
   });
 
@@ -166,20 +168,20 @@ export default function RoomBookingHome() {
 
   const handleCreateBooking = async () => {
     if (role !== 'staff') return; // registrar cannot create
-    const { roomId, time, endTime, title } = newBooking;
-    if (!roomId || !time || !endTime || !title) return alert('Please fill in all fields');
+    const { room_id, start_time, end_time, title } = newBooking;
+    if (!room_id || !start_time || !end_time || !title) return alert('Please fill in all fields');
     try {
       await api.post('/bookings', {
-        date: selectedDate,          
-        time,
-        endTime,
-        title,
-        roomId: Number(roomId),
+        day: selectedDate,          
+        start_time: start_time,
+        end_time: end_time,
+        title: title,
+        room_id: Number(room_id),
       });
 
       await refetchBookingsForDay();
       setShowBookingModal(false);
-      setNewBooking({ roomId: '', time: '', endTime: '', title: '' });
+      setNewBooking({ room_id: '', day: '', start_time: '', end_time: '', title: '' });
     } catch (e: any) {
       console.error('Create booking failed:', e?.response?.data || e);
       alert(e?.response?.data?.message || 'Failed to create booking');
@@ -191,10 +193,10 @@ export default function RoomBookingHome() {
     try {
       await api.put(`/bookings/${editingBooking.id}`, {
         date: selectedDate,
-        time: editingBooking.time,
-        endTime: editingBooking.endTime,
+        time: editingBooking.start_time,
+        endTime: editingBooking.end_time,
         title: editingBooking.title,
-        roomId: Number(editingBooking.roomId),
+        room_id: Number(editingBooking.room_id),
       });
 
       await refetchBookingsForDay();
@@ -230,17 +232,17 @@ export default function RoomBookingHome() {
     return { ...b, title: "Reserved" };
   });
 
-  const getBookingForSlot = (roomId: number, time: string) => {
+  const getBookingForSlot = (room_id: number, start_time: string) => {
     return bookings.find(b => 
-      b.roomId === roomId && 
-      b.time === time && 
-      b.date === selectedDate
+      b.room_id === room_id && 
+      b.start_time === start_time && 
+      b.day === selectedDate
     );
   };
 
   const getBookingSpan = (booking: Booking) => {
-    const startIdx = TIME_SLOTS.indexOf(booking.time);
-    const endIdx = TIME_SLOTS.indexOf(booking.endTime);
+    const startIdx = TIME_SLOTS.indexOf(booking.start_time);
+    const endIdx = TIME_SLOTS.indexOf(booking.end_time);
     return endIdx > startIdx ? endIdx - startIdx : 1;
   };
 
@@ -338,10 +340,10 @@ export default function RoomBookingHome() {
                       <p className="font-semibold text-gray-900">{booking.title}</p>
                       <p className="text-sm text-gray-600 flex items-center gap-2">
                         <MapPin className="w-3 h-3" />
-                        {(roomById.get(booking.roomId)?.name ?? 'Unknown room')}
+                        {(roomById.get(booking.room_id)?.name ?? 'Unknown room')}
                         {/* - {roomById.get(String(booking.roomId))?.building ?? 'Unknown building'} */}
                         • <Clock className="w-3 h-3" />
-                        {booking.time} - {booking.endTime}
+                        {booking.start_time} - {booking.end_time}
                       </p>
                     </div>
 
@@ -427,11 +429,11 @@ export default function RoomBookingHome() {
 
                     {rooms.map(room => {
                       const booking = getBookingForSlot(room.id, time);
-                      const isStartOfBooking = booking && booking.time === time;
+                      const isStartOfBooking = booking && booking.start_time === time;
                       const isPartOfBooking = bookings.some(b => {
-                        const startIdx = TIME_SLOTS.indexOf(b.time);
-                        const endIdx = TIME_SLOTS.indexOf(b.endTime);
-                        return b.roomId === room.id && timeIdx > startIdx && timeIdx < endIdx && b.date === selectedDate;
+                        const startIdx = TIME_SLOTS.indexOf(b.start_time);
+                        const endIdx = TIME_SLOTS.indexOf(b.end_time);
+                        return b.room_id === room.id && timeIdx > startIdx && timeIdx < endIdx && b.day === selectedDate;
                       });
 
                       if (isPartOfBooking) return null;
@@ -502,8 +504,8 @@ export default function RoomBookingHome() {
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Room</label>
                 <select
-                  value={newBooking.roomId}
-                  onChange={(e) => setNewBooking({ ...newBooking, roomId: e.target.value })}
+                  value={newBooking.room_id}
+                  onChange={(e) => setNewBooking({ ...newBooking, room_id: e.target.value })}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
                   <option value="">Select a room</option>
@@ -528,8 +530,8 @@ export default function RoomBookingHome() {
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Start Time</label>
                   <select
-                    value={newBooking.time}
-                    onChange={(e) => setNewBooking({ ...newBooking, time: e.target.value })}
+                    value={newBooking.start_time}
+                    onChange={(e) => setNewBooking({ ...newBooking, start_time: e.target.value })}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   >
                     <option value="">Select time</option>
@@ -539,8 +541,8 @@ export default function RoomBookingHome() {
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">End Time</label>
                   <select
-                    value={newBooking.endTime}
-                    onChange={(e) => setNewBooking({ ...newBooking, endTime: e.target.value })}
+                    value={newBooking.end_time}
+                    onChange={(e) => setNewBooking({ ...newBooking, end_time: e.target.value })}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   >
                     <option value="">Select time</option>
@@ -575,8 +577,8 @@ export default function RoomBookingHome() {
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Room</label>
                 <select
-                  value={editingBooking.roomId}
-                  onChange={(e) => setEditingBooking({ ...editingBooking, roomId: Number(e.target.value) })}
+                  value={editingBooking.room_id}
+                  onChange={(e) => setEditingBooking({ ...editingBooking, room_id: Number(e.target.value) })}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
                   {rooms.map(room => (
@@ -599,8 +601,8 @@ export default function RoomBookingHome() {
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Start Time</label>
                   <select
-                    value={editingBooking.time}
-                    onChange={(e) => setEditingBooking({ ...editingBooking, time: e.target.value })}
+                    value={editingBooking.start_time}
+                    onChange={(e) => setEditingBooking({ ...editingBooking, start_time: e.target.value })}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   >
                     {TIME_SLOTS.map(time => <option key={time} value={time}>{time}</option>)}
@@ -609,8 +611,8 @@ export default function RoomBookingHome() {
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">End Time</label>
                   <select
-                    value={editingBooking.endTime}
-                    onChange={(e) => setEditingBooking({ ...editingBooking, endTime: e.target.value })}
+                    value={editingBooking.end_time}
+                    onChange={(e) => setEditingBooking({ ...editingBooking, end_time: e.target.value })}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   >
                     {TIME_SLOTS.map(time => <option key={time} value={time}>{time}</option>)}
