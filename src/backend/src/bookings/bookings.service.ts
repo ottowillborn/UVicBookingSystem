@@ -87,12 +87,12 @@ export class BookingsService {
         });
     }
 
-    async createBooking(dto: DtoBooking) {
+    async createBooking(user_id: number, dto: DtoBooking) {
         const start_time = dto.start_time;
-        const end_time = dto.start_time;
+        const end_time = dto.end_time;
 
-        if (end_time < start_time) {
-            throw new BadRequestException('endTime must be after time');
+        if (end_time <= start_time) {
+            throw new BadRequestException('End time must be after start time');
         }
 
         // TODO: conflict check to prevent double bookings
@@ -100,7 +100,7 @@ export class BookingsService {
             INSERT INTO bookings (room_id, user_id, title, day, start_time, end_time)
             VALUES ($1, $2, $3, $4, $5, $6)
             RETURNING *`,
-            [dto.room_id, dto.user_id, dto.title, dto.day, dto.start_time, dto.end_time]
+            [dto.room_id, user_id, dto.title, dto.day, dto.start_time, dto.end_time]
         ))[0];
     }
 }

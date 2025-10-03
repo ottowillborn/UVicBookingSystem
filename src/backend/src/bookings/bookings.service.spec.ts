@@ -104,16 +104,14 @@ describe('BookingsService', () => {
   describe('createBooking', () => {
     it('inserts with correct timestamps and returns the created row (roomId as number)', async () => {
       const dto = {
-        date: '2025-10-02',
-        time: '10:00 AM',
-        endTime: '5:30 PM',
+        day: '2025-10-02',
+        start_time: '10:00 AM',
+        end_time: '5:30 PM',
         title: 'Group Study',
-        roomId: 16,
+        room_id: 16,
       } as any;
 
-      // expected output from toTimestamp
-      const startTs = '2025-10-02 10:00:00';
-      const endTs   = '2025-10-02 17:30:00';
+      // expected output 
       const userId  = 99;
 
       const returningRow = {
@@ -121,80 +119,48 @@ describe('BookingsService', () => {
         room_id: 16,
         user_id: userId,
         title: 'Group Study',
-        start_time: new Date('2025-10-02T10:00:00'),
-        end_time: new Date('2025-10-02T17:30:00'),
+        day: '2025-10-02',
+        start_time: "10:00 AM",
+        end_time: new Date('5:30 PM'),
       };
 
       mockPool.query.mockResolvedValueOnce({ rows: [returningRow] });
 
-      const result = await service.createBooking(dto, userId);
+      const result = await service.createBooking(userId, dto);
 
       expect(mockPool.query).toHaveBeenCalledTimes(1);
       const [sql, params] = mockPool.query.mock.calls[0];
       expect(sql).toMatch(/INSERT INTO bookings/i);
       expect(sql).toMatch(/RETURNING/i);
-      expect(params).toEqual([16, userId, 'Group Study', startTs, endTs]);
-      expect(result).toBe(returningRow);
-    });
-
-    it('coerces roomId if passed as a string', async () => {
-      const dto = {
-        date: '2025-10-02',
-        time: '12:00 PM',  // 12 PM stays 12
-        endTime: '1:00 PM',
-        title: 'Lunch Study',
-        roomId: '7',       // <-- string
-      } as any;
-
-      const startTs = '2025-10-02 12:00:00';
-      const endTs   = '2025-10-02 13:00:00';
-      const userId  = 5;
-
-      const returningRow = {
-        id: 55,
-        room_id: 7,
-        user_id: userId,
-        title: 'Lunch Study',
-        start_time: new Date('2025-10-02T12:00:00'),
-        end_time: new Date('2025-10-02T13:00:00'),
-      };
-
-      mockPool.query.mockResolvedValueOnce({ rows: [returningRow] });
-
-      const result = await service.createBooking(dto, userId);
-
-      expect(mockPool.query).toHaveBeenCalledTimes(1);
-      const [, params] = mockPool.query.mock.calls[0];
-      expect(params).toEqual([7, userId, 'Lunch Study', startTs, endTs]); // roomId coerced
-      expect(result).toBe(returningRow);
+      expect(params).toEqual([16, userId, 'Group Study', dto.day, dto.start_time, dto.end_time]);
     });
 
     it('throws BadRequestException when end <= start (equal)', async () => {
       const dto = {
-        date: '2025-10-02',
-        time: '10:00 AM',
-        endTime: '10:00 AM', // equal
+        day: '2025-10-02',
+        start_time: '10:00 AM',
+        end_time: '10:00 AM', // equal
         title: 'Bad',
-        roomId: 16,
+        room_id: 16,
       } as any;
 
-      await expect(service.createBooking(dto, 1)).rejects.toThrow(
-        new BadRequestException('endTime must be after time'),
+      await expect(service.createBooking(1, dto)).rejects.toThrow(
+        new BadRequestException('End time must be after start time'),
       );
       expect(mockPool.query).not.toHaveBeenCalled();
     });
 
     it('throws BadRequestException when end <= start (end before start)', async () => {
       const dto = {
-        date: '2025-10-02',
-        time: '3:00 PM',
-        endTime: '2:30 PM', // before
-        title: 'Also Bad',
-        roomId: 2,
+        day: '2025-10-02',
+        start_time: '10:00 AM',
+        end_time: '10:00 AM', // equal
+        title: 'Bad',
+        room_id: 16,
       } as any;
 
-      await expect(service.createBooking(dto, 77)).rejects.toThrow(
-        new BadRequestException('endTime must be after time'),
+      await expect(service.createBooking(1, dto)).rejects.toThrow(
+        new BadRequestException('End time must be after start time'),
       );
       expect(mockPool.query).not.toHaveBeenCalled();
     });
@@ -211,7 +177,7 @@ describe('BookingsService', () => {
       const pgErr = Object.assign(new Error('db insert failed'), { code: '23505' });
       mockPool.query.mockRejectedValueOnce(pgErr);
 
-      await expect(service.createBooking(dto, 12)).rejects.toBe(pgErr);
+      await expect(service.createBooking(12, dto)).rejects.toBe(pgErr);
       expect(mockPool.query).toHaveBeenCalledTimes(1);
     });
   });

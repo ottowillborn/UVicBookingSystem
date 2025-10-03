@@ -5,10 +5,6 @@ export class DtoBooking {
     @IsNotEmpty()
     room_id: number;
 
-    @IsInt()
-    @IsNotEmpty()
-    user_id: number;
-
     @IsString()
     title: string
 
