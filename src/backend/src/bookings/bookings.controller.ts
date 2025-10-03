@@ -35,7 +35,9 @@ export class BookingsController {
   }
 
   @Post()
-  async createBooking(@Body() dto: DtoBooking) {
-    return this.bookings.createBooking(dto);
+  async createBooking(@Req() req: any, @Body() dto: DtoBooking) {
+
+    const user_id = req.user.userId;
+    return this.bookings.createBooking(user_id, dto);
   }
 }
