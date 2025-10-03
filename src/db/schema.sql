@@ -32,8 +32,9 @@ CREATE TABLE room_connector_types (
 );
 
 CREATE TYPE USER_PERMS AS ENUM (
-    'basic',
-    'registrar'
+    'staff',
+    'registrar',
+    'admin'
 );
 
 CREATE TABLE users (
@@ -50,6 +51,7 @@ CREATE TABLE bookings (
     id SERIAL PRIMARY KEY,
     room_id INTEGER REFERENCES rooms(id) ON DELETE CASCADE,
     user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+    title TEXT,
     start_time TIMESTAMP NOT NULL,
     end_time TIMESTAMP NOT NULL,
     EXCLUDE USING GIST (
@@ -57,3 +59,5 @@ CREATE TABLE bookings (
         tsrange(start_time, end_time) WITH &&
     )
 );
+
+

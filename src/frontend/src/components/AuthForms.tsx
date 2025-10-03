@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { decodeClaims } from '../lib/auth';
 
 const formStyle: React.CSSProperties = {
   maxWidth: 340,
@@ -54,7 +55,7 @@ const titleStyle: React.CSSProperties = {
 
 export const AuthForms: React.FC = () => {
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
-  const [form, setForm] = useState({ email: '', password: '', permission: 'basic' });
+  const [form, setForm] = useState({ email: '', password: '', permission: 'staff' });
   const [loading, setLoading] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const navigate = useNavigate();
@@ -98,10 +99,21 @@ export const AuthForms: React.FC = () => {
 
       if (mode === 'signin') {
         setMsg('Signed in!');
-        localStorage.setItem('token', data.access_token);
-        setTimeout(() => {
-          window.location.href = '/';
-        }, 500); // Reloads and navigates to home
+        const acessToken = data.access_token;
+        localStorage.setItem('access_token', acessToken);
+        const claims = decodeClaims(acessToken);
+        const role = claims?.permission;
+
+        if (role == 'staff') {
+          navigate('/bookings/staff', { replace: true });
+        } else if (role == 'registrar') {
+          navigate('/bookings/registrar', { replace: true });
+        } else {
+          navigate('/Admin', { replace: true});
+        }
+        // setTimeout(() => {
+        //   window.location.href = '/';
+        // }, 500); // Reloads and navigates to home
       } else {
         setMsg('Account created! You can now sign in.');
         setMode('signin');
@@ -143,15 +155,16 @@ export const AuthForms: React.FC = () => {
           value={form.permission}
           onChange={handleChange}
         >
-          <option value="basic">Basic</option>
+          <option value="staff">Staff</option>
           <option value="registrar">Registrar</option>
+          <option value="admin">Admin</option>
         </select>
       )}
       <button style={buttonStyle} type="submit" disabled={loading}>
         {loading ? (mode === 'signin' ? 'Signing in...' : 'Signing up...') : mode === 'signin' ? 'Sign In' : 'Sign Up'}
       </button>
       {msg && (
-        <div style={{ color: msg.startsWith('Signed in!') ? '#059669' : '#ef4444', fontSize: 14, marginTop: 6 }}>
+        <div style={{ color: msg.startsWith('Signed in!') || msg.startsWith('Account created!') ? '#059669' : '#ef4444', fontSize: 14, marginTop: 6 }}>
           {msg}
         </div>
       )}
