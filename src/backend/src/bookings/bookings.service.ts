@@ -103,14 +103,8 @@ export class BookingsService {
             WHERE room_id = $1
             AND day = $4
             AND (
-                    -- New booking starts during an existing booking
-                    (start_time < $2 AND end_time > $2)
-                    -- New booking ends during an existing booking
-                OR (start_time < $3 AND end_time > $3)
-                    -- New booking completely contains an existing booking
-                OR (start_time >= $2 AND end_time <= $3)
-                    -- Existing booking completely contains the new booking
-                    -- (start_time <= $2 AND end_time >= $3)
+                start_time < $3 -- Existing booking starts before the new booking ends
+                AND end_time > $2 -- Existing booking ends after the new booking starts
             )
             LIMIT 1;
         `;
