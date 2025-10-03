@@ -101,13 +101,13 @@ describe('BookingsController', () => {
 
   describe('POST /bookings (createBooking)', () => {
     it('forwards dto to service and returns created row', async () => {
+      const req = makeReq(55, 'staff', "staff@user.ca");
       const dto: DtoBooking = {
         day: '2025-10-02',
         start_time: '10:00 AM',
         end_time: '5:30 PM',
         title: 'Group Study',
         room_id: 16 as any, // adjust if your DTO enforces number
-        user_id: 55
       } as any;
 
       const createdRow = {
@@ -122,10 +122,10 @@ describe('BookingsController', () => {
 
       mockBookingsService.createBooking.mockResolvedValueOnce(createdRow as any);
 
-      const result = await controller.createBooking(dto);
+      const result = await controller.createBooking(req, dto);
 
       expect(mockBookingsService.createBooking).toHaveBeenCalledTimes(1);
-      expect(mockBookingsService.createBooking).toHaveBeenCalledWith(dto, 55);
+      expect(mockBookingsService.createBooking).toHaveBeenCalledWith(55, dto);
       expect(result).toBe(createdRow);
     });
   });
