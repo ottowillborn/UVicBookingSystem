@@ -1,0 +1,29 @@
+meta {
+  name: Create Booking
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:4000/bookings
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+  {
+    "day": "2025-10-01",
+    "end_time": "5:30 PM",
+    "room_id": "38",
+    "start_time": "10:00 AM",
+    "title": "This is a test"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

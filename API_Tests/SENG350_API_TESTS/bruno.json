@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "SENG350_API_TESTS",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

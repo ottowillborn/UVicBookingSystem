@@ -1,0 +1,36 @@
+meta {
+  name: Sign-Up
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:4000/auth/register
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "password": "123456",
+    "user_email": "99e1sdjgh32sdd4@emaidl.ca",
+    "user_permission": "staff"
+  }
+}
+
+script:pre-request {
+  bru.deleteAllVars();
+}
+
+script:post-response {
+  const user = res.getBody();
+  bru.setVar("user_email", user.user_email);
+  bru.setVar("user_permission", user.user_permission);
+  bru.setVar("user_id",user.id);
+  
+  
+}
+
+settings {
+  encodeUrl: true
+}

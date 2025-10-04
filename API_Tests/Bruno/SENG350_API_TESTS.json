@@ -1,0 +1,267 @@
+{
+  "name": "SENG350_API_TESTS",
+  "version": "1",
+  "items": [
+    {
+      "type": "folder",
+      "name": "Authentication",
+      "filename": "Authentication",
+      "seq": 1,
+      "root": {
+        "request": {
+          "auth": {
+            "mode": "inherit"
+          }
+        },
+        "meta": {
+          "name": "Authentication",
+          "seq": 1
+        }
+      },
+      "items": [
+        {
+          "type": "folder",
+          "name": "Staff",
+          "filename": "Staff",
+          "seq": 1,
+          "root": {
+            "request": {
+              "auth": {
+                "mode": "inherit"
+              }
+            },
+            "meta": {
+              "name": "Staff",
+              "seq": 1
+            }
+          },
+          "items": [
+            {
+              "type": "http",
+              "name": "Get All Rooms",
+              "filename": "Get All Rooms.bru",
+              "seq": 4,
+              "settings": {
+                "encodeUrl": true
+              },
+              "tags": [],
+              "request": {
+                "url": "http://localhost:4000/rooms",
+                "method": "GET",
+                "headers": [],
+                "params": [],
+                "body": {
+                  "mode": "none",
+                  "formUrlEncoded": [],
+                  "multipartForm": [],
+                  "file": []
+                },
+                "script": {},
+                "vars": {},
+                "assertions": [],
+                "tests": "",
+                "docs": "",
+                "auth": {
+                  "mode": "bearer",
+                  "bearer": {
+                    "token": "{{access_token}}"
+                  }
+                }
+              }
+            },
+            {
+              "type": "http",
+              "name": "Sign-In",
+              "filename": "Sign-In.bru",
+              "seq": 2,
+              "settings": {
+                "encodeUrl": true
+              },
+              "tags": [],
+              "request": {
+                "url": "http://localhost:4000/auth/login",
+                "method": "POST",
+                "headers": [],
+                "params": [],
+                "body": {
+                  "mode": "json",
+                  "json": "{\n  \"password\": \"{{all_user_password}}\",\n  \"user_email\": \"{{user_email}}\"\n}",
+                  "formUrlEncoded": [],
+                  "multipartForm": [],
+                  "file": []
+                },
+                "script": {
+                  "res": "const response = res.getBody(\"access_token\");\nbru.setVar(\"access_token\", response.access_token);"
+                },
+                "vars": {},
+                "assertions": [],
+                "tests": "",
+                "docs": "",
+                "auth": {
+                  "mode": "none"
+                }
+              }
+            },
+            {
+              "type": "http",
+              "name": "Sign-Up",
+              "filename": "Sign-Up.bru",
+              "seq": 1,
+              "settings": {
+                "encodeUrl": true
+              },
+              "tags": [],
+              "request": {
+                "url": "http://localhost:4000/auth/register",
+                "method": "POST",
+                "headers": [],
+                "params": [],
+                "body": {
+                  "mode": "json",
+                  "json": "{\n  \"password\": \"123456\",\n  \"user_email\": \"99e1sdjgh32sdd4@emaidl.ca\",\n  \"user_permission\": \"staff\"\n}",
+                  "formUrlEncoded": [],
+                  "multipartForm": [],
+                  "file": []
+                },
+                "script": {
+                  "req": "bru.deleteAllVars();",
+                  "res": "const user = res.getBody();\nbru.setVar(\"user_email\", user.user_email);\nbru.setVar(\"user_permission\", user.user_permission);\nbru.setVar(\"user_id\",user.id);\n\n"
+                },
+                "vars": {},
+                "assertions": [],
+                "tests": "",
+                "docs": "",
+                "auth": {
+                  "mode": "inherit"
+                }
+              }
+            },
+            {
+              "type": "http",
+              "name": "all users (testing a authorized endpoint)",
+              "filename": "all users (testing a authorized endpoint).bru",
+              "seq": 3,
+              "settings": {
+                "encodeUrl": true
+              },
+              "tags": [],
+              "request": {
+                "url": "http://localhost:4000/users",
+                "method": "GET",
+                "headers": [],
+                "params": [],
+                "body": {
+                  "mode": "none",
+                  "formUrlEncoded": [],
+                  "multipartForm": [],
+                  "file": []
+                },
+                "script": {},
+                "vars": {},
+                "assertions": [],
+                "tests": "",
+                "docs": "",
+                "auth": {
+                  "mode": "bearer",
+                  "bearer": {
+                    "token": "{{access_token}}"
+                  }
+                }
+              }
+            },
+            {
+              "type": "http",
+              "name": "Create Booking",
+              "filename": "Create Booking.bru",
+              "seq": 5,
+              "settings": {
+                "encodeUrl": true
+              },
+              "tags": [],
+              "request": {
+                "url": "http://localhost:4000/bookings",
+                "method": "POST",
+                "headers": [],
+                "params": [],
+                "body": {
+                  "mode": "json",
+                  "json": "{\n  \"day\": \"2025-10-01\",\n  \"end_time\": \"5:30 PM\",\n  \"room_id\": \"38\",\n  \"start_time\": \"10:00 AM\",\n  \"title\": \"This is a test\"\n}",
+                  "formUrlEncoded": [],
+                  "multipartForm": [],
+                  "file": []
+                },
+                "script": {},
+                "vars": {},
+                "assertions": [],
+                "tests": "",
+                "docs": "",
+                "auth": {
+                  "mode": "bearer",
+                  "bearer": {
+                    "token": "{{access_token}}"
+                  }
+                }
+              }
+            },
+            {
+              "type": "http",
+              "name": "Get Bookings For Date",
+              "filename": "Get Bookings For Date.bru",
+              "seq": 6,
+              "settings": {
+                "encodeUrl": true
+              },
+              "tags": [],
+              "request": {
+                "url": "",
+                "method": "GET",
+                "headers": [],
+                "params": [],
+                "body": {
+                  "mode": "none",
+                  "formUrlEncoded": [],
+                  "multipartForm": [],
+                  "file": []
+                },
+                "script": {},
+                "vars": {},
+                "assertions": [],
+                "tests": "",
+                "docs": "",
+                "auth": {
+                  "mode": "inherit"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "activeEnvironmentUid": "EffyNp1jPQeSZc9DB2Y7J",
+  "environments": [
+    {
+      "variables": [
+        {
+          "name": "all_user_password",
+          "value": "123456",
+          "enabled": true,
+          "secret": false,
+          "type": "text"
+        }
+      ],
+      "name": "SENG350"
+    }
+  ],
+  "brunoConfig": {
+    "version": "1",
+    "name": "SENG350_API_TESTS",
+    "type": "collection",
+    "ignore": [
+      "node_modules",
+      ".git"
+    ],
+    "size": 0.0014314651489257812,
+    "filesCount": 7
+  }
+}
