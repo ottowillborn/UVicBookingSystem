@@ -3,4 +3,4 @@
 # to ignore. This should be build output, packages, etc. 
 
 # MAC Stuff
-/.DS_Store
+.DS_Store
