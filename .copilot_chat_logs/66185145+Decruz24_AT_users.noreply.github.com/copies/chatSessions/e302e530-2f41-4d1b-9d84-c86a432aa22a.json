@@ -1,0 +1,65 @@
+{
+  "version": 3,
+  "requesterUsername": "Decruz24",
+  "requesterAvatarIconUri": {
+    "$mid": 1,
+    "path": "/u/66185145",
+    "scheme": "https",
+    "authority": "avatars.githubusercontent.com",
+    "query": "v=4"
+  },
+  "responderUsername": "GitHub Copilot",
+  "responderAvatarIconUri": {
+    "id": "copilot"
+  },
+  "initialLocation": "editor",
+  "requests": [
+    {
+      "requestId": "request_03a0d90c-c5eb-4473-9831-5d5ad9c6bef5",
+      "message": {
+        "text": "",
+        "parts": []
+      },
+      "variableData": {
+        "variables": []
+      },
+      "response": [
+        {
+          "kind": "textEditGroup",
+          "uri": {
+            "$mid": 1,
+            "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/hooks/useConfirmModal.tsx",
+            "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/hooks/useConfirmModal.tsx",
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/hooks/useConfirmModal.tsx",
+            "scheme": "file"
+          },
+          "edits": [
+            [],
+            [
+              {
+                "text": "import React, { useState } from \"react\";\n\nexport function useConfirmModal() {\n  const [visible, setVisible] = useState(false);\n  const [message, setMessage] = useState(\"\");\n  const [title, setTitle] = useState(\"\");\n  const [onConfirm, setOnConfirm] = useState<(() => void) | null>(null);\n\n  const showConfirm = (\n    msg: string,\n    confirmTitle: string = \"Confirm\",\n    onConfirmCallback: () => void\n  ) => {\n    setMessage(msg);\n    setTitle(confirmTitle);\n    setOnConfirm(() => onConfirmCallback);\n    setVisible(true);\n  };\n\n  const ConfirmModal = visible ? (\n    <div className=\"fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-30\">\n      <div className=\"bg-white rounded-lg shadow-lg p-6 min-w-[300px]\">\n        <h2 className=\"text-lg font-bold mb-2\">{title}</h2>\n        <p className=\"mb-4\">{message}</p>\n        <div className=\"flex justify-end gap-2\">\n          <button\n            className=\"px-4 py-2 bg-gray-200 rounded hover:bg-gray-300\"\n            onClick={() => setVisible(false)}\n          >\n            Cancel\n          </button>\n          <button\n            className=\"px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700\"\n            onClick={() => {\n              setVisible(false);\n              if (onConfirm) onConfirm();\n            }}\n          >\n            Confirm\n          </button>\n        </div>\n      </div>\n    </div>\n  ) : null;\n\n  return { showConfirm, ConfirmModal };\n}",
+                "range": {
+                  "startLineNumber": 1,
+                  "startColumn": 1,
+                  "endLineNumber": 1,
+                  "endColumn": 1
+                }
+              }
+            ],
+            []
+          ],
+          "done": true
+        }
+      ],
+      "responseId": "response_f7f5f0f1-c6a5-45f8-89ca-33bc4be060e7",
+      "isCanceled": false,
+      "contentReferences": [],
+      "codeCitations": [],
+      "timestamp": 1759552134045
+    }
+  ],
+  "sessionId": "e302e530-2f41-4d1b-9d84-c86a432aa22a",
+  "creationDate": 1759552134038,
+  "isImported": false,
+  "lastMessageDate": 1759552134045
+}
