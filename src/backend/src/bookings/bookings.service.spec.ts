@@ -255,14 +255,15 @@ describe('BookingsService', () => {
 
     it('successfully updates a booking owned by the user and returns the updated row', async () => {
       // Setup
+      mockPool.query.mockResolvedValueOnce({ rows: [] }); // No conflict
       mockPool.query.mockResolvedValueOnce({ rows: [updatedRow] });
 
       // Trigger
       const result = await service.updateBooking(OWNER_ID, updateDto);
 
       // Validation
-      expect(mockPool.query).toHaveBeenCalledTimes(1);
-      const [sql, params] = mockPool.query.mock.calls[0];
+      expect(mockPool.query).toHaveBeenCalledTimes(2);
+      const [sql, params] = mockPool.query.mock.calls[1];
 
       expect(sql).toMatch(/UPDATE bookings/i);
       // Check the WHERE clause includes both id and user_id for security
@@ -293,13 +294,14 @@ describe('BookingsService', () => {
     it('returns undefined if the user tries to update a booking they do not own (0 rows updated)', async () => {
       const ANOTHER_USER_ID = 999;
       // Mock the query to return 0 rows updated
+      mockPool.query.mockResolvedValueOnce({ rows: [] }); // No conflicts
       mockPool.query.mockResolvedValueOnce({ rows: [] });
 
       // Trigger
       const result = await service.updateBooking(ANOTHER_USER_ID, updateDto);
 
       // Validation
-      expect(mockPool.query).toHaveBeenCalledTimes(1);
+      expect(mockPool.query).toHaveBeenCalledTimes(2);
       // The service implementation accesses the first element of the result, which is undefined when 0 rows are returned
       expect(result).toBeUndefined();
     });

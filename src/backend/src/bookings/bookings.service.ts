@@ -1,5 +1,4 @@
 import { Inject, Injectable, BadRequestException, ConflictException } from '@nestjs/common';
-import { Inject, Injectable, BadRequestException, ConflictException } from '@nestjs/common';
 import { Pool } from 'pg';
 import { PG_POOL } from '../db-access/db-access.module';
 import { DtoBooking, isTimeValid } from '../data/booking.dto';
