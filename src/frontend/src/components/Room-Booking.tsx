@@ -1,9 +1,10 @@
-// Maybe with the help of prompt 
-
+// Made with the help of prompt 
 import React, { useEffect, useMemo, useState } from 'react';
 import { Calendar, Clock, MapPin, Plus, X, Edit2, Trash2, User, LogOut } from 'lucide-react';
 import { api } from '../lib/api';           
 import { decodeClaims } from '../lib/auth';  
+import { useErrorModal } from "../hooks/UseErrorModal";
+import { useConfirmModal } from "../hooks/useConfirmModal";
 
 type Role = 'staff' | 'registrar' | 'admin';
 
@@ -40,7 +41,7 @@ interface Room {
 const TIME_SLOTS = [
   '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM', '12:00 PM', '12:30 PM',
   '1:00 PM', '1:30 PM', '2:00 PM', '2:30 PM', '3:00 PM', '3:30 PM',
-  '4:00 PM', '4:30 PM', '5:00 PM'
+  '4:00 PM', '4:30 PM', '5:00 PM', '5:30 PM'
 ];
 
 // turn "10:30:00" or ISO "...T10:30:00Z" into "10:30 AM"
@@ -61,10 +62,8 @@ function toSlotLabel(input: string): string {
     H = H % 12; if (H === 0) H = 12;
     return `${H}:${M} ${ap}`;
   }
-  return input; // fallback
+  return input; 
 }
-
-const dayKey = (isoOrYmd: string) => isoOrYmd.slice(0, 10); // "YYYY-MM-DD"
 
 export default function RoomBookingHome() {
 
@@ -73,6 +72,9 @@ export default function RoomBookingHome() {
   
   const role = (claims?.permission as Role) || 'staff';
   const currentUserId = Number(claims?.sub ?? -1);
+
+  const { showError, ErrorModal } = useErrorModal();
+  const { showConfirm, ConfirmModal } = useConfirmModal();
 
   // Rooms (server)
   // Start a empty state variable to hold all rooms
@@ -195,7 +197,16 @@ export default function RoomBookingHome() {
       setNewBooking({ room_id: '', day: '', start_time: '', end_time: '', title: '' });
     } catch (e: any) {
       console.error('Create booking failed:', e?.response?.data || e);
-      alert(e?.response?.data?.message || 'Failed to create booking');
+
+      if (e?.response?.status === 409) {
+        showError("The requested time slot for this room is already booked.", "Booking error");
+      }
+      else if (e?.response?.data?.message) {
+        showError(e?.response?.data?.message , "Booking error");
+      }
+      else {
+        showError("An unknown error occurred while creating the booking.", "Booking error");
+      }
     }
   };
 
@@ -203,30 +214,35 @@ export default function RoomBookingHome() {
     if (role !== 'staff' || !editingBooking) return;
     try {
       await api.put(`/bookings/${editingBooking.id}`, {
-        id: editingBooking.id,
-        room_id: Number(editingBooking.room_id),
+        date: selectedDate,
+        time: editingBooking.start_time,
+        endTime: editingBooking.end_time,
         title: editingBooking.title,
-        day: selectedDate,
-        start_time: editingBooking.start_time,
-        end_time: editingBooking.end_time,
+        room_id: Number(editingBooking.room_id),
       });
 
       await refetchBookingsForDay();
       setEditingBooking(null);
     } catch (e: any) {
       console.error('Update booking failed:', e?.response?.data || e);
-      alert(e?.response?.data?.message || 'Failed to update booking');
+      showError('Failed to update booking', "Update error");
     }
   };
 
   const handleDeleteBooking = async (id: number) => {
-    if (!window.confirm('Are you sure you want to cancel this booking?')) return;
-    try {
-      await api.delete(`/bookings/${id}`);
-      await refetchBookingsForDay();
-    } catch (e: any) {
-      alert(e?.response?.data?.message || 'Failed to delete booking');
-    }
+    showConfirm(
+      "Are you sure you want to PERMANENTLY delete this booking?",
+      "Delete Booking",
+      async () => { // this happens if confirmed
+        try {
+          await api.delete(`/bookings/${id}`);
+          await refetchBookingsForDay();
+        } catch (e: any) {
+          console.error('Delete booking failed:', e?.response?.data || e);
+          showError(e?.response?.data?.message || 'Failed to delete booking', "Delete error");
+        }
+      }
+    );
   };
 
   const refetchBookingsForDay = async () => {
@@ -286,6 +302,10 @@ export default function RoomBookingHome() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      {/* Error Modal */}
+      {ErrorModal}
+      {/* Confirm Modal */}
+      {ConfirmModal}
       {/* Header */}
       <header className="bg-white shadow-sm border-b border-gray-200">
         <div className="max-w-screen-2xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
@@ -597,6 +617,7 @@ export default function RoomBookingHome() {
                 </div>
               </div>
               <div className="flex gap-3 pt-4">
+                
                 <button onClick={handleCreateBooking} className="flex-1 px-4 py-2 bg-gradient-to-r from-red-500 to-orange-400 text-white rounded-lg hover:from-red-600 hover:to-orange-500 transition-colors">
                   Create Booking
                 </button>
