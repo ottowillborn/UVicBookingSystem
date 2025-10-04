@@ -1,4 +1,4 @@
-import { Inject, Injectable, BadRequestException } from '@nestjs/common';
+import { Inject, Injectable, BadRequestException, ConflictException } from '@nestjs/common';
 import { Pool } from 'pg';
 import { PG_POOL } from '../db-access/db-access.module';
 import { DtoBooking, isTimeValid } from '../data/booking.dto';
@@ -83,7 +83,27 @@ export class BookingsService {
     async createBooking(user_id: number, dto: DtoBooking) {
         BookingsService.validate(dto);
 
-        // TODO: conflict check to prevent double bookings
+        
+        // conflict check to prevent double bookings
+        const conflictQuery = `
+            SELECT id
+            FROM bookings
+            WHERE room_id = $1
+            AND day = $4
+            AND (
+                start_time < $3 -- Existing booking starts before the new booking ends
+                AND end_time > $2 -- Existing booking ends after the new booking starts
+            )
+            LIMIT 1;
+        `;
+
+        // query for any conflicting bookings
+        const { rows: conflictRows } = await this.pool.query(conflictQuery, [dto.room_id, dto.start_time, dto.end_time, dto.day]);
+
+        if (conflictRows.length > 0) {
+            // A conflicting booking was found. Throw an error.
+            throw new ConflictException('The requested time slot for this room is already booked.');
+        }
         return (await this.pool.query(`
             INSERT INTO bookings (room_id, user_id, title, day, start_time, end_time)
             VALUES ($1, $2, $3, $4, $5, $6)
@@ -94,6 +114,29 @@ export class BookingsService {
 
     async updateBooking(user_id: number, dto: DtoBooking) {
         BookingsService.validate(dto);
+
+        // conflict check to prevent double bookings
+        // Note: We must exclude the booking being updated (dto.id)
+        const conflictQuery = `
+            SELECT id
+            FROM bookings
+            WHERE room_id = $1
+            AND day = $4
+            AND id != $5 -- Exclude the current booking being updated
+            AND (
+                start_time < $3 -- Existing booking starts before the new booking ends
+                AND end_time > $2 -- Existing booking ends after the new booking starts
+            )
+            LIMIT 1;
+        `;
+
+        // The parameters are: room_id ($1), start_time ($2), end_time ($3), day ($4), and the ID of the booking being updated ($5)
+        const { rows: conflictRows } = await this.pool.query(conflictQuery, [dto.room_id, dto.start_time, dto.end_time, dto.day, dto.id]);
+
+        if (conflictRows.length > 0) {
+            // A conflicting booking was found. Throw an error.
+            throw new ConflictException('The requested time slot for this room is already booked by another reservation.');
+        }
 
         return (await this.pool.query(`
             UPDATE bookings

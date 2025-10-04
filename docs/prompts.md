@@ -437,3 +437,114 @@ describe('deleteBooking', () => {
     });
   });
 ```
+
+## Prompt 8.2 With Gemini:
+### Prompt: Please add the booking conflict check to the updateBooking endpoint:
+ ```ts
+async createBooking(user_id: number, dto: DtoBooking) {
+        BookingsService.validate(dto);
+
+        
+        // conflict check to prevent double bookings
+        const conflictQuery = `
+            SELECT id
+            FROM bookings
+            WHERE room_id = $1
+            AND day = $4
+            AND (
+                    -- New booking starts during an existing booking
+                    (start_time < $2 AND end_time > $2)
+                    -- New booking ends during an existing booking
+                OR (start_time < $3 AND end_time > $3)
+                    -- New booking completely contains an existing booking
+                OR (start_time >= $2 AND end_time <= $3)
+                    -- Existing booking completely contains the new booking
+                    -- (start_time <= $2 AND end_time >= $3)
+            )
+            LIMIT 1;
+        `;
+
+        // query for any conflicting bookings
+        const { rows: conflictRows } = await this.pool.query(conflictQuery, [dto.room_id, dto.start_time, dto.end_time, dto.day]);
+
+        if (conflictRows.length > 0) {
+            // A conflicting booking was found. Throw an error.
+            throw new ConflictException('The requested time slot for this room is already booked.');
+        }
+        return (await this.pool.query(`
+            INSERT INTO bookings (room_id, user_id, title, day, start_time, end_time)
+            VALUES ($1, $2, $3, $4, $5, $6)
+            RETURNING *`,
+            [dto.room_id, user_id, dto.title, dto.day, dto.start_time, dto.end_time]
+        )).rows[0];
+    }
+
+    async updateBooking(user_id: number, dto: DtoBooking) {
+        BookingsService.validate(dto);
+
+        return (await this.pool.query(`
+            UPDATE bookings
+            SET
+                room_id = $1,
+                title = $2,
+                day = $3,
+                start_time = $4,
+                end_time = $5
+            WHERE
+                id = $6 AND
+                user_id = $7
+            RETURNING *`,
+            [dto.room_id, dto.title, dto.day, dto.start_time, dto.end_time, dto.id, user_id]
+        )).rows[0];
+    }
+```
+### Response:
+```ts
+ async updateBooking(user_id: number, dto: DtoBooking) {
+        BookingsService.validate(dto);
+
+        // conflict check to prevent double bookings
+        // Note: We must exclude the booking being updated (dto.id)
+        const conflictQuery = `
+            SELECT id
+            FROM bookings
+            WHERE room_id = $1
+            AND day = $4
+            AND id != $5 -- Exclude the current booking being updated
+            AND (
+                -- New booking starts during an existing booking
+                (start_time < $2 AND end_time > $2)
+                -- New booking ends during an existing booking
+                OR (start_time < $3 AND end_time > $3)
+                -- New booking completely contains an existing booking
+                OR (start_time >= $2 AND end_time <= $3)
+                -- Existing booking completely contains the new booking (This case is covered by the first three, but including it for completeness/clarity)
+                OR (start_time <= $2 AND end_time >= $3) 
+            )
+            LIMIT 1;
+        `;
+
+        // The parameters are: room_id ($1), start_time ($2), end_time ($3), day ($4), and the ID of the booking being updated ($5)
+        const { rows: conflictRows } = await this.pool.query(conflictQuery, [dto.room_id, dto.start_time, dto.end_time, dto.day, dto.id]);
+
+        if (conflictRows.length > 0) {
+            // A conflicting booking was found. Throw an error.
+            throw new ConflictException('The requested time slot for this room is already booked by another reservation.');
+        }
+
+        return (await this.pool.query(`
+            UPDATE bookings
+            SET
+                room_id = $1,
+                title = $2,
+                day = $3,
+                start_time = $4,
+                end_time = $5
+            WHERE
+                id = $6 AND
+                user_id = $7
+            RETURNING *`,
+            [dto.room_id, dto.title, dto.day, dto.start_time, dto.end_time, dto.id, user_id]
+        )).rows[0];
+    }
+    ```

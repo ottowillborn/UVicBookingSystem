@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, ConflictException } from '@nestjs/common';
 import { BookingsService } from './bookings.service';
 import { PG_POOL } from '../db-access/db-access.module';
 
@@ -113,7 +113,7 @@ describe('BookingsService', () => {
 
       // expected output 
       const userId  = 99;
-
+      const conflictCheckResult = { rows: [] }; // no conflicts
       const returningRow = {
         id: 123,
         room_id: 16,
@@ -123,17 +123,26 @@ describe('BookingsService', () => {
         start_time: "10:00 AM",
         end_time: new Date('5:30 PM'),
       };
-
-      mockPool.query.mockResolvedValueOnce({ rows: [returningRow] });
+      
+      // Mock the 2 queries: conflict check + insert
+      mockPool.query
+        .mockResolvedValueOnce(conflictCheckResult)
+        .mockResolvedValueOnce({ rows: [returningRow] });
 
       const result = await service.createBooking(userId, dto);
 
-      expect(mockPool.query).toHaveBeenCalledTimes(1);
-      const [sql, params] = mockPool.query.mock.calls[0];
+      // Verification: Database Interaction (Two calls expected)
+      expect(mockPool.query).toHaveBeenCalledTimes(2);
+
+      // Verification for the second call (The INSERT)
+      const [sql, params] = mockPool.query.mock.calls[1]; // Use index 1 for the second call
       expect(sql).toMatch(/INSERT INTO bookings/i);
       expect(sql).toMatch(/RETURNING/i);
       expect(params).toEqual([16, userId, 'Group Study', dto.day, dto.start_time, dto.end_time]);
-    });
+
+      // Verification for the service return value
+      expect(result).toEqual(returningRow);
+  })
 
     it('throws BadRequestException when end <= start (equal)', async () => {
       const dto = {
@@ -163,6 +172,54 @@ describe('BookingsService', () => {
         new BadRequestException('End time must be after start time'),
       );
       expect(mockPool.query).not.toHaveBeenCalled();
+    });
+
+    it('throws ConflictException if the requested slot is already booked', async () => {
+      const userId = 99;
+      const existingRoomId = 16;
+      const dto = {
+        day: '2025-10-02',
+        start_time: '11:00 AM', // Start time overlaps with the existing booking
+        end_time: '12:00 PM', // End time overlaps
+        title: 'New Conflicting Study',
+        room_id: existingRoomId,
+      } as any;
+
+      // Mock the Conflict Result
+      const conflictingRow = {
+        id: 456, // An ID for the existing, conflicting booking
+        room_id: existingRoomId,
+        title: 'Existing Booking',
+        day: '2025-10-02',
+        start_time: '10:00 AM', // Existing booking starts before the new one
+        end_time: '1:00 PM', // Existing booking ends after the new one
+      };
+
+      // The conflict check must return a row to signify a conflict.
+      const conflictCheckResult = { rows: [conflictingRow] };
+
+      // Mock the Database Call
+      mockPool.query
+        .mockResolvedValueOnce(conflictCheckResult) // <-- Returns a conflict row
+        .mockResolvedValueOnce(null); // <-- Never called, but chained for safety
+
+      // Check for ConflictException
+      await expect(service.createBooking(userId, dto)).rejects.toThrow(
+        ConflictException,
+      );
+
+      //Verify the database was only called once
+      expect(mockPool.query).toHaveBeenCalledTimes(1);
+
+      // Verify the SQL used was for the conflict check
+      const [conflictSql, conflictParams] = mockPool.query.mock.calls[0];
+      expect(conflictSql).toMatch(/SELECT\s+id\s+FROM\s+bookings/i);
+      expect(conflictParams).toEqual([
+        dto.room_id,
+        dto.start_time,
+        dto.end_time,
+        dto.day,
+      ]);
     });
 
     it('surfaces DB errors (e.g., unique violation on conflict check later)', async () => {
@@ -198,14 +255,15 @@ describe('BookingsService', () => {
 
     it('successfully updates a booking owned by the user and returns the updated row', async () => {
       // Setup
+      mockPool.query.mockResolvedValueOnce({ rows: [] }); // No conflict
       mockPool.query.mockResolvedValueOnce({ rows: [updatedRow] });
 
       // Trigger
       const result = await service.updateBooking(OWNER_ID, updateDto);
 
       // Validation
-      expect(mockPool.query).toHaveBeenCalledTimes(1);
-      const [sql, params] = mockPool.query.mock.calls[0];
+      expect(mockPool.query).toHaveBeenCalledTimes(2);
+      const [sql, params] = mockPool.query.mock.calls[1];
 
       expect(sql).toMatch(/UPDATE bookings/i);
       // Check the WHERE clause includes both id and user_id for security
@@ -236,13 +294,14 @@ describe('BookingsService', () => {
     it('returns undefined if the user tries to update a booking they do not own (0 rows updated)', async () => {
       const ANOTHER_USER_ID = 999;
       // Mock the query to return 0 rows updated
+      mockPool.query.mockResolvedValueOnce({ rows: [] }); // No conflicts
       mockPool.query.mockResolvedValueOnce({ rows: [] });
 
       // Trigger
       const result = await service.updateBooking(ANOTHER_USER_ID, updateDto);
 
       // Validation
-      expect(mockPool.query).toHaveBeenCalledTimes(1);
+      expect(mockPool.query).toHaveBeenCalledTimes(2);
       // The service implementation accesses the first element of the result, which is undefined when 0 rows are returned
       expect(result).toBeUndefined();
     });
