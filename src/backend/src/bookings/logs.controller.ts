@@ -5,7 +5,7 @@ import * as path from 'path';
 
 @Controller('logs')
 @UseGuards(JwtAuthGuard)
-export class     {
+export class LogsController {
   @Get('audit')
   async getAuditLogs(@Req() req: any) {
     // Check for Administrator Permission
