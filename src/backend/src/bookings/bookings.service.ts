@@ -75,7 +75,7 @@ export class BookingsService {
     }
 
     static validate(dto: DtoBooking) {
-        if(!isTimeValid(dto)) throw new BadRequestException(
+        if (!isTimeValid(dto)) throw new BadRequestException(
             'End time must be after start time'
         );
     }
@@ -83,7 +83,7 @@ export class BookingsService {
     async createBooking(user_id: number, dto: DtoBooking) {
         BookingsService.validate(dto);
 
-        
+
         // conflict check to prevent double bookings
         const conflictQuery = `
             SELECT id
@@ -154,13 +154,22 @@ export class BookingsService {
         )).rows[0];
     }
 
-    async deleteBooking(user_id: number, booking_id: number) {
+    async fetchBookingOwner(booking_id: number) {
+        return (await this.pool.query(`
+            SELECT user_id
+            FROM bookings
+            WHERE id = $1
+            LIMIT 1`,
+            [booking_id]
+        )).rows[0].user_id;
+    }
+
+    async deleteBooking(booking_id: number) {
         return (await this.pool.query(`
             DELETE FROM bookings
             WHERE
-                id = $1 AND
-                user_id = $2`,
-            [booking_id, user_id]
+                id = $1`,
+            [booking_id]
         )).rows[0];
     }
 }

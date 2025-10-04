@@ -1,4 +1,4 @@
-import { Controller, Get, Post, UseGuards, Query, Body, Req, HttpException, HttpStatus, Put, Param, ParseIntPipe, Delete } from '@nestjs/common';
+import { Controller, Get, Post, UseGuards, Query, Body, Req, HttpException, HttpStatus, Put, Param, ParseIntPipe, Delete, ForbiddenException } from '@nestjs/common';
 import { BookingsService } from './bookings.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { DtoBooking } from '../data/booking.dto';
@@ -43,12 +43,28 @@ export class BookingsController {
   @Put(':id')
   async updateBooking(@Req() req: any, @Body() dto: DtoBooking) {
     const user_id = req.user.userId;
+    console.log(req.user);
+
     return this.bookings.updateBooking(user_id, dto);
   }
 
   @Delete(':id')
   async deleteBooking(@Req() req: any, @Param('id') booking_id) {
-    const user_id = req.user.userId;
-    return this.bookings.deleteBooking(user_id, booking_id);
+    const req_user_perms = req.user.permission;
+    if (req_user_perms == 'admin' || req_user_perms == 'registrar') {
+      // admin can delete any booking
+      return this.bookings.deleteBooking(booking_id);
+    }
+
+    const req_user_id = req.user.userId;
+    const user_id_owner = await this.bookings.fetchBookingOwner(booking_id);
+    if (req_user_id == user_id_owner) {
+      // staff is deleting their own booking
+      return this.bookings.deleteBooking(booking_id);
+    }
+
+    // should never get to this point anyways;
+    // it would mean the frontend is screwed up
+    throw new ForbiddenException('Invalid permission to delete booking');
   }
 }
