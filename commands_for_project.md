@@ -23,16 +23,16 @@ Delete all volumes available
 ### Docker start up
 
 After changing a Dockerfile or anything in a service’s build context:
-`docker compose up -d --build`
+`group_7_proj/src> docker compose up -d --build`
 
 Just start already-built services:
-`docker compose up -d`
+`group_7_proj/src> docker compose up -d`
 
 Rebuild/start only one service:
-`docker compose up -d --build backend`
+`group_7_proj/src> docker compose up -d --build backend`
 
 If you want to watch logs live (foreground):
-`docker compose up (no -d)`
+`group_7_proj/src> docker compose up (no -d)`
 
 ### Docker database
 
