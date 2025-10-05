@@ -53,3 +53,15 @@ group_7_proj/src> docker compose run backend npm run test
 ```bash
 group_7_proj/src> docker compose down db
 ```
+
+## Running performance tests
+
+1. Start all services as dictated above
+
+2. Then use
+
+```
+docker compose run --rm k6 run /scripts/test_api_performance.js
+```
+
+to run performance tests locally
