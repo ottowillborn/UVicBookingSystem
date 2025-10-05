@@ -23,7 +23,7 @@ services:
     image: public.ecr.aws/bitnami/grafana-k6:latest
     working_dir: /scripts
     volumes:
-      - ${PWD}/tests/performance:/scripts
+      - tests/performance:/scripts
     depends_on:
       - backend
       - frontend
