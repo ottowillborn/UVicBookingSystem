@@ -1,6 +1,6 @@
 This is our cycle 1 rendition of a web application used to facilitate UVic room booking. This file contains instructions for building and testing our application.
 
-# Team Members
+## Team Members
 | V#   | Name     |
 | ---- | -------- |
 | V00707728 | Zachary Toews |
@@ -8,45 +8,48 @@ This is our cycle 1 rendition of a web application used to facilitate UVic room 
 | V00953791 | Otto Willborn |
 | V00975436 | Markus Swoveland |
 
-# Starting all services
+## Starting all services
 first navigate to the source directory:
 ```bash
-cd src
+group_7_proj> cd src
 ```
 
 then spin up the docker containers
 ```bash
-docker-compose up -d --build
+group_7_proj/src> docker-compose up -d --build
 ```
+the `-d` flag indicates logging to the background; remove this flag to view logs.
 
 now you can connect to the frontend server on `http://localhost:3000/`
 
-# Stopping all services
+## Stopping all services
 within the `src` directory, simply run
 ```bash
-docker compose down
+group_7_proj/src> docker compose down
 ```
 
-# Running backend tests
+## Running backend tests
 **All commands must be run from `src` directory**
 
 The backend tests, along with its necessary services, can all be run using
 ```bash
-docker compose run --rm --service-ports --use-aliases backend npm run test
+group_7_proj/src> docker compose run --rm --service-ports --use-aliases backend npm run test
 ```
+
+---
 
 Or if you prefer to run each service seperately:
 1. Within the `src` diretory, first start up the database server using
 ```bash
-docker compose up db -d --build
+group_7_proj/src> docker compose up db -d --build
 ```
 
 2. Then run the backend tests:
 ```bash
-docker compose run backend npm run test
+group_7_proj/src> docker compose run backend npm run test
 ```
 
 3. If you are done with backend testing, kill the database server
 ```bash
-docker compose down db
+group_7_proj/src> docker compose down db
 ```

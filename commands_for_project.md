@@ -1,4 +1,4 @@
-# commands for project
+This file contains instructions for running additional docker commands related to image management and database interaction.
 
 ## Docker
 
@@ -29,7 +29,7 @@ Just start already-built services:
 `group_7_proj/src> docker compose up -d`
 
 Rebuild/start only one service:
-`group_7_proj/src> docker compose up -d --build backend`
+`group_7_proj/src> docker compose up -d --build <service name>`
 
 If you want to watch logs live (foreground):
 `group_7_proj/src> docker compose up (no -d)`
