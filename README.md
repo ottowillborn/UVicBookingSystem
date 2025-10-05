@@ -65,3 +65,16 @@ docker compose run --rm k6 run /scripts/test_api_performance.js
 ```
 
 to run performance tests locally
+
+## Using Swagger
+
+1. Start all services as dictated above.
+
+2. Open "localhost:4000/api-docs" in browser
+
+3. To use end-points with JWT auth:
+
+- Register a user and sign-in via Swagger to grab the token.
+
+- Click the small lock and authorize with received token to access secure end points.
+
