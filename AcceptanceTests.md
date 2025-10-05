@@ -1,4 +1,4 @@
-This file contains instructions for manual e2e testing.
+This file contains instructions for manual e2e testing. All tests assume the precondition that all services (frontend, backend, database) are running with the associated docker command in `README.md`.
 
 ## Account creation and authentication
 ### new staff user
