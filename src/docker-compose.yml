@@ -19,3 +19,11 @@ services:
       - "4000:4000"
     depends_on:
       - db
+  k6:
+    image: grafana/k6:latest
+    volumes:
+      - ./tests/performance:/scripts
+    depends_on:
+      - backend
+      - frontend
+      - db
