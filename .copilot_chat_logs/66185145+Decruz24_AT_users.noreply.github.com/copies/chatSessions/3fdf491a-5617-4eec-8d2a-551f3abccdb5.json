@@ -1,0 +1,325 @@
+{
+  "version": 3,
+  "requesterUsername": "Decruz24",
+  "requesterAvatarIconUri": {
+    "$mid": 1,
+    "path": "/u/66185145",
+    "scheme": "https",
+    "authority": "avatars.githubusercontent.com",
+    "query": "v=4"
+  },
+  "responderUsername": "GitHub Copilot",
+  "responderAvatarIconUri": {
+    "id": "copilot"
+  },
+  "initialLocation": "editor",
+  "requests": [
+    {
+      "requestId": "request_27dd87e0-339f-46b1-ae9f-3e66bcf0c087",
+      "message": {
+        "parts": [
+          {
+            "range": {
+              "start": 0,
+              "endExclusive": 4
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 5
+            },
+            "command": {
+              "name": "fix",
+              "description": "Propose a fix for the problems in the selected code",
+              "disambiguation": [
+                {
+                  "category": "fix",
+                  "description": "Propose a fix for the problems in the selected code",
+                  "examples": [
+                    "There is a problem in this code. Rewrite the code to show it with the bug fixed."
+                  ]
+                }
+              ]
+            },
+            "kind": "subcommand"
+          },
+          {
+            "range": {
+              "start": 4,
+              "endExclusive": 568
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 5,
+              "endLineNumber": 4,
+              "endColumn": 99
+            },
+            "text": " Type 'React.Dispatch<React.SetStateAction<Booking | null>>' is not assignable to type 'React.Dispatch<React.SetStateAction<Booking | null>>'. Two different types with this name exist, but they are unrelated.\n  Type 'React.SetStateAction<Booking | null>' is not assignable to type 'React.SetStateAction<Booking | null>'. Two different types with this name exist, but they are unrelated.\n    Type 'Booking' is not assignable to type 'SetStateAction<Booking | null>'.\n      Type 'Booking' is missing the following properties from type 'Booking': user_id, day, active",
+            "kind": "text"
+          }
+        ],
+        "text": "/fix Type 'React.Dispatch<React.SetStateAction<Booking | null>>' is not assignable to type 'React.Dispatch<React.SetStateAction<Booking | null>>'. Two different types with this name exist, but they are unrelated.\n  Type 'React.SetStateAction<Booking | null>' is not assignable to type 'React.SetStateAction<Booking | null>'. Two different types with this name exist, but they are unrelated.\n    Type 'Booking' is not assignable to type 'SetStateAction<Booking | null>'.\n      Type 'Booking' is missing the following properties from type 'Booking': user_id, day, active"
+      },
+      "variableData": {
+        "variables": []
+      },
+      "response": [
+        {
+          "value": "The error is caused by having multiple conflicting definitions of the 'Booking' type in your project; you should ensure that only one definition is used everywhere by importing and exporting the shared type from a single source.\n\n",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "progressMessage",
+          "content": {
+            "value": "Generating edits...",
+            "uris": {}
+          }
+        },
+        {
+          "value": "```\n// Import Booking and Room from a shared types file\nimport type { Booking, Room } from '../types';\n\ninterface EditBookingModalProps {\n  editingBooking: Booking;\n  rooms: Room[];\n  TIME_SLOTS: string[];\n  onClose: () => void;\n  onUpdate: () => void;\n  setEditingBooking: React.Dispatch<React.SetStateAction<Booking | null>>;\n}\n``````\n// Shared types for Booking and Room\n\nexport interface Booking {\n  id: number;\n  room_id: number;\n  user_id: number;\n  start_time: string;       // \"10:00 AM\"\n  end_time: string;         // \"5:30 PM\"\n  title: string;\n  day: string;              // \"YYYY-MM-DD\"\n  active: boolean;\n}\n\nexport interface Room {\n  id: number;\n  name: string;\n  type: string;\n  capacity: number;\n  building: string;\n  url: string;\n}\n```",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "textEditGroup",
+          "uri": {
+            "$mid": 1,
+            "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/Room-Booking.tsx",
+            "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/Room-Booking.tsx",
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/Room-Booking.tsx",
+            "scheme": "file"
+          },
+          "edits": [
+            [
+              {
+                "text": "// Remove local Booking and Room definitions and import from shared types file\nimport type { Booking, Room } from '../types';\n",
+                "range": {
+                  "startLineNumber": 25,
+                  "startColumn": 1,
+                  "endLineNumber": 44,
+                  "endColumn": 1
+                }
+              }
+            ]
+          ],
+          "state": {
+            "sha1": "9f32f2002b86fe50b4d7278dd80109d82bf0a7a2",
+            "applied": 1
+          }
+        }
+      ],
+      "responseId": "response_519b33ba-e64d-4461-b280-32006c2cb0d8",
+      "result": {
+        "timings": {
+          "firstProgress": 1183,
+          "totalElapsed": 4292
+        },
+        "metadata": {
+          "codeBlocks": [
+            {
+              "code": "// Import Booking and Room from a shared types file\nimport type { Booking, Room } from '../types';\n\ninterface EditBookingModalProps {\n  editingBooking: Booking;\n  rooms: Room[];\n  TIME_SLOTS: string[];\n  onClose: () => void;\n  onUpdate: () => void;\n  setEditingBooking: React.Dispatch<React.SetStateAction<Booking | null>>;\n}\n",
+              "language": "",
+              "markdownBeforeBlock": "The error is caused by having multiple conflicting definitions of the 'Booking' type in your project; you should ensure that only one definition is used everywhere by importing and exporting the shared type from a single source.\n\n"
+            },
+            {
+              "code": "// Shared types for Booking and Room\n\nexport interface Booking {\n  id: number;\n  room_id: number;\n  user_id: number;\n  start_time: string;       // \"10:00 AM\"\n  end_time: string;         // \"5:30 PM\"\n  title: string;\n  day: string;              // \"YYYY-MM-DD\"\n  active: boolean;\n}\n\nexport interface Room {\n  id: number;\n  name: string;\n  type: string;\n  capacity: number;\n  building: string;\n  url: string;\n}\n",
+              "language": "",
+              "markdownBeforeBlock": ""
+            }
+          ],
+          "toolCallRounds": [
+            {
+              "response": "The error is caused by having multiple conflicting definitions of the 'Booking' type in your project; you should ensure that only one definition is used everywhere by importing and exporting the shared type from a single source.\n\n---FILEPATH /Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/EditBookingModal.tsx\n---FIND\n```\ninterface EditBookingModalProps {\n  editingBooking: Booking;\n  rooms: Room[];\n  TIME_SLOTS: string[];\n  onClose: () => void;\n  onUpdate: () => void;\n  setEditingBooking: React.Dispatch<React.SetStateAction<Booking | null>>;\n}\n```\n---REPLACE\n```\n// Import Booking and Room from a shared types file\nimport type { Booking, Room } from '../types';\n\ninterface EditBookingModalProps {\n  editingBooking: Booking;\n  rooms: Room[];\n  TIME_SLOTS: string[];\n  onClose: () => void;\n  onUpdate: () => void;\n  setEditingBooking: React.Dispatch<React.SetStateAction<Booking | null>>;\n}\n```\n---FILEPATH /Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/Room-Booking.tsx\n---FIND\n```\ninterface Booking {\n  id: number;\n  room_id: number;\n  user_id: number;\n  start_time: string;       // \"10:00 AM\"\n  end_time: string;    // \"5:30 PM\"\n  title: string;\n  day: string;       // \"YYYY-MM-DD\"\n  active: boolean;\n}\n\ninterface Room {\n  id: number;\n  name: string;\n  type: string;\n  capacity: number;\n  building: string;\n  url: string;\n}\n```\n---REPLACE\n```\n// Remove local Booking and Room definitions and import from shared types file\nimport type { Booking, Room } from '../types';\n```\n---FILEPATH /Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/types.ts\n---FIND\n```\n// (Create this file if it doesn't exist)\n```\n---REPLACE\n```\n// Shared types for Booking and Room\n\nexport interface Booking {\n  id: number;\n  room_id: number;\n  user_id: number;\n  start_time: string;       // \"10:00 AM\"\n  end_time: string;         // \"5:30 PM\"\n  title: string;\n  day: string;              // \"YYYY-MM-DD\"\n  active: boolean;\n}\n\nexport interface Room {\n  id: number;\n  name: string;\n  type: string;\n  capacity: number;\n  building: string;\n  url: string;\n}\n```\n---COMPLETE",
+              "toolCalls": [],
+              "toolInputRetry": 0,
+              "id": "334832bd-2ae6-4c06-ac66-2beec3ded659"
+            }
+          ],
+          "modelMessageId": "75412d38-3efc-4565-84d4-2d9d71f25e59",
+          "responseId": "a7fa3d93-3326-482e-ae8e-1411d23a9e16",
+          "sessionId": "9b63c015-329b-4806-9857-1a2459ca6aaf",
+          "agentId": "github.copilot.editor",
+          "command": "fix"
+        },
+        "details": "GPT-4.1 • 0x"
+      },
+      "responseMarkdownInfo": [
+        {
+          "suggestionId": "sgt-d797bbbb-444b-4646-b0f7-ddef2e98650f"
+        }
+      ],
+      "followups": [],
+      "isCanceled": false,
+      "agent": {
+        "extensionId": {
+          "value": "GitHub.copilot-chat",
+          "_lower": "github.copilot-chat"
+        },
+        "extensionVersion": "0.31.4",
+        "publisherDisplayName": "GitHub",
+        "extensionPublisherId": "GitHub",
+        "extensionDisplayName": "GitHub Copilot Chat",
+        "id": "github.copilot.editor",
+        "description": "Ask or edit in context",
+        "when": "!config.inlineChat.enableV2 && !config.github.copilot.chat.advanced.inlineChat2",
+        "metadata": {
+          "themeIcon": {
+            "id": "copilot"
+          },
+          "hasFollowups": false,
+          "supportIssueReporting": false
+        },
+        "name": "Copilot",
+        "fullName": "GitHub Copilot",
+        "isDefault": true,
+        "locations": [
+          "editor"
+        ],
+        "modes": [
+          "ask"
+        ],
+        "slashCommands": [
+          {
+            "name": "generate",
+            "description": "Generate new code",
+            "disambiguation": [
+              {
+                "category": "generate",
+                "description": "Generate new code",
+                "examples": [
+                  "Add a function that returns the sum of two numbers"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "edit",
+            "description": "Edit the selected code in your active editor",
+            "disambiguation": [
+              {
+                "category": "edit",
+                "description": "Make changes to existing code",
+                "examples": [
+                  "Change this method to use async/await"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "doc",
+            "description": "Add documentation comment for this symbol",
+            "disambiguation": [
+              {
+                "category": "doc",
+                "description": "Add documentation comment for this symbol",
+                "examples": [
+                  "Add jsdoc to this method"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "fix",
+            "description": "Propose a fix for the problems in the selected code",
+            "disambiguation": [
+              {
+                "category": "fix",
+                "description": "Propose a fix for the problems in the selected code",
+                "examples": [
+                  "There is a problem in this code. Rewrite the code to show it with the bug fixed."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "explain",
+            "description": "Explain how the code in your active editor works",
+            "disambiguation": [
+              {
+                "category": "explain",
+                "description": "Explain how the code in your active editor works",
+                "examples": [
+                  "Write an explanation for the code above as paragraphs of text."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "tests",
+            "description": "Generate unit tests for the selected code",
+            "disambiguation": [
+              {
+                "category": "tests",
+                "description": "Generate unit tests for the selected code. The user does not want to fix their existing tests.",
+                "examples": [
+                  "Write a set of detailed unit test functions for the code above."
+                ]
+              }
+            ]
+          }
+        ],
+        "disambiguation": [
+          {
+            "category": "unknown",
+            "description": "Intent of this command is unclear or is not related to information technologies",
+            "examples": [
+              "Add a dog to this comment."
+            ]
+          }
+        ]
+      },
+      "slashCommand": {
+        "name": "fix",
+        "description": "Propose a fix for the problems in the selected code",
+        "disambiguation": [
+          {
+            "category": "fix",
+            "description": "Propose a fix for the problems in the selected code",
+            "examples": [
+              "There is a problem in this code. Rewrite the code to show it with the bug fixed."
+            ]
+          }
+        ]
+      },
+      "contentReferences": [
+        {
+          "kind": "reference",
+          "reference": {
+            "uri": {
+              "$mid": 1,
+              "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/EditBookingModal.tsx",
+              "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/EditBookingModal.tsx",
+              "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/EditBookingModal.tsx",
+              "scheme": "file"
+            },
+            "range": {
+              "startLineNumber": 28,
+              "startColumn": 3,
+              "endLineNumber": 28,
+              "endColumn": 20
+            }
+          }
+        }
+      ],
+      "codeCitations": [],
+      "timestamp": 1759620929641,
+      "modelId": "copilot/gpt-4.1"
+    }
+  ],
+  "sessionId": "3fdf491a-5617-4eec-8d2a-551f3abccdb5",
+  "creationDate": 1759620929572,
+  "isImported": false,
+  "lastMessageDate": 1759620929641
+}

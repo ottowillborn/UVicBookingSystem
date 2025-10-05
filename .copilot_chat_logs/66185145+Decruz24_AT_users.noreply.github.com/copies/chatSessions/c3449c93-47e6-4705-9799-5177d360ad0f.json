@@ -1,0 +1,280 @@
+{
+  "version": 3,
+  "requesterUsername": "Decruz24",
+  "requesterAvatarIconUri": {
+    "$mid": 1,
+    "path": "/u/66185145",
+    "scheme": "https",
+    "authority": "avatars.githubusercontent.com",
+    "query": "v=4"
+  },
+  "responderUsername": "GitHub Copilot",
+  "responderAvatarIconUri": {
+    "id": "copilot"
+  },
+  "initialLocation": "editor",
+  "requests": [
+    {
+      "requestId": "request_d7c595bf-1bc4-46c8-b9a3-9bff6534e048",
+      "message": {
+        "parts": [
+          {
+            "range": {
+              "start": 0,
+              "endExclusive": 4
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 5
+            },
+            "command": {
+              "name": "fix",
+              "description": "Propose a fix for the problems in the selected code",
+              "disambiguation": [
+                {
+                  "category": "fix",
+                  "description": "Propose a fix for the problems in the selected code",
+                  "examples": [
+                    "There is a problem in this code. Rewrite the code to show it with the bug fixed."
+                  ]
+                }
+              ]
+            },
+            "kind": "subcommand"
+          },
+          {
+            "range": {
+              "start": 4,
+              "endExclusive": 393
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 5,
+              "endLineNumber": 2,
+              "endColumn": 117
+            },
+            "text": " '}' expected., Type '{ open: true; booking: Booking; rooms: Room[]; timeSlots: string[]; onchange: Dispatch<SetStateAction<Booking | null>>; ontimeupdate: () => Promise<...>; onclose: () => void; }' is not assignable to type 'IntrinsicAttributes & EditBookingModalProps'.\n  Property 'onchange' does not exist on type 'IntrinsicAttributes & EditBookingModalProps'. Did you mean 'onChange'?",
+            "kind": "text"
+          }
+        ],
+        "text": "/fix '}' expected., Type '{ open: true; booking: Booking; rooms: Room[]; timeSlots: string[]; onchange: Dispatch<SetStateAction<Booking | null>>; ontimeupdate: () => Promise<...>; onclose: () => void; }' is not assignable to type 'IntrinsicAttributes & EditBookingModalProps'.\n  Property 'onchange' does not exist on type 'IntrinsicAttributes & EditBookingModalProps'. Did you mean 'onChange'?"
+      },
+      "variableData": {
+        "variables": []
+      },
+      "response": [
+        {
+          "value": "You need to change the prop name from 'onchange' to 'onChange' and properly close the prop list with a bracket.\n\n",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "progressMessage",
+          "content": {
+            "value": "Generating edits...",
+            "uris": {}
+          }
+        },
+        {
+          "kind": "textEditGroup",
+          "uri": {
+            "$mid": 1,
+            "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/Room-Booking.tsx",
+            "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/Room-Booking.tsx",
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/Room-Booking.tsx",
+            "scheme": "file"
+          },
+          "edits": [
+            [
+              {
+                "text": "          timeSlots={TIME_SLOTS}\n          onChange={setEditingBooking}\n          onTimeUpdate={handleUpdateBooking}\n          onClose={() => setEditingBooking(null)}\n        />\n      )}\n",
+                "range": {
+                  "startLineNumber": 631,
+                  "startColumn": 1,
+                  "endLineNumber": 637,
+                  "endColumn": 1
+                }
+              }
+            ]
+          ],
+          "state": {
+            "sha1": "08cc95cbc9573396a5daee566b073c09f108e864",
+            "applied": 1
+          }
+        }
+      ],
+      "responseId": "response_c4d39007-497a-41f5-b761-b0d32b2d5cfd",
+      "result": {
+        "timings": {
+          "firstProgress": 1026,
+          "totalElapsed": 2160
+        },
+        "metadata": {
+          "codeBlocks": [],
+          "toolCallRounds": [
+            {
+              "response": "You need to change the prop name from 'onchange' to 'onChange' and properly close the prop list with a bracket.\n\n---FILEPATH /Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/Room-Booking.tsx\n---FIND\n```\n          timeSlots={TIME_SLOTS\n          onchange={setEditingBooking\n          ontimeupdate={handleUpdateBooking}\n          onclose={() => setEditingBooking(null)}\n        />\n      )}\n```\n---REPLACE\n```\n          timeSlots={TIME_SLOTS}\n          onChange={setEditingBooking}\n          onTimeUpdate={handleUpdateBooking}\n          onClose={() => setEditingBooking(null)}\n        />\n      )}\n```\n---COMPLETE",
+              "toolCalls": [],
+              "toolInputRetry": 0,
+              "id": "00a4e8fa-4d96-4cc1-8f7e-180d746bf262"
+            }
+          ],
+          "modelMessageId": "8577d89e-616d-4497-b20c-e07f2bdeb810",
+          "responseId": "c5edebec-bf19-4a33-b5ee-1af6831705fd",
+          "sessionId": "5e12f00a-283a-44e3-a208-e48f7bc67af9",
+          "agentId": "github.copilot.editor",
+          "command": "fix"
+        },
+        "details": "GPT-4.1 • 0x"
+      },
+      "followups": [],
+      "isCanceled": false,
+      "agent": {
+        "extensionId": {
+          "value": "GitHub.copilot-chat",
+          "_lower": "github.copilot-chat"
+        },
+        "extensionVersion": "0.31.4",
+        "publisherDisplayName": "GitHub",
+        "extensionPublisherId": "GitHub",
+        "extensionDisplayName": "GitHub Copilot Chat",
+        "id": "github.copilot.editor",
+        "description": "Ask or edit in context",
+        "when": "!config.inlineChat.enableV2 && !config.github.copilot.chat.advanced.inlineChat2",
+        "metadata": {
+          "themeIcon": {
+            "id": "copilot"
+          },
+          "hasFollowups": false,
+          "supportIssueReporting": false
+        },
+        "name": "Copilot",
+        "fullName": "GitHub Copilot",
+        "isDefault": true,
+        "locations": [
+          "editor"
+        ],
+        "modes": [
+          "ask"
+        ],
+        "slashCommands": [
+          {
+            "name": "generate",
+            "description": "Generate new code",
+            "disambiguation": [
+              {
+                "category": "generate",
+                "description": "Generate new code",
+                "examples": [
+                  "Add a function that returns the sum of two numbers"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "edit",
+            "description": "Edit the selected code in your active editor",
+            "disambiguation": [
+              {
+                "category": "edit",
+                "description": "Make changes to existing code",
+                "examples": [
+                  "Change this method to use async/await"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "doc",
+            "description": "Add documentation comment for this symbol",
+            "disambiguation": [
+              {
+                "category": "doc",
+                "description": "Add documentation comment for this symbol",
+                "examples": [
+                  "Add jsdoc to this method"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "fix",
+            "description": "Propose a fix for the problems in the selected code",
+            "disambiguation": [
+              {
+                "category": "fix",
+                "description": "Propose a fix for the problems in the selected code",
+                "examples": [
+                  "There is a problem in this code. Rewrite the code to show it with the bug fixed."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "explain",
+            "description": "Explain how the code in your active editor works",
+            "disambiguation": [
+              {
+                "category": "explain",
+                "description": "Explain how the code in your active editor works",
+                "examples": [
+                  "Write an explanation for the code above as paragraphs of text."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "tests",
+            "description": "Generate unit tests for the selected code",
+            "disambiguation": [
+              {
+                "category": "tests",
+                "description": "Generate unit tests for the selected code. The user does not want to fix their existing tests.",
+                "examples": [
+                  "Write a set of detailed unit test functions for the code above."
+                ]
+              }
+            ]
+          }
+        ],
+        "disambiguation": [
+          {
+            "category": "unknown",
+            "description": "Intent of this command is unclear or is not related to information technologies",
+            "examples": [
+              "Add a dog to this comment."
+            ]
+          }
+        ]
+      },
+      "slashCommand": {
+        "name": "fix",
+        "description": "Propose a fix for the problems in the selected code",
+        "disambiguation": [
+          {
+            "category": "fix",
+            "description": "Propose a fix for the problems in the selected code",
+            "examples": [
+              "There is a problem in this code. Rewrite the code to show it with the bug fixed."
+            ]
+          }
+        ]
+      },
+      "contentReferences": [],
+      "codeCitations": [],
+      "timestamp": 1759618542873,
+      "modelId": "copilot/gpt-4.1"
+    }
+  ],
+  "sessionId": "c3449c93-47e6-4705-9799-5177d360ad0f",
+  "creationDate": 1759618542817,
+  "isImported": false,
+  "lastMessageDate": 1759618542873
+}

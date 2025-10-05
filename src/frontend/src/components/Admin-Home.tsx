@@ -30,7 +30,7 @@ export const AdminHome: React.FC = () => {
         onClick={() => navigate('/room-booking-home')}
         style={buttonStyle('#3b82f6', '#06b6d4')}
       >
-        Room Analytics
+        View Bookings Schedule
       </button>
 
       <button

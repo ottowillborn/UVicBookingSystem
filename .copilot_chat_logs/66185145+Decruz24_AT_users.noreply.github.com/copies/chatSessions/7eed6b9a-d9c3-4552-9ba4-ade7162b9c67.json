@@ -1,0 +1,21 @@
+{
+  "version": 3,
+  "requesterUsername": "Decruz24",
+  "requesterAvatarIconUri": {
+    "$mid": 1,
+    "path": "/u/66185145",
+    "scheme": "https",
+    "authority": "avatars.githubusercontent.com",
+    "query": "v=4"
+  },
+  "responderUsername": "GitHub Copilot",
+  "responderAvatarIconUri": {
+    "id": "copilot"
+  },
+  "initialLocation": "editor",
+  "requests": [],
+  "sessionId": "7eed6b9a-d9c3-4552-9ba4-ade7162b9c67",
+  "creationDate": 1759570176375,
+  "isImported": false,
+  "lastMessageDate": 1759570176375
+}
