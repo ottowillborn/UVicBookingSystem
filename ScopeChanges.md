@@ -17,6 +17,7 @@ As per the changed cycle 1 evaluation re. scope reduction, we have implemented t
 - Unit tests for backend service
 - Bruno API tests
 - Acceptance tests - backend unit tests align with user stories in `docs/PRD.md`
+  - See `AcceptanceTests.md` for manual testing instructions.
 
 ## Deployment
 - Containerization - all services can be run using docker compose
