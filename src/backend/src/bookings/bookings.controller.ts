@@ -1,14 +1,26 @@
 import { Controller, Get, Post, UseGuards, Query, Body, Req, HttpException, HttpStatus, Put, Param, ParseIntPipe, Delete, ForbiddenException } from '@nestjs/common';
+import { ApiTags, ApiBearerAuth, ApiOperation, ApiResponse, ApiQuery, ApiParam, ApiBody } from '@nestjs/swagger';
 import { BookingsService } from './bookings.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { DtoBooking } from '../data/booking.dto';
 
+@ApiTags('Bookings')
+@ApiBearerAuth('JWT-auth') // Enables JWT token input in Swagger UI
 @Controller('bookings')
 @UseGuards(JwtAuthGuard)
 export class BookingsController {
   constructor(private readonly bookings: BookingsService) { }
 
   @Get()
+  @ApiOperation({ summary: 'List bookings for a specific date' })
+  @ApiQuery({
+    name: 'date',
+    required: true,
+    description: 'Date to filter bookings (format: YYYY-MM-DD)',
+    example: '2025-10-05',
+  })
+  @ApiResponse({ status: 200, description: 'List of bookings'})
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
   async list(@Req() req: any, @Query('date') date: string,) {
     // if true, user info for other users hidden
 
@@ -22,6 +34,9 @@ export class BookingsController {
   }
 
   @Get('all')
+  @ApiOperation({ summary: 'List all bookings (Admin only)' })
+  @ApiResponse({ status: 200, description: 'All bookings retrieved' })
+  @ApiResponse({ status: 403, description: 'Forbidden: Only administrators can access all bookings' })
   async listAll(@Req() req: any) {
     // Check for Administrator Permission
     const userRole = req.user.permission;
@@ -35,12 +50,38 @@ export class BookingsController {
   }
 
   @Post()
+  @ApiOperation({ summary: 'Create a new booking' })
+  @ApiBody({
+    description: 'Booking creation payload',
+    type: DtoBooking,
+    examples: {
+      example: {
+        summary: 'Example payload',
+        value: {
+          date: '2025-10-05',
+          time: '14:30',
+          resource_id: 3,
+        },
+      },
+    },
+  })
+  @ApiResponse({ status: 201, description: 'Booking created successfully' })
+  @ApiResponse({ status: 400, description: 'Invalid input data' })
   async createBooking(@Req() req: any, @Body() dto: DtoBooking) {
     const user_id = req.user.userId;
     return this.bookings.createBooking(user_id, dto);
   }
 
   @Put(':id')
+  @ApiOperation({ summary: 'Update an existing booking' })
+  @ApiParam({ name: 'id', required: true, description: 'ID of the booking to update', example: 42 })
+  @ApiBody({
+    description: 'Updated booking data',
+    type: DtoBooking,
+  })
+  @ApiResponse({ status: 200, description: 'Booking updated successfully'})
+  @ApiResponse({ status: 403, description: 'Forbidden' })
+  @ApiResponse({ status: 404, description: 'Booking not found' })
   async updateBooking(@Req() req: any, @Body() dto: DtoBooking) {
     const user_id = req.user.userId;
     console.log(req.user);
@@ -49,6 +90,10 @@ export class BookingsController {
   }
 
   @Delete(':id')
+  @ApiOperation({ summary: 'Delete a booking (Admin/Registrar or Owner only)' })
+  @ApiParam({ name: 'id', required: true, description: 'ID of the booking to delete', example: 42 })
+  @ApiResponse({ status: 200, description: 'Booking deleted successfully' })
+  @ApiResponse({ status: 403, description: 'Invalid permission to delete booking' })
   async deleteBooking(@Req() req: any, @Param('id') booking_id) {
     const req_user_perms = req.user.permission;
     if (req_user_perms == 'admin' || req_user_perms == 'registrar') {
