@@ -3,7 +3,7 @@ default: {}
 stages:
   - build
   - test
-  - push
+  - performance
 
 variables:
   COMPOSE_FILE: src/docker-compose.yml
@@ -25,3 +25,11 @@ test_job:
     - docker compose -f src/docker-compose.yml exec backend npm install
     - docker compose -f src/docker-compose.yml exec backend npm run test
     - docker compose -f src/docker-compose.yml down
+performance_test:
+  stage: performance
+  script:
+    - docker compose -f src/docker-compose.yml up -d
+    - docker compose run --rm k6 run test_api_performance.js
+    - docker compose -f src/docker-compose.yml down
+  when: manual
+  allow_failure: true
