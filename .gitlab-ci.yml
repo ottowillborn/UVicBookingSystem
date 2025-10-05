@@ -29,6 +29,7 @@ performance_test:
   stage: performance
   script:
     - docker compose -f src/docker-compose.yml up -d
+    - docker compose -f src/docker-compose.yml run --rm k6 ls -R
     - docker compose -f src/docker-compose.yml run --rm k6 run test_api_performance.js
     - docker compose -f src/docker-compose.yml down
   when: manual
