@@ -52,5 +52,18 @@ CREATE TABLE bookings (
     title TEXT,
     day DATE NOT NULL,
     start_time TIME NOT NULL,
-    end_time TIME NOT NULL
+    end_time TIME NOT NULL,
+    active BOOLEAN DEFAULT TRUE
 );
+
+-- CREATE TABLE booking_log (
+--     id SERIAL PRIMARY KEY,
+--     booking_id INTEGER REFERENCES bookings (id) ON DELETE CASCADE,
+--     room_id INTEGER REFERENCES rooms (id) ON DELETE CASCADE,
+--     user_id INTEGER REFERENCES users (id) ON DELETE CASCADE,
+--     title TEXT,
+--     day DATE NOT NULL,
+--     start_time TIME NOT NULL,
+--     end_time TIME NOT NULL,
+--     active BOOLEAN DEFAULT TRUE,
+-- );

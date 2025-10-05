@@ -1,0 +1,223 @@
+{
+  "version": 3,
+  "requesterUsername": "Decruz24",
+  "requesterAvatarIconUri": {
+    "$mid": 1,
+    "path": "/u/66185145",
+    "scheme": "https",
+    "authority": "avatars.githubusercontent.com",
+    "query": "v=4"
+  },
+  "responderUsername": "GitHub Copilot",
+  "responderAvatarIconUri": {
+    "id": "copilot"
+  },
+  "initialLocation": "editor",
+  "requests": [
+    {
+      "requestId": "request_6bde7641-eb6e-49b4-a806-0dabce2020c2",
+      "message": {
+        "parts": [
+          {
+            "range": {
+              "start": 0,
+              "endExclusive": 37
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 38
+            },
+            "text": "I want to link this to bookings table",
+            "kind": "text"
+          }
+        ],
+        "text": "I want to link this to bookings table"
+      },
+      "variableData": {
+        "variables": []
+      },
+      "response": [
+        {
+          "kind": "textEditGroup",
+          "uri": {
+            "$mid": 1,
+            "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/db/schema.sql",
+            "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/db/schema.sql",
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/db/schema.sql",
+            "scheme": "file"
+          },
+          "edits": [
+            [
+              {
+                "text": "\n    booking_id INTEGER REFERENCES bookings (id) ON DELETE CASCADE,",
+                "range": {
+                  "startLineNumber": 59,
+                  "startColumn": 27,
+                  "endLineNumber": 59,
+                  "endColumn": 27
+                }
+              }
+            ],
+            []
+          ],
+          "state": {
+            "sha1": "6b95682278d62ce5c42128e83031a6ce52c92532",
+            "applied": 1
+          }
+        }
+      ],
+      "responseId": "response_c9e46def-0cd1-4393-8a34-7efa0c841cf8",
+      "result": {
+        "timings": {
+          "totalElapsed": 546
+        },
+        "metadata": {
+          "codeBlocks": [],
+          "toolCallRounds": [
+            {
+              "response": "```sql\nid SERIAL PRIMARY KEY,\nbooking_id INTEGER REFERENCES bookings (id) ON DELETE CASCADE,\n```\nThis links the booking_log table to the bookings table via the booking_id foreign key",
+              "toolCalls": [],
+              "toolInputRetry": 0,
+              "id": "ea74ae4b-9146-4a1b-b02b-ad9bba69d103"
+            }
+          ],
+          "modelMessageId": "fcf00244-61b3-4ac9-ae14-dfdced3005f9",
+          "responseId": "de49bdcd-0cbe-4bdc-8c5b-2e800fb407f9",
+          "sessionId": "448f7d20-8f60-4991-8093-62b435dca0a4",
+          "agentId": "github.copilot.editor"
+        },
+        "details": "GPT-4.1 • 1x"
+      },
+      "followups": [],
+      "isCanceled": false,
+      "agent": {
+        "extensionId": {
+          "value": "GitHub.copilot-chat",
+          "_lower": "github.copilot-chat"
+        },
+        "extensionVersion": "0.31.4",
+        "publisherDisplayName": "GitHub",
+        "extensionPublisherId": "GitHub",
+        "extensionDisplayName": "GitHub Copilot Chat",
+        "id": "github.copilot.editor",
+        "description": "Ask or edit in context",
+        "when": "!config.inlineChat.enableV2 && !config.github.copilot.chat.advanced.inlineChat2",
+        "metadata": {
+          "themeIcon": {
+            "id": "copilot"
+          },
+          "hasFollowups": false,
+          "supportIssueReporting": false
+        },
+        "name": "Copilot",
+        "fullName": "GitHub Copilot",
+        "isDefault": true,
+        "locations": [
+          "editor"
+        ],
+        "modes": [
+          "ask"
+        ],
+        "slashCommands": [
+          {
+            "name": "generate",
+            "description": "Generate new code",
+            "disambiguation": [
+              {
+                "category": "generate",
+                "description": "Generate new code",
+                "examples": [
+                  "Add a function that returns the sum of two numbers"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "edit",
+            "description": "Edit the selected code in your active editor",
+            "disambiguation": [
+              {
+                "category": "edit",
+                "description": "Make changes to existing code",
+                "examples": [
+                  "Change this method to use async/await"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "doc",
+            "description": "Add documentation comment for this symbol",
+            "disambiguation": [
+              {
+                "category": "doc",
+                "description": "Add documentation comment for this symbol",
+                "examples": [
+                  "Add jsdoc to this method"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "fix",
+            "description": "Propose a fix for the problems in the selected code",
+            "disambiguation": [
+              {
+                "category": "fix",
+                "description": "Propose a fix for the problems in the selected code",
+                "examples": [
+                  "There is a problem in this code. Rewrite the code to show it with the bug fixed."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "explain",
+            "description": "Explain how the code in your active editor works",
+            "disambiguation": [
+              {
+                "category": "explain",
+                "description": "Explain how the code in your active editor works",
+                "examples": [
+                  "Write an explanation for the code above as paragraphs of text."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "tests",
+            "description": "Generate unit tests for the selected code",
+            "disambiguation": [
+              {
+                "category": "tests",
+                "description": "Generate unit tests for the selected code. The user does not want to fix their existing tests.",
+                "examples": [
+                  "Write a set of detailed unit test functions for the code above."
+                ]
+              }
+            ]
+          }
+        ],
+        "disambiguation": [
+          {
+            "category": "unknown",
+            "description": "Intent of this command is unclear or is not related to information technologies",
+            "examples": [
+              "Add a dog to this comment."
+            ]
+          }
+        ]
+      },
+      "contentReferences": [],
+      "codeCitations": [],
+      "timestamp": 1759541394842,
+      "modelId": "copilot/gpt-4.1"
+    }
+  ],
+  "sessionId": "a33ed8dd-bd55-482e-a584-356c55fe9944",
+  "creationDate": 1759541389021,
+  "isImported": false,
+  "lastMessageDate": 1759541394842
+}

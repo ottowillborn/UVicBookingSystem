@@ -1,0 +1,388 @@
+{
+  "version": 3,
+  "requesterUsername": "Decruz24",
+  "requesterAvatarIconUri": {
+    "$mid": 1,
+    "path": "/u/66185145",
+    "scheme": "https",
+    "authority": "avatars.githubusercontent.com",
+    "query": "v=4"
+  },
+  "responderUsername": "GitHub Copilot",
+  "responderAvatarIconUri": {
+    "id": "copilot"
+  },
+  "initialLocation": "editor",
+  "requests": [
+    {
+      "requestId": "request_0203d2da-7087-4a82-aa27-de535b0ec4b6",
+      "message": {
+        "parts": [
+          {
+            "range": {
+              "start": 0,
+              "endExclusive": 82
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 83
+            },
+            "text": "look at src/db/schema.sql and see if this is right to find all bookings for a user",
+            "kind": "text"
+          }
+        ],
+        "text": "look at src/db/schema.sql and see if this is right to find all bookings for a user"
+      },
+      "variableData": {
+        "variables": []
+      },
+      "response": [
+        {
+          "kind": "textEditGroup",
+          "uri": {
+            "$mid": 1,
+            "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/backend/src/bookings/bookings.service.ts",
+            "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/backend/src/bookings/bookings.service.ts",
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/backend/src/bookings/bookings.service.ts",
+            "scheme": "file"
+          },
+          "edits": [
+            [
+              {
+                "text": "            b.id,",
+                "range": {
+                  "startLineNumber": 51,
+                  "startColumn": 1,
+                  "endLineNumber": 51,
+                  "endColumn": 22
+                }
+              }
+            ],
+            [
+              {
+                "text": "            b.room_id,",
+                "range": {
+                  "startLineNumber": 52,
+                  "startColumn": 1,
+                  "endLineNumber": 52,
+                  "endColumn": 27
+                }
+              }
+            ],
+            [
+              {
+                "text": "            b.user_id,",
+                "range": {
+                  "startLineNumber": 53,
+                  "startColumn": 1,
+                  "endLineNumber": 53,
+                  "endColumn": 27
+                }
+              }
+            ],
+            [
+              {
+                "text": "            b.title,",
+                "range": {
+                  "startLineNumber": 54,
+                  "startColumn": 1,
+                  "endLineNumber": 54,
+                  "endColumn": 25
+                }
+              }
+            ],
+            [
+              {
+                "text": "            b.start_time,",
+                "range": {
+                  "startLineNumber": 55,
+                  "startColumn": 1,
+                  "endLineNumber": 55,
+                  "endColumn": 30
+                }
+              }
+            ],
+            [
+              {
+                "text": "            b.end_time,",
+                "range": {
+                  "startLineNumber": 56,
+                  "startColumn": 1,
+                  "endLineNumber": 56,
+                  "endColumn": 28
+                }
+              }
+            ],
+            [
+              {
+                "text": "            b.active,",
+                "range": {
+                  "startLineNumber": 57,
+                  "startColumn": 1,
+                  "endLineNumber": 57,
+                  "endColumn": 26
+                }
+              }
+            ],
+            [
+              {
+                "text": "            u.user_email AS user_email,",
+                "range": {
+                  "startLineNumber": 58,
+                  "startColumn": 1,
+                  "endLineNumber": 58,
+                  "endColumn": 44
+                }
+              }
+            ],
+            [
+              {
+                "text": "            r.name AS room_name",
+                "range": {
+                  "startLineNumber": 59,
+                  "startColumn": 1,
+                  "endLineNumber": 59,
+                  "endColumn": 36
+                }
+              }
+            ],
+            [
+              {
+                "text": "            bookings b",
+                "range": {
+                  "startLineNumber": 61,
+                  "startColumn": 1,
+                  "endLineNumber": 61,
+                  "endColumn": 27
+                }
+              }
+            ],
+            [
+              {
+                "text": "            JOIN",
+                "range": {
+                  "startLineNumber": 62,
+                  "startColumn": 1,
+                  "endLineNumber": 62,
+                  "endColumn": 18
+                }
+              }
+            ],
+            [
+              {
+                "text": "            users u ON b.user_id = u.id",
+                "range": {
+                  "startLineNumber": 63,
+                  "startColumn": 1,
+                  "endLineNumber": 63,
+                  "endColumn": 31
+                }
+              }
+            ],
+            [
+              {
+                "text": "            rooms r ON b.room_id = r.id",
+                "range": {
+                  "startLineNumber": 65,
+                  "startColumn": 1,
+                  "endLineNumber": 65,
+                  "endColumn": 44
+                }
+              }
+            ],
+            [
+              {
+                "text": "            WHERE",
+                "range": {
+                  "startLineNumber": 66,
+                  "startColumn": 1,
+                  "endLineNumber": 66,
+                  "endColumn": 17
+                }
+              }
+            ],
+            [
+              {
+                "text": "            b.user_id = $1",
+                "range": {
+                  "startLineNumber": 67,
+                  "startColumn": 1,
+                  "endLineNumber": 67,
+                  "endColumn": 44
+                }
+              }
+            ],
+            [
+              {
+                "text": "            b.start_time ASC;",
+                "range": {
+                  "startLineNumber": 69,
+                  "startColumn": 1,
+                  "endLineNumber": 69,
+                  "endColumn": 34
+                }
+              }
+            ],
+            []
+          ],
+          "state": {
+            "sha1": "7f9082c0eccc4d125489635dbd5ec21ca3eb6919",
+            "applied": 1
+          }
+        }
+      ],
+      "responseId": "response_466efce0-d351-44e6-bafa-ff7b8c9b82a5",
+      "result": {
+        "timings": {
+          "totalElapsed": 1399
+        },
+        "metadata": {
+          "codeBlocks": [],
+          "toolCallRounds": [
+            {
+              "response": "```typescript\n        const query = `\n            SELECT\n                b.id,\n                b.room_id,\n                b.user_id,\n                b.title,\n                b.start_time,\n                b.end_time,\n                b.active,\n                u.user_email AS user_email,\n                r.name AS room_name\n            FROM\n                bookings b\n            JOIN\n                users u ON b.user_id = u.id\n            JOIN\n                rooms r ON b.room_id = r.id\n            WHERE\n                b.user_id = $1\n            ORDER BY\n                b.start_time ASC;\n        `;\n```\n\nThis query is correct for finding all bookings for a user, assuming your schema has the",
+              "toolCalls": [],
+              "toolInputRetry": 0,
+              "id": "dcc865a1-6213-4b25-ab7a-f523e8fcd2ed"
+            }
+          ],
+          "modelMessageId": "85b0b5d9-9ef3-4223-86a0-57dd415f54c9",
+          "responseId": "901ed5eb-99ce-4d81-a88a-94690c9121d3",
+          "sessionId": "47d3d397-fd3e-46a4-946c-9058866964b3",
+          "agentId": "github.copilot.editor"
+        },
+        "details": "GPT-4.1 • 0x"
+      },
+      "followups": [],
+      "isCanceled": false,
+      "agent": {
+        "extensionId": {
+          "value": "GitHub.copilot-chat",
+          "_lower": "github.copilot-chat"
+        },
+        "extensionVersion": "0.31.4",
+        "publisherDisplayName": "GitHub",
+        "extensionPublisherId": "GitHub",
+        "extensionDisplayName": "GitHub Copilot Chat",
+        "id": "github.copilot.editor",
+        "description": "Ask or edit in context",
+        "when": "!config.inlineChat.enableV2 && !config.github.copilot.chat.advanced.inlineChat2",
+        "metadata": {
+          "themeIcon": {
+            "id": "copilot"
+          },
+          "hasFollowups": false,
+          "supportIssueReporting": false
+        },
+        "name": "Copilot",
+        "fullName": "GitHub Copilot",
+        "isDefault": true,
+        "locations": [
+          "editor"
+        ],
+        "modes": [
+          "ask"
+        ],
+        "slashCommands": [
+          {
+            "name": "generate",
+            "description": "Generate new code",
+            "disambiguation": [
+              {
+                "category": "generate",
+                "description": "Generate new code",
+                "examples": [
+                  "Add a function that returns the sum of two numbers"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "edit",
+            "description": "Edit the selected code in your active editor",
+            "disambiguation": [
+              {
+                "category": "edit",
+                "description": "Make changes to existing code",
+                "examples": [
+                  "Change this method to use async/await"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "doc",
+            "description": "Add documentation comment for this symbol",
+            "disambiguation": [
+              {
+                "category": "doc",
+                "description": "Add documentation comment for this symbol",
+                "examples": [
+                  "Add jsdoc to this method"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "fix",
+            "description": "Propose a fix for the problems in the selected code",
+            "disambiguation": [
+              {
+                "category": "fix",
+                "description": "Propose a fix for the problems in the selected code",
+                "examples": [
+                  "There is a problem in this code. Rewrite the code to show it with the bug fixed."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "explain",
+            "description": "Explain how the code in your active editor works",
+            "disambiguation": [
+              {
+                "category": "explain",
+                "description": "Explain how the code in your active editor works",
+                "examples": [
+                  "Write an explanation for the code above as paragraphs of text."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "tests",
+            "description": "Generate unit tests for the selected code",
+            "disambiguation": [
+              {
+                "category": "tests",
+                "description": "Generate unit tests for the selected code. The user does not want to fix their existing tests.",
+                "examples": [
+                  "Write a set of detailed unit test functions for the code above."
+                ]
+              }
+            ]
+          }
+        ],
+        "disambiguation": [
+          {
+            "category": "unknown",
+            "description": "Intent of this command is unclear or is not related to information technologies",
+            "examples": [
+              "Add a dog to this comment."
+            ]
+          }
+        ]
+      },
+      "contentReferences": [],
+      "codeCitations": [],
+      "timestamp": 1759571029811,
+      "modelId": "copilot/gpt-4.1"
+    }
+  ],
+  "sessionId": "a672b007-7034-4091-a8f3-656833074f6a",
+  "creationDate": 1759570990873,
+  "isImported": false,
+  "lastMessageDate": 1759571029811
+}

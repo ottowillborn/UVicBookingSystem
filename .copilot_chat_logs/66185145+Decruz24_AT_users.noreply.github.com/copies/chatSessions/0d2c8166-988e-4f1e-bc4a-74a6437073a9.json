@@ -1,0 +1,65 @@
+{
+  "version": 3,
+  "requesterUsername": "Decruz24",
+  "requesterAvatarIconUri": {
+    "$mid": 1,
+    "path": "/u/66185145",
+    "scheme": "https",
+    "authority": "avatars.githubusercontent.com",
+    "query": "v=4"
+  },
+  "responderUsername": "GitHub Copilot",
+  "responderAvatarIconUri": {
+    "id": "copilot"
+  },
+  "initialLocation": "editor",
+  "requests": [
+    {
+      "requestId": "request_b96c0d74-ecbf-4e3e-8b24-e368e7333197",
+      "message": {
+        "text": "",
+        "parts": []
+      },
+      "variableData": {
+        "variables": []
+      },
+      "response": [
+        {
+          "kind": "textEditGroup",
+          "uri": {
+            "$mid": 1,
+            "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingListView.tsx",
+            "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingListView.tsx",
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingListView.tsx",
+            "scheme": "file"
+          },
+          "edits": [
+            [],
+            [
+              {
+                "text": "import React, { useEffect, useState, useMemo } from \"react\";\nimport { Calendar, Trash2, Loader2, X, MapPin, Clock } from \"lucide-react\";\n\nexport interface BookingListViewProps<T> {\n  fetchBookings: () => Promise<T[]>;\n  filterFn?: (bookings: T[], filterDate: string) => T[];\n  title?: string;\n  renderBooking?: (booking: T) => React.ReactNode;\n  onDeleteBooking?: (id: string) => Promise<void>;\n}\n\nexport function BookingListView<T extends { id: string; date?: string }>(\n  {\n    fetchBookings,\n    filterFn,\n    title = \"Bookings\",\n    renderBooking,\n    onDeleteBooking,\n  }: BookingListViewProps<T>\n) {\n  const [allBookings, setAllBookings] = useState<T[]>([]);\n  const [bookingsLoading, setBookingsLoading] = useState(false);\n  const [bookingsError, setBookingsError] = useState<string | null>(null);\n  const [filterDate, setFilterDate] = useState<string>(\"\");\n\n  useEffect(() => {\n    let ignore = false;\n    (async () => {\n      setBookingsLoading(true);\n      setBookingsError(null);\n      try {\n        const data = await fetchBookings();\n        if (!ignore) setAllBookings(data);\n      } catch (e: any) {\n        if (!ignore) setBookingsError(e?.message || \"Failed to load bookings\");\n      } finally {\n        if (!ignore) setBookingsLoading(false);\n      }\n    })();\n    return () => { ignore = true; };\n  }, [fetchBookings]);\n\n  const filteredBookings = useMemo(() => {\n    if (filterFn) return filterFn(allBookings, filterDate);\n    if (!filterDate) return allBookings;\n    return allBookings.filter((b: any) => b.date === filterDate);\n  }, [allBookings, filterDate, filterFn]);\n\n  const isFiltered = !!filterDate;\n\n  return (\n    <main className=\"max-w-screen-2xl mx-auto w-full px-3 sm:px-6 lg:px-8 py-4\">\n      {/* Date Filter Bar */}\n      <div className=\"flex items-center gap-4 mb-4 bg-white p-4 rounded-lg shadow-sm border border-gray-200\">\n        <Calendar className=\"w-5 h-5 text-gray-500\" />\n        <div className=\"flex-1\">\n          <label\n            htmlFor=\"booking-date-filter\"\n            className=\"block text-xs font-medium text-gray-700 mb-1\"\n          >\n            Filter by Date (Optional)\n          </label>\n          <input\n            id=\"booking-date-filter\"\n            type=\"date\"\n            value={filterDate}\n            onChange={(e) => setFilterDate(e.target.value)}\n            className=\"border border-gray-300 rounded px-3 py-1.5 text-sm w-full sm:w-auto\"\n          />\n        </div>\n        {filterDate && (\n          <button\n            onClick={() => setFilterDate(\"\")}\n            className=\"p-2 text-sm bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition-colors flex items-center gap-1\"\n          >\n            <X className=\"w-4 h-4\" /> Clear Filter\n          </button>\n        )}\n      </div>\n\n      {/* Bookings List */}\n      <div className=\"bg-white rounded-lg shadow-sm border border-gray-200 p-6\">\n        <h2 className=\"text-xl font-semibold mb-4\">\n          {isFiltered ? `${title} for ${filterDate}` : `All ${title}`} ({filteredBookings.length})\n        </h2>\n\n        {bookingsError && (\n          <div className=\"p-4 mb-4 text-sm text-red-700 bg-red-100 rounded-lg\" role=\"alert\">\n            <span className=\"font-medium\">Error:</span> {bookingsError}\n          </div>\n        )}\n\n        {bookingsLoading ? (\n          <div className=\"flex items-center justify-center p-8 text-gray-500\">\n            <Loader2 className=\"w-6 h-6 animate-spin mr-2\" />\n            Loading bookings...\n          </div>\n        ) : filteredBookings.length === 0 ? (\n          <p className=\"text-gray-500\">\n            {isFiltered\n              ? `No bookings found on ${filterDate}.`\n              : \"No bookings in the system.\"}\n          </p>\n        ) : (\n          <div className=\"space-y-3\">\n            {filteredBookings.map((booking) =>\n              renderBooking ? (\n                renderBooking(booking)\n              ) : (\n                <div\n                  key={booking.id}\n                  className=\"flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-blue-50 rounded-lg border border-blue-200 hover:bg-blue-100 transition-colors\"\n                >\n                  <div className=\"mb-2 sm:mb-0\">\n                    <p className=\"font-semibold text-gray-900\">{(booking as any).title}</p>\n                    <p className=\"text-sm text-gray-600 flex flex-wrap items-center gap-x-4 gap-y-1\">\n                      <span className=\"flex items-center gap-1\">\n                        <Calendar className=\"w-3 h-3\" />\n                        {(booking as any).date}\n                      </span>\n                      <span className=\"flex items-center gap-1\">\n                        <Clock className=\"w-3 h-3\" />\n                        {(booking as any).time} - {(booking as any).endTime}\n                      </span>\n                      <span className=\"flex items-center gap-1\">\n                        <MapPin className=\"w-3 h-3\" />\n                        {(booking as any).roomName}\n                      </span>\n                      <span className=\"text-xs font-medium text-blue-700 bg-blue-200 px-2 py-0.5 rounded-full\">\n                        User: {(booking as any).userEmail}\n                      </span>\n                    </p>\n                  </div>\n                  {onDeleteBooking && (\n                    <div className=\"flex gap-2\">\n                      <button\n                        onClick={() => onDeleteBooking(booking.id)}\n                        className=\"p-2 text-red-600 bg-white hover:bg-red-100 rounded-lg transition-colors border border-red-300\"\n                        title=\"Delete Booking\"\n                      >\n                        <Trash2 className=\"w-4 h-4\" />\n                      </button>\n                    </div>\n                  )}\n                </div>\n              )\n            )}\n          </div>\n        )}\n      </div>\n    </main>\n  );\n}",
+                "range": {
+                  "startLineNumber": 1,
+                  "startColumn": 1,
+                  "endLineNumber": 1,
+                  "endColumn": 1
+                }
+              }
+            ],
+            []
+          ],
+          "done": true
+        }
+      ],
+      "responseId": "response_885b3ccf-99cd-41d2-bdd2-3577ea1cd531",
+      "isCanceled": false,
+      "contentReferences": [],
+      "codeCitations": [],
+      "timestamp": 1759562977993
+    }
+  ],
+  "sessionId": "0d2c8166-988e-4f1e-bc4a-74a6437073a9",
+  "creationDate": 1759562977988,
+  "isImported": false,
+  "lastMessageDate": 1759562977993
+}

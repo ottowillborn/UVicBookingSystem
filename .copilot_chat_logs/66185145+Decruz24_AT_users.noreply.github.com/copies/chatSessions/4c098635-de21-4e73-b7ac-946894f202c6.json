@@ -1,0 +1,2463 @@
+{
+  "version": 3,
+  "requesterUsername": "Decruz24",
+  "requesterAvatarIconUri": {
+    "$mid": 1,
+    "path": "/u/66185145",
+    "scheme": "https",
+    "authority": "avatars.githubusercontent.com",
+    "query": "v=4"
+  },
+  "responderUsername": "GitHub Copilot",
+  "responderAvatarIconUri": {
+    "id": "copilot"
+  },
+  "initialLocation": "editor",
+  "requests": [
+    {
+      "requestId": "request_10ae03a9-3027-4e74-98c6-7cda853ae526",
+      "message": {
+        "text": "",
+        "parts": []
+      },
+      "variableData": {
+        "variables": []
+      },
+      "response": [
+        {
+          "kind": "textEditGroup",
+          "uri": {
+            "$mid": 1,
+            "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+            "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+            "scheme": "file"
+          },
+          "edits": [
+            [],
+            [
+              {
+                "text": "import React, { useEffect, useState, useMemo } from \"react\";",
+                "range": {
+                  "startLineNumber": 1,
+                  "startColumn": 1,
+                  "endLineNumber": 1,
+                  "endColumn": 61
+                }
+              }
+            ],
+            [
+              {
+                "text": "import { Calendar, Trash2, Loader2, X, MapPin, Clock } from \"lucide-react\";",
+                "range": {
+                  "startLineNumber": 2,
+                  "startColumn": 1,
+                  "endLineNumber": 2,
+                  "endColumn": 76
+                }
+              }
+            ],
+            [
+              {
+                "text": "import { api } from '../lib/api';           ",
+                "range": {
+                  "startLineNumber": 3,
+                  "startColumn": 1,
+                  "endLineNumber": 3,
+                  "endColumn": 45
+                }
+              }
+            ],
+            [
+              {
+                "text": "",
+                "range": {
+                  "startLineNumber": 4,
+                  "startColumn": 1,
+                  "endLineNumber": 4,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "export interface BookingListViewProps<T> {",
+                "range": {
+                  "startLineNumber": 5,
+                  "startColumn": 1,
+                  "endLineNumber": 5,
+                  "endColumn": 43
+                }
+              }
+            ],
+            [
+              {
+                "text": "  fetchBookings: () => Promise<T[]>;",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 1,
+                  "endLineNumber": 6,
+                  "endColumn": 37
+                }
+              }
+            ],
+            [
+              {
+                "text": "  filterFn?: (bookings: T[], filterDate: string) => T[];",
+                "range": {
+                  "startLineNumber": 7,
+                  "startColumn": 1,
+                  "endLineNumber": 7,
+                  "endColumn": 57
+                }
+              }
+            ],
+            [
+              {
+                "text": "  title?: string;",
+                "range": {
+                  "startLineNumber": 8,
+                  "startColumn": 1,
+                  "endLineNumber": 8,
+                  "endColumn": 18
+                }
+              }
+            ],
+            [
+              {
+                "text": "  renderBooking?: (booking: T) => React.ReactNode;",
+                "range": {
+                  "startLineNumber": 9,
+                  "startColumn": 1,
+                  "endLineNumber": 9,
+                  "endColumn": 51
+                }
+              }
+            ],
+            [
+              {
+                "text": "  onDeleteBooking?: (id: string) => Promise<void>;",
+                "range": {
+                  "startLineNumber": 10,
+                  "startColumn": 1,
+                  "endLineNumber": 10,
+                  "endColumn": 51
+                }
+              }
+            ],
+            [
+              {
+                "text": "}",
+                "range": {
+                  "startLineNumber": 11,
+                  "startColumn": 1,
+                  "endLineNumber": 11,
+                  "endColumn": 2
+                }
+              }
+            ],
+            [
+              {
+                "text": "",
+                "range": {
+                  "startLineNumber": 12,
+                  "startColumn": 1,
+                  "endLineNumber": 12,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "function timeStringToDate(timeStr: string) {",
+                "range": {
+                  "startLineNumber": 13,
+                  "startColumn": 1,
+                  "endLineNumber": 13,
+                  "endColumn": 45
+                }
+              }
+            ],
+            [
+              {
+                "text": "  const [hour, minute] = timeStr.split(\":\");",
+                "range": {
+                  "startLineNumber": 14,
+                  "startColumn": 1,
+                  "endLineNumber": 14,
+                  "endColumn": 45
+                }
+              }
+            ],
+            [
+              {
+                "text": "  const now = new Date();",
+                "range": {
+                  "startLineNumber": 15,
+                  "startColumn": 1,
+                  "endLineNumber": 15,
+                  "endColumn": 26
+                }
+              }
+            ],
+            [
+              {
+                "text": "  now.setHours(Number(hour), Number(minute), 0, 0);",
+                "range": {
+                  "startLineNumber": 16,
+                  "startColumn": 1,
+                  "endLineNumber": 16,
+                  "endColumn": 52
+                }
+              }
+            ],
+            [
+              {
+                "text": "  return now;",
+                "range": {
+                  "startLineNumber": 17,
+                  "startColumn": 1,
+                  "endLineNumber": 17,
+                  "endColumn": 14
+                }
+              }
+            ],
+            [
+              {
+                "text": "}",
+                "range": {
+                  "startLineNumber": 18,
+                  "startColumn": 1,
+                  "endLineNumber": 18,
+                  "endColumn": 2
+                }
+              }
+            ],
+            [
+              {
+                "text": "",
+                "range": {
+                  "startLineNumber": 19,
+                  "startColumn": 1,
+                  "endLineNumber": 19,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "export function BookingListView<T extends { id: string; day?: string; active?: boolean }>(",
+                "range": {
+                  "startLineNumber": 20,
+                  "startColumn": 1,
+                  "endLineNumber": 20,
+                  "endColumn": 91
+                }
+              }
+            ],
+            [
+              {
+                "text": "  {",
+                "range": {
+                  "startLineNumber": 21,
+                  "startColumn": 1,
+                  "endLineNumber": 21,
+                  "endColumn": 4
+                }
+              }
+            ],
+            [
+              {
+                "text": "    fetchBookings,",
+                "range": {
+                  "startLineNumber": 22,
+                  "startColumn": 1,
+                  "endLineNumber": 22,
+                  "endColumn": 19
+                }
+              }
+            ],
+            [
+              {
+                "text": "    filterFn,",
+                "range": {
+                  "startLineNumber": 23,
+                  "startColumn": 1,
+                  "endLineNumber": 23,
+                  "endColumn": 14
+                }
+              }
+            ],
+            [
+              {
+                "text": "    title = \"Bookings\",",
+                "range": {
+                  "startLineNumber": 24,
+                  "startColumn": 1,
+                  "endLineNumber": 24,
+                  "endColumn": 24
+                }
+              }
+            ],
+            [
+              {
+                "text": "    renderBooking,",
+                "range": {
+                  "startLineNumber": 25,
+                  "startColumn": 1,
+                  "endLineNumber": 25,
+                  "endColumn": 19
+                }
+              }
+            ],
+            [
+              {
+                "text": "    onDeleteBooking,",
+                "range": {
+                  "startLineNumber": 26,
+                  "startColumn": 1,
+                  "endLineNumber": 26,
+                  "endColumn": 21
+                }
+              }
+            ],
+            [
+              {
+                "text": "  }: BookingListViewProps<T>",
+                "range": {
+                  "startLineNumber": 27,
+                  "startColumn": 1,
+                  "endLineNumber": 27,
+                  "endColumn": 29
+                }
+              }
+            ],
+            [
+              {
+                "text": ") {",
+                "range": {
+                  "startLineNumber": 28,
+                  "startColumn": 1,
+                  "endLineNumber": 28,
+                  "endColumn": 4
+                }
+              }
+            ],
+            [
+              {
+                "text": "  const [allBookings, setAllBookings] = useState<T[]>([]);",
+                "range": {
+                  "startLineNumber": 29,
+                  "startColumn": 1,
+                  "endLineNumber": 29,
+                  "endColumn": 59
+                }
+              }
+            ],
+            [
+              {
+                "text": "  const [bookingsLoading, setBookingsLoading] = useState(false);",
+                "range": {
+                  "startLineNumber": 30,
+                  "startColumn": 1,
+                  "endLineNumber": 30,
+                  "endColumn": 65
+                }
+              }
+            ],
+            [
+              {
+                "text": "  const [bookingsError, setBookingsError] = useState<string | null>(null);",
+                "range": {
+                  "startLineNumber": 31,
+                  "startColumn": 1,
+                  "endLineNumber": 31,
+                  "endColumn": 75
+                }
+              }
+            ],
+            [
+              {
+                "text": "  const [filterDate, setFilterDate] = useState<string>(\"\");",
+                "range": {
+                  "startLineNumber": 32,
+                  "startColumn": 1,
+                  "endLineNumber": 32,
+                  "endColumn": 60
+                }
+              }
+            ],
+            [
+              {
+                "text": "  const [activeFilter, setActiveFilter] = useState<\"all\" | \"active\" | \"inactive\">(\"all\");",
+                "range": {
+                  "startLineNumber": 33,
+                  "startColumn": 1,
+                  "endLineNumber": 33,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "",
+                "range": {
+                  "startLineNumber": 34,
+                  "startColumn": 1,
+                  "endLineNumber": 34,
+                  "endColumn": 54
+                }
+              }
+            ],
+            [
+              {
+                "text": "  const handleDeleteBooking = async (id: string) => {",
+                "range": {
+                  "startLineNumber": 35,
+                  "startColumn": 1,
+                  "endLineNumber": 35,
+                  "endColumn": 94
+                }
+              }
+            ],
+            [
+              {
+                "text": "    if (!window.confirm(\"Are you sure you want to PERMANENTLY delete this booking?\")) return;",
+                "range": {
+                  "startLineNumber": 36,
+                  "startColumn": 1,
+                  "endLineNumber": 36,
+                  "endColumn": 10
+                }
+              }
+            ],
+            [
+              {
+                "text": "    try {",
+                "range": {
+                  "startLineNumber": 37,
+                  "startColumn": 1,
+                  "endLineNumber": 37,
+                  "endColumn": 43
+                }
+              }
+            ],
+            [
+              {
+                "text": "      await api.delete(`/bookings/${id}`);",
+                "range": {
+                  "startLineNumber": 38,
+                  "startColumn": 1,
+                  "endLineNumber": 38,
+                  "endColumn": 39
+                }
+              }
+            ],
+            [
+              {
+                "text": "      // Refetch bookings after delete",
+                "range": {
+                  "startLineNumber": 39,
+                  "startColumn": 1,
+                  "endLineNumber": 39,
+                  "endColumn": 53
+                }
+              }
+            ],
+            [
+              {
+                "text": "      const updatedBookings = await fetchBookings();",
+                "range": {
+                  "startLineNumber": 40,
+                  "startColumn": 1,
+                  "endLineNumber": 40,
+                  "endColumn": 39
+                }
+              }
+            ],
+            [
+              {
+                "text": "      setAllBookings(updatedBookings);",
+                "range": {
+                  "startLineNumber": 41,
+                  "startColumn": 1,
+                  "endLineNumber": 41,
+                  "endColumn": 23
+                }
+              }
+            ],
+            [
+              {
+                "text": "    } catch (e: any) {",
+                "range": {
+                  "startLineNumber": 42,
+                  "startColumn": 1,
+                  "endLineNumber": 42,
+                  "endColumn": 41
+                }
+              }
+            ],
+            [
+              {
+                "text": "      // Handle error (show modal, etc.)",
+                "range": {
+                  "startLineNumber": 43,
+                  "startColumn": 1,
+                  "endLineNumber": 43,
+                  "endColumn": 6
+                }
+              }
+            ],
+            [
+              {
+                "text": "    }",
+                "range": {
+                  "startLineNumber": 44,
+                  "startColumn": 1,
+                  "endLineNumber": 44,
+                  "endColumn": 5
+                }
+              }
+            ],
+            [
+              {
+                "text": "  };",
+                "range": {
+                  "startLineNumber": 45,
+                  "startColumn": 1,
+                  "endLineNumber": 45,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "",
+                "range": {
+                  "startLineNumber": 46,
+                  "startColumn": 1,
+                  "endLineNumber": 46,
+                  "endColumn": 55
+                }
+              }
+            ],
+            [
+              {
+                "text": "  const timeFmt = new Intl.DateTimeFormat(undefined, {",
+                "range": {
+                  "startLineNumber": 47,
+                  "startColumn": 1,
+                  "endLineNumber": 47,
+                  "endColumn": 23
+                }
+              }
+            ],
+            [
+              {
+                "text": "      hour: 'numeric',",
+                "range": {
+                  "startLineNumber": 48,
+                  "startColumn": 1,
+                  "endLineNumber": 48,
+                  "endColumn": 25
+                }
+              }
+            ],
+            [
+              {
+                "text": "      minute: '2-digit',",
+                "range": {
+                  "startLineNumber": 49,
+                  "startColumn": 1,
+                  "endLineNumber": 49,
+                  "endColumn": 54
+                }
+              }
+            ],
+            [
+              {
+                "text": "      hour12: true,                // force \"2:30 PM\"",
+                "range": {
+                  "startLineNumber": 50,
+                  "startColumn": 1,
+                  "endLineNumber": 50,
+                  "endColumn": 6
+                }
+              }
+            ],
+            [
+              {
+                "text": "  });",
+                "range": {
+                  "startLineNumber": 51,
+                  "startColumn": 1,
+                  "endLineNumber": 51,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "",
+                "range": {
+                  "startLineNumber": 52,
+                  "startColumn": 1,
+                  "endLineNumber": 52,
+                  "endColumn": 55
+                }
+              }
+            ],
+            [
+              {
+                "text": "  const dateFmt = new Intl.DateTimeFormat(undefined, {",
+                "range": {
+                  "startLineNumber": 53,
+                  "startColumn": 1,
+                  "endLineNumber": 53,
+                  "endColumn": 42
+                }
+              }
+            ],
+            [
+              {
+                "text": "    weekday: 'short',            // \"Fri\"",
+                "range": {
+                  "startLineNumber": 54,
+                  "startColumn": 1,
+                  "endLineNumber": 54,
+                  "endColumn": 42
+                }
+              }
+            ],
+            [
+              {
+                "text": "    month: 'short',              // \"Oct\"",
+                "range": {
+                  "startLineNumber": 55,
+                  "startColumn": 1,
+                  "endLineNumber": 55,
+                  "endColumn": 40
+                }
+              }
+            ],
+            [
+              {
+                "text": "    day: 'numeric',              // \"3\"",
+                "range": {
+                  "startLineNumber": 56,
+                  "startColumn": 1,
+                  "endLineNumber": 56,
+                  "endColumn": 43
+                }
+              }
+            ],
+            [
+              {
+                "text": "    year: 'numeric',             // \"2025\"",
+                "range": {
+                  "startLineNumber": 57,
+                  "startColumn": 1,
+                  "endLineNumber": 57,
+                  "endColumn": 6
+                }
+              }
+            ],
+            [
+              {
+                "text": "  });",
+                "range": {
+                  "startLineNumber": 58,
+                  "startColumn": 1,
+                  "endLineNumber": 58,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "",
+                "range": {
+                  "startLineNumber": 59,
+                  "startColumn": 1,
+                  "endLineNumber": 59,
+                  "endColumn": 20
+                }
+              }
+            ],
+            [
+              {
+                "text": "  useEffect(() => {",
+                "range": {
+                  "startLineNumber": 60,
+                  "startColumn": 1,
+                  "endLineNumber": 60,
+                  "endColumn": 24
+                }
+              }
+            ],
+            [
+              {
+                "text": "    let ignore = false;",
+                "range": {
+                  "startLineNumber": 61,
+                  "startColumn": 1,
+                  "endLineNumber": 61,
+                  "endColumn": 19
+                }
+              }
+            ],
+            [
+              {
+                "text": "    (async () => {",
+                "range": {
+                  "startLineNumber": 62,
+                  "startColumn": 1,
+                  "endLineNumber": 62,
+                  "endColumn": 32
+                }
+              }
+            ],
+            [
+              {
+                "text": "      setBookingsLoading(true);",
+                "range": {
+                  "startLineNumber": 63,
+                  "startColumn": 1,
+                  "endLineNumber": 63,
+                  "endColumn": 30
+                }
+              }
+            ],
+            [
+              {
+                "text": "      setBookingsError(null);",
+                "range": {
+                  "startLineNumber": 64,
+                  "startColumn": 1,
+                  "endLineNumber": 64,
+                  "endColumn": 12
+                }
+              }
+            ],
+            [
+              {
+                "text": "      try {",
+                "range": {
+                  "startLineNumber": 65,
+                  "startColumn": 1,
+                  "endLineNumber": 65,
+                  "endColumn": 44
+                }
+              }
+            ],
+            [
+              {
+                "text": "        const data = await fetchBookings();",
+                "range": {
+                  "startLineNumber": 66,
+                  "startColumn": 1,
+                  "endLineNumber": 66,
+                  "endColumn": 43
+                }
+              }
+            ],
+            [
+              {
+                "text": "        if (!ignore) setAllBookings(data);",
+                "range": {
+                  "startLineNumber": 67,
+                  "startColumn": 1,
+                  "endLineNumber": 67,
+                  "endColumn": 25
+                }
+              }
+            ],
+            [
+              {
+                "text": "      } catch (e: any) {",
+                "range": {
+                  "startLineNumber": 68,
+                  "startColumn": 1,
+                  "endLineNumber": 68,
+                  "endColumn": 80
+                }
+              }
+            ],
+            [
+              {
+                "text": "        if (!ignore) setBookingsError(e?.message || \"Failed to load bookings\");",
+                "range": {
+                  "startLineNumber": 69,
+                  "startColumn": 1,
+                  "endLineNumber": 69,
+                  "endColumn": 18
+                }
+              }
+            ],
+            [
+              {
+                "text": "      } finally {",
+                "range": {
+                  "startLineNumber": 70,
+                  "startColumn": 1,
+                  "endLineNumber": 70,
+                  "endColumn": 48
+                }
+              }
+            ],
+            [
+              {
+                "text": "        if (!ignore) setBookingsLoading(false);",
+                "range": {
+                  "startLineNumber": 71,
+                  "startColumn": 1,
+                  "endLineNumber": 71,
+                  "endColumn": 8
+                }
+              }
+            ],
+            [
+              {
+                "text": "      }",
+                "range": {
+                  "startLineNumber": 72,
+                  "startColumn": 1,
+                  "endLineNumber": 72,
+                  "endColumn": 10
+                }
+              }
+            ],
+            [
+              {
+                "text": "    })();",
+                "range": {
+                  "startLineNumber": 73,
+                  "startColumn": 1,
+                  "endLineNumber": 73,
+                  "endColumn": 37
+                }
+              }
+            ],
+            [
+              {
+                "text": "    return () => { ignore = true; };",
+                "range": {
+                  "startLineNumber": 74,
+                  "startColumn": 1,
+                  "endLineNumber": 74,
+                  "endColumn": 23
+                }
+              }
+            ],
+            [
+              {
+                "text": "  }, [fetchBookings]);",
+                "range": {
+                  "startLineNumber": 75,
+                  "startColumn": 1,
+                  "endLineNumber": 75,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "",
+                "range": {
+                  "startLineNumber": 76,
+                  "startColumn": 1,
+                  "endLineNumber": 76,
+                  "endColumn": 43
+                }
+              }
+            ],
+            [
+              {
+                "text": "  const filteredBookings = useMemo(() => {",
+                "range": {
+                  "startLineNumber": 77,
+                  "startColumn": 1,
+                  "endLineNumber": 77,
+                  "endColumn": 60
+                }
+              }
+            ],
+            [
+              {
+                "text": "    let bookings = allBookings;",
+                "range": {
+                  "startLineNumber": 78,
+                  "startColumn": 1,
+                  "endLineNumber": 78,
+                  "endColumn": 41
+                }
+              }
+            ],
+            [
+              {
+                "text": "    if (filterFn) bookings = filterFn(bookings, filterDate);",
+                "range": {
+                  "startLineNumber": 79,
+                  "startColumn": 1,
+                  "endLineNumber": 79,
+                  "endColumn": 65
+                }
+              }
+            ],
+            [
+              {
+                "text": "    if (activeFilter !== \"all\") {",
+                "range": {
+                  "startLineNumber": 80,
+                  "startColumn": 1,
+                  "endLineNumber": 80,
+                  "endColumn": 43
+                }
+              }
+            ],
+            [
+              {
+                "text": "      const isActive = activeFilter === \"active\";",
+                "range": {
+                  "startLineNumber": 81,
+                  "startColumn": 1,
+                  "endLineNumber": 81,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "      bookings = bookings.filter((b: any) => b.active === isActive);",
+                "range": {
+                  "startLineNumber": 82,
+                  "startColumn": 1,
+                  "endLineNumber": 82,
+                  "endColumn": 35
+                }
+              }
+            ],
+            [
+              {
+                "text": "    }",
+                "range": {
+                  "startLineNumber": 83,
+                  "startColumn": 1,
+                  "endLineNumber": 83,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "    if (!filterDate) return bookings;",
+                "range": {
+                  "startLineNumber": 84,
+                  "startColumn": 1,
+                  "endLineNumber": 84,
+                  "endColumn": 11
+                }
+              }
+            ],
+            [
+              {
+                "text": "    return bookings.filter((b: any) => b.day === filterDate);",
+                "range": {
+                  "startLineNumber": 85,
+                  "startColumn": 1,
+                  "endLineNumber": 85,
+                  "endColumn": 7
+                }
+              }
+            ],
+            [
+              {
+                "text": "  }, [allBookings, filterDate, filterFn, activeFilter]);",
+                "range": {
+                  "startLineNumber": 86,
+                  "startColumn": 1,
+                  "endLineNumber": 86,
+                  "endColumn": 32
+                }
+              }
+            ],
+            [
+              {
+                "text": "",
+                "range": {
+                  "startLineNumber": 87,
+                  "startColumn": 1,
+                  "endLineNumber": 87,
+                  "endColumn": 112
+                }
+              }
+            ],
+            [
+              {
+                "text": "  const isFiltered = !!filterDate;",
+                "range": {
+                  "startLineNumber": 88,
+                  "startColumn": 1,
+                  "endLineNumber": 88,
+                  "endColumn": 55
+                }
+              }
+            ],
+            [
+              {
+                "text": "",
+                "range": {
+                  "startLineNumber": 89,
+                  "startColumn": 1,
+                  "endLineNumber": 89,
+                  "endColumn": 33
+                }
+              }
+            ],
+            [
+              {
+                "text": "  return (",
+                "range": {
+                  "startLineNumber": 90,
+                  "startColumn": 1,
+                  "endLineNumber": 90,
+                  "endColumn": 15
+                }
+              }
+            ],
+            [
+              {
+                "text": "    <>",
+                "range": {
+                  "startLineNumber": 91,
+                  "startColumn": 1,
+                  "endLineNumber": 91,
+                  "endColumn": 42
+                }
+              }
+            ],
+            [
+              {
+                "text": "        {/* Date Filter Bar */}",
+                "range": {
+                  "startLineNumber": 92,
+                  "startColumn": 1,
+                  "endLineNumber": 92,
+                  "endColumn": 69
+                }
+              }
+            ],
+            [
+              {
+                "text": "        <div className=\"flex items-center gap-4 mb-4 bg-white p-4 rounded-lg shadow-sm border border-gray-200\">",
+                "range": {
+                  "startLineNumber": 93,
+                  "startColumn": 1,
+                  "endLineNumber": 93,
+                  "endColumn": 10
+                }
+              }
+            ],
+            [
+              {
+                "text": "        <Calendar className=\"w-5 h-5 text-gray-500\" />",
+                "range": {
+                  "startLineNumber": 94,
+                  "startColumn": 1,
+                  "endLineNumber": 94,
+                  "endColumn": 38
+                }
+              }
+            ],
+            [
+              {
+                "text": "        <div className=\"flex-1\">",
+                "range": {
+                  "startLineNumber": 95,
+                  "startColumn": 1,
+                  "endLineNumber": 95,
+                  "endColumn": 17
+                }
+              }
+            ],
+            [
+              {
+                "text": "        <label",
+                "range": {
+                  "startLineNumber": 96,
+                  "startColumn": 1,
+                  "endLineNumber": 96,
+                  "endColumn": 15
+                }
+              }
+            ],
+            [
+              {
+                "text": "            htmlFor=\"booking-date-filter\"",
+                "range": {
+                  "startLineNumber": 97,
+                  "startColumn": 1,
+                  "endLineNumber": 97,
+                  "endColumn": 37
+                }
+              }
+            ],
+            [
+              {
+                "text": "            className=\"block text-xs font-medium text-gray-700 mb-1\"",
+                "range": {
+                  "startLineNumber": 98,
+                  "startColumn": 1,
+                  "endLineNumber": 98,
+                  "endColumn": 24
+                }
+              }
+            ],
+            [
+              {
+                "text": "        >",
+                "range": {
+                  "startLineNumber": 99,
+                  "startColumn": 1,
+                  "endLineNumber": 99,
+                  "endColumn": 31
+                }
+              }
+            ],
+            [
+              {
+                "text": "            Filter by Date (Optional)",
+                "range": {
+                  "startLineNumber": 100,
+                  "startColumn": 1,
+                  "endLineNumber": 100,
+                  "endColumn": 60
+                }
+              }
+            ],
+            [
+              {
+                "text": "        </label>",
+                "range": {
+                  "startLineNumber": 101,
+                  "startColumn": 1,
+                  "endLineNumber": 101,
+                  "endColumn": 92
+                }
+              }
+            ],
+            [
+              {
+                "text": "        <input",
+                "range": {
+                  "startLineNumber": 102,
+                  "startColumn": 1,
+                  "endLineNumber": 102,
+                  "endColumn": 11
+                }
+              }
+            ],
+            [
+              {
+                "text": "            id=\"booking-date-filter\"",
+                "range": {
+                  "startLineNumber": 103,
+                  "startColumn": 1,
+                  "endLineNumber": 103,
+                  "endColumn": 15
+                }
+              }
+            ],
+            [
+              {
+                "text": "            type=\"date\"",
+                "range": {
+                  "startLineNumber": 104,
+                  "startColumn": 1,
+                  "endLineNumber": 104,
+                  "endColumn": 25
+                }
+              }
+            ],
+            [
+              {
+                "text": "            value={filterDate}",
+                "range": {
+                  "startLineNumber": 105,
+                  "startColumn": 1,
+                  "endLineNumber": 105,
+                  "endColumn": 16
+                }
+              }
+            ],
+            [
+              {
+                "text": "            onChange={(e) => setFilterDate(e.target.value)}",
+                "range": {
+                  "startLineNumber": 106,
+                  "startColumn": 1,
+                  "endLineNumber": 106,
+                  "endColumn": 46
+                }
+              }
+            ],
+            [
+              {
+                "text": "            className=\"border border-gray-300 rounded px-3 py-1.5 text-sm w-full sm:w-auto\"",
+                "range": {
+                  "startLineNumber": 107,
+                  "startColumn": 1,
+                  "endLineNumber": 107,
+                  "endColumn": 130
+                }
+              }
+            ],
+            [
+              {
+                "text": "        />",
+                "range": {
+                  "startLineNumber": 108,
+                  "startColumn": 1,
+                  "endLineNumber": 108,
+                  "endColumn": 10
+                }
+              }
+            ],
+            [
+              {
+                "text": "        </div>",
+                "range": {
+                  "startLineNumber": 109,
+                  "startColumn": 1,
+                  "endLineNumber": 109,
+                  "endColumn": 51
+                }
+              }
+            ],
+            [
+              {
+                "text": "        {filterDate && (",
+                "range": {
+                  "startLineNumber": 110,
+                  "startColumn": 1,
+                  "endLineNumber": 110,
+                  "endColumn": 18
+                }
+              }
+            ],
+            [
+              {
+                "text": "        <button",
+                "range": {
+                  "startLineNumber": 111,
+                  "startColumn": 1,
+                  "endLineNumber": 111,
+                  "endColumn": 11
+                }
+              }
+            ],
+            [
+              {
+                "text": "            onClick={() => setFilterDate(\"\")}",
+                "range": {
+                  "startLineNumber": 112,
+                  "startColumn": 1,
+                  "endLineNumber": 112,
+                  "endColumn": 11
+                }
+              }
+            ],
+            [
+              {
+                "text": "            className=\"p-2 text-sm bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition-colors flex items-center gap-1\"",
+                "range": {
+                  "startLineNumber": 113,
+                  "startColumn": 1,
+                  "endLineNumber": 113,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "        >",
+                "range": {
+                  "startLineNumber": 114,
+                  "startColumn": 1,
+                  "endLineNumber": 114,
+                  "endColumn": 28
+                }
+              }
+            ],
+            [
+              {
+                "text": "            <X className=\"w-4 h-4\" /> Clear Filter",
+                "range": {
+                  "startLineNumber": 115,
+                  "startColumn": 1,
+                  "endLineNumber": 115,
+                  "endColumn": 81
+                }
+              }
+            ],
+            [
+              {
+                "text": "        </button>",
+                "range": {
+                  "startLineNumber": 116,
+                  "startColumn": 1,
+                  "endLineNumber": 116,
+                  "endColumn": 54
+                }
+              }
+            ],
+            [
+              {
+                "text": "        )}",
+                "range": {
+                  "startLineNumber": 117,
+                  "startColumn": 1,
+                  "endLineNumber": 117,
+                  "endColumn": 99
+                }
+              }
+            ],
+            [
+              {
+                "text": "    </div>",
+                "range": {
+                  "startLineNumber": 118,
+                  "startColumn": 1,
+                  "endLineNumber": 118,
+                  "endColumn": 16
+                }
+              }
+            ],
+            [
+              {
+                "text": "",
+                "range": {
+                  "startLineNumber": 119,
+                  "startColumn": 1,
+                  "endLineNumber": 119,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "      {/* Bookings List */}",
+                "range": {
+                  "startLineNumber": 120,
+                  "startColumn": 1,
+                  "endLineNumber": 120,
+                  "endColumn": 30
+                }
+              }
+            ],
+            [
+              {
+                "text": "      <div className=\"bg-white rounded-lg shadow-sm border border-gray-200 p-6\">",
+                "range": {
+                  "startLineNumber": 121,
+                  "startColumn": 1,
+                  "endLineNumber": 121,
+                  "endColumn": 93
+                }
+              }
+            ],
+            [
+              {
+                "text": "          <h2 className=\"text-xl font-semibold mb-4\">",
+                "range": {
+                  "startLineNumber": 122,
+                  "startColumn": 1,
+                  "endLineNumber": 122,
+                  "endColumn": 74
+                }
+              }
+            ],
+            [
+              {
+                "text": "          {isFiltered ? `${title} for ${filterDate}` : `All ${title}`} ({filteredBookings.length})",
+                "range": {
+                  "startLineNumber": 123,
+                  "startColumn": 1,
+                  "endLineNumber": 123,
+                  "endColumn": 17
+                }
+              }
+            ],
+            [
+              {
+                "text": "          </h2>",
+                "range": {
+                  "startLineNumber": 124,
+                  "startColumn": 1,
+                  "endLineNumber": 124,
+                  "endColumn": 13
+                }
+              }
+            ],
+            [
+              {
+                "text": "",
+                "range": {
+                  "startLineNumber": 125,
+                  "startColumn": 1,
+                  "endLineNumber": 125,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "          {bookingsError && (",
+                "range": {
+                  "startLineNumber": 126,
+                  "startColumn": 1,
+                  "endLineNumber": 126,
+                  "endColumn": 31
+                }
+              }
+            ],
+            [
+              {
+                "text": "          <div className=\"p-4 mb-4 text-sm text-red-700 bg-red-100 rounded-lg\" role=\"alert\">",
+                "range": {
+                  "startLineNumber": 127,
+                  "startColumn": 1,
+                  "endLineNumber": 127,
+                  "endColumn": 79
+                }
+              }
+            ],
+            [
+              {
+                "text": "              <span className=\"font-medium\">Error:</span> {bookingsError}",
+                "range": {
+                  "startLineNumber": 128,
+                  "startColumn": 1,
+                  "endLineNumber": 128,
+                  "endColumn": 64
+                }
+              }
+            ],
+            [
+              {
+                "text": "          </div>",
+                "range": {
+                  "startLineNumber": 129,
+                  "startColumn": 1,
+                  "endLineNumber": 129,
+                  "endColumn": 34
+                }
+              }
+            ],
+            [
+              {
+                "text": "          )}",
+                "range": {
+                  "startLineNumber": 130,
+                  "startColumn": 1,
+                  "endLineNumber": 130,
+                  "endColumn": 17
+                }
+              }
+            ],
+            [
+              {
+                "text": "",
+                "range": {
+                  "startLineNumber": 131,
+                  "startColumn": 1,
+                  "endLineNumber": 131,
+                  "endColumn": 48
+                }
+              }
+            ],
+            [
+              {
+                "text": "          {bookingsLoading ? (",
+                "range": {
+                  "startLineNumber": 132,
+                  "startColumn": 1,
+                  "endLineNumber": 132,
+                  "endColumn": 40
+                }
+              }
+            ],
+            [
+              {
+                "text": "          <div className=\"flex items-center justify-center p-8 text-gray-500\">",
+                "range": {
+                  "startLineNumber": 133,
+                  "startColumn": 1,
+                  "endLineNumber": 133,
+                  "endColumn": 26
+                }
+              }
+            ],
+            [
+              {
+                "text": "              <Loader2 className=\"w-6 h-6 animate-spin mr-2\" />",
+                "range": {
+                  "startLineNumber": 134,
+                  "startColumn": 1,
+                  "endLineNumber": 134,
+                  "endColumn": 54
+                }
+              }
+            ],
+            [
+              {
+                "text": "              Loading bookings...",
+                "range": {
+                  "startLineNumber": 135,
+                  "startColumn": 1,
+                  "endLineNumber": 135,
+                  "endColumn": 46
+                }
+              }
+            ],
+            [
+              {
+                "text": "          </div>",
+                "range": {
+                  "startLineNumber": 136,
+                  "startColumn": 1,
+                  "endLineNumber": 136,
+                  "endColumn": 15
+                }
+              }
+            ],
+            [
+              {
+                "text": "          ) : filteredBookings.length === 0 ? (",
+                "range": {
+                  "startLineNumber": 137,
+                  "startColumn": 1,
+                  "endLineNumber": 137,
+                  "endColumn": 16
+                }
+              }
+            ],
+            [
+              {
+                "text": "          <p className=\"text-gray-500\">",
+                "range": {
+                  "startLineNumber": 138,
+                  "startColumn": 1,
+                  "endLineNumber": 138,
+                  "endColumn": 40
+                }
+              }
+            ],
+            [
+              {
+                "text": "              {isFiltered",
+                "range": {
+                  "startLineNumber": 139,
+                  "startColumn": 1,
+                  "endLineNumber": 139,
+                  "endColumn": 47
+                }
+              }
+            ],
+            [
+              {
+                "text": "              ? `No bookings found on ${filterDate}.`",
+                "range": {
+                  "startLineNumber": 140,
+                  "startColumn": 1,
+                  "endLineNumber": 140,
+                  "endColumn": 32
+                }
+              }
+            ],
+            [
+              {
+                "text": "              : \"No bookings in the system.\"}",
+                "range": {
+                  "startLineNumber": 141,
+                  "startColumn": 1,
+                  "endLineNumber": 141,
+                  "endColumn": 37
+                }
+              }
+            ],
+            [
+              {
+                "text": "          </p>",
+                "range": {
+                  "startLineNumber": 142,
+                  "startColumn": 1,
+                  "endLineNumber": 142,
+                  "endColumn": 20
+                }
+              }
+            ],
+            [
+              {
+                "text": "          ) : (",
+                "range": {
+                  "startLineNumber": 143,
+                  "startColumn": 1,
+                  "endLineNumber": 143,
+                  "endColumn": 21
+                }
+              }
+            ],
+            [
+              {
+                "text": "            <div className=\"space-y-3\">",
+                "range": {
+                  "startLineNumber": 144,
+                  "startColumn": 1,
+                  "endLineNumber": 144,
+                  "endColumn": 33
+                }
+              }
+            ],
+            [
+              {
+                "text": "            {filteredBookings.map((booking) =>",
+                "range": {
+                  "startLineNumber": 145,
+                  "startColumn": 1,
+                  "endLineNumber": 145,
+                  "endColumn": 120
+                }
+              }
+            ],
+            [
+              {
+                "text": "              renderBooking ? (",
+                "range": {
+                  "startLineNumber": 146,
+                  "startColumn": 1,
+                  "endLineNumber": 146,
+                  "endColumn": 35
+                }
+              }
+            ],
+            [
+              {
+                "text": "              renderBooking(booking)",
+                "range": {
+                  "startLineNumber": 147,
+                  "startColumn": 1,
+                  "endLineNumber": 147,
+                  "endColumn": 49
+                }
+              }
+            ],
+            [
+              {
+                "text": "              ) : (",
+                "range": {
+                  "startLineNumber": 148,
+                  "startColumn": 1,
+                  "endLineNumber": 148,
+                  "endColumn": 50
+                }
+              }
+            ],
+            [
+              {
+                "text": "                <div",
+                "range": {
+                  "startLineNumber": 149,
+                  "startColumn": 1,
+                  "endLineNumber": 149,
+                  "endColumn": 20
+                }
+              }
+            ],
+            [
+              {
+                "text": "                key={booking.id}",
+                "range": {
+                  "startLineNumber": 150,
+                  "startColumn": 1,
+                  "endLineNumber": 150,
+                  "endColumn": 55
+                }
+              }
+            ],
+            [
+              {
+                "text": "                className={`flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-lg border",
+                "range": {
+                  "startLineNumber": 151,
+                  "startColumn": 1,
+                  "endLineNumber": 151,
+                  "endColumn": 18
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  ${booking.active",
+                "range": {
+                  "startLineNumber": 152,
+                  "startColumn": 1,
+                  "endLineNumber": 152,
+                  "endColumn": 18
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  ? \"bg-blue-50 border-blue-200\"",
+                "range": {
+                  "startLineNumber": 153,
+                  "startColumn": 1,
+                  "endLineNumber": 153,
+                  "endColumn": 71
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  : \"bg-gray-100 border-gray-300\"",
+                "range": {
+                  "startLineNumber": 154,
+                  "startColumn": 1,
+                  "endLineNumber": 154,
+                  "endColumn": 40
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  }",
+                "range": {
+                  "startLineNumber": 155,
+                  "startColumn": 1,
+                  "endLineNumber": 155,
+                  "endColumn": 40
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  hover:bg-blue-100 transition-colors`",
+                "range": {
+                  "startLineNumber": 156,
+                  "startColumn": 1,
+                  "endLineNumber": 156,
+                  "endColumn": 42
+                }
+              }
+            ],
+            [
+              {
+                "text": "                }",
+                "range": {
+                  "startLineNumber": 157,
+                  "startColumn": 1,
+                  "endLineNumber": 157,
+                  "endColumn": 61
+                }
+              }
+            ],
+            [
+              {
+                "text": "                >",
+                "range": {
+                  "startLineNumber": 158,
+                  "startColumn": 1,
+                  "endLineNumber": 158,
+                  "endColumn": 103
+                }
+              }
+            ],
+            [
+              {
+                "text": "                <div className=\"mb-2 sm:mb-0 flex items-center gap-2\">",
+                "range": {
+                  "startLineNumber": 159,
+                  "startColumn": 1,
+                  "endLineNumber": 159,
+                  "endColumn": 55
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    {/* Status Icon */}",
+                "range": {
+                  "startLineNumber": 160,
+                  "startColumn": 1,
+                  "endLineNumber": 160,
+                  "endColumn": 29
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    {booking.active ? (",
+                "range": {
+                  "startLineNumber": 161,
+                  "startColumn": 1,
+                  "endLineNumber": 161,
+                  "endColumn": 28
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    <span title=\"Active\">",
+                "range": {
+                  "startLineNumber": 162,
+                  "startColumn": 1,
+                  "endLineNumber": 162,
+                  "endColumn": 26
+                }
+              }
+            ],
+            [
+              {
+                "text": "                      {/* Use a filled circle for active */}",
+                "range": {
+                  "startLineNumber": 163,
+                  "startColumn": 1,
+                  "endLineNumber": 163,
+                  "endColumn": 44
+                }
+              }
+            ],
+            [
+              {
+                "text": "                      <svg className=\"w-4 h-4 text-green-500\" fill=\"currentColor\" viewBox=\"0 0 20 20\">",
+                "range": {
+                  "startLineNumber": 164,
+                  "startColumn": 1,
+                  "endLineNumber": 164,
+                  "endColumn": 60
+                }
+              }
+            ],
+            [
+              {
+                "text": "                      <circle cx=\"10\" cy=\"10\" r=\"8\" />",
+                "range": {
+                  "startLineNumber": 165,
+                  "startColumn": 1,
+                  "endLineNumber": 165,
+                  "endColumn": 132
+                }
+              }
+            ],
+            [
+              {
+                "text": "                      </svg>",
+                "range": {
+                  "startLineNumber": 166,
+                  "startColumn": 1,
+                  "endLineNumber": 166,
+                  "endColumn": 62
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    </span>",
+                "range": {
+                  "startLineNumber": 167,
+                  "startColumn": 1,
+                  "endLineNumber": 167,
+                  "endColumn": 29
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    ) : (",
+                "range": {
+                  "startLineNumber": 168,
+                  "startColumn": 1,
+                  "endLineNumber": 168,
+                  "endColumn": 28
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    <span title=\"Inactive\">",
+                "range": {
+                  "startLineNumber": 169,
+                  "startColumn": 1,
+                  "endLineNumber": 169,
+                  "endColumn": 23
+                }
+              }
+            ],
+            [
+              {
+                "text": "                      {/* Use a minus icon for inactive */}",
+                "range": {
+                  "startLineNumber": 170,
+                  "startColumn": 1,
+                  "endLineNumber": 170,
+                  "endColumn": 92
+                }
+              }
+            ],
+            [
+              {
+                "text": "                      <svg className=\"w-4 h-4 text-gray-400\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" viewBox=\"0 0 24 24\">",
+                "range": {
+                  "startLineNumber": 171,
+                  "startColumn": 1,
+                  "endLineNumber": 171,
+                  "endColumn": 23
+                }
+              }
+            ],
+            [
+              {
+                "text": "                      <line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\" />",
+                "range": {
+                  "startLineNumber": 172,
+                  "startColumn": 1,
+                  "endLineNumber": 172,
+                  "endColumn": 47
+                }
+              }
+            ],
+            [
+              {
+                "text": "                      </svg>",
+                "range": {
+                  "startLineNumber": 173,
+                  "startColumn": 1,
+                  "endLineNumber": 173,
+                  "endColumn": 90
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    </span>",
+                "range": {
+                  "startLineNumber": 174,
+                  "startColumn": 1,
+                  "endLineNumber": 174,
+                  "endColumn": 100
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    )}",
+                "range": {
+                  "startLineNumber": 175,
+                  "startColumn": 1,
+                  "endLineNumber": 175,
+                  "endColumn": 61
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    <p className=\"font-semibold text-gray-900\">{(booking as any).title}</p>",
+                "range": {
+                  "startLineNumber": 176,
+                  "startColumn": 1,
+                  "endLineNumber": 176,
+                  "endColumn": 53
+                }
+              }
+            ],
+            [
+              {
+                "text": "                </div>",
+                "range": {
+                  "startLineNumber": 177,
+                  "startColumn": 1,
+                  "endLineNumber": 177,
+                  "endColumn": 51
+                }
+              }
+            ],
+            [
+              {
+                "text": "                <div className=\"mb-2 sm:mb-0\">",
+                "range": {
+                  "startLineNumber": 178,
+                  "startColumn": 1,
+                  "endLineNumber": 178,
+                  "endColumn": 47
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <p className=\"font-semibold text-gray-900\">{(booking as any).title}</p>",
+                "range": {
+                  "startLineNumber": 179,
+                  "startColumn": 1,
+                  "endLineNumber": 179,
+                  "endColumn": 26
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <p className=\"text-sm text-gray-600 flex flex-wrap items-center gap-x-4 gap-y-1\">",
+                "range": {
+                  "startLineNumber": 180,
+                  "startColumn": 1,
+                  "endLineNumber": 180,
+                  "endColumn": 61
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <span className=\"flex items-center gap-1\">",
+                "range": {
+                  "startLineNumber": 181,
+                  "startColumn": 1,
+                  "endLineNumber": 181,
+                  "endColumn": 50
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    <Calendar className=\"w-3 h-3\" />",
+                "range": {
+                  "startLineNumber": 182,
+                  "startColumn": 1,
+                  "endLineNumber": 182,
+                  "endColumn": 88
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    {/* {(booking as any).day} */}",
+                "range": {
+                  "startLineNumber": 183,
+                  "startColumn": 1,
+                  "endLineNumber": 183,
+                  "endColumn": 148
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    {dateFmt.format(new Date)}",
+                "range": {
+                  "startLineNumber": 184,
+                  "startColumn": 1,
+                  "endLineNumber": 184,
+                  "endColumn": 26
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </span>",
+                "range": {
+                  "startLineNumber": 185,
+                  "startColumn": 1,
+                  "endLineNumber": 185,
+                  "endColumn": 61
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <span className=\"flex items-center gap-1\">",
+                "range": {
+                  "startLineNumber": 186,
+                  "startColumn": 1,
+                  "endLineNumber": 186,
+                  "endColumn": 51
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    <Clock className=\"w-3 h-3\" />",
+                "range": {
+                  "startLineNumber": 187,
+                  "startColumn": 1,
+                  "endLineNumber": 187,
+                  "endColumn": 49
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    {/* {(booking as any).start_time} - {(booking as any).end_time} */}",
+                "range": {
+                  "startLineNumber": 188,
+                  "startColumn": 1,
+                  "endLineNumber": 188,
+                  "endColumn": 26
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    {timeFmt.format(timeStringToDate((booking as any).start_time))} – {timeFmt.format(timeStringToDate((booking as any).end_time))}",
+                "range": {
+                  "startLineNumber": 189,
+                  "startColumn": 1,
+                  "endLineNumber": 189,
+                  "endColumn": 108
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </span>",
+                "range": {
+                  "startLineNumber": 190,
+                  "startColumn": 1,
+                  "endLineNumber": 190,
+                  "endColumn": 56
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <span className=\"flex items-center gap-1\">",
+                "range": {
+                  "startLineNumber": 191,
+                  "startColumn": 1,
+                  "endLineNumber": 191,
+                  "endColumn": 26
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    <MapPin className=\"w-3 h-3\" />",
+                "range": {
+                  "startLineNumber": 192,
+                  "startColumn": 1,
+                  "endLineNumber": 192,
+                  "endColumn": 23
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    {(booking as any).room_name}",
+                "range": {
+                  "startLineNumber": 193,
+                  "startColumn": 1,
+                  "endLineNumber": 193,
+                  "endColumn": 23
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </span>",
+                "range": {
+                  "startLineNumber": 194,
+                  "startColumn": 1,
+                  "endLineNumber": 194,
+                  "endColumn": 45
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <span className=\"text-xs font-medium text-blue-700 bg-blue-200 px-2 py-0.5 rounded-full\">",
+                "range": {
+                  "startLineNumber": 195,
+                  "startColumn": 1,
+                  "endLineNumber": 195,
+                  "endColumn": 26
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    User: {(booking as any).user_email}",
+                "range": {
+                  "startLineNumber": 196,
+                  "startColumn": 1,
+                  "endLineNumber": 196,
+                  "endColumn": 33
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </span>",
+                "range": {
+                  "startLineNumber": 197,
+                  "startColumn": 1,
+                  "endLineNumber": 197,
+                  "endColumn": 73
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </p>",
+                "range": {
+                  "startLineNumber": 198,
+                  "startColumn": 1,
+                  "endLineNumber": 198,
+                  "endColumn": 20
+                }
+              }
+            ],
+            [
+              {
+                "text": "                </div>",
+                "range": {
+                  "startLineNumber": 199,
+                  "startColumn": 1,
+                  "endLineNumber": 199,
+                  "endColumn": 124
+                }
+              }
+            ],
+            [
+              {
+                "text": "                <div className=\"flex gap-2\">",
+                "range": {
+                  "startLineNumber": 200,
+                  "startColumn": 1,
+                  "endLineNumber": 200,
+                  "endColumn": 41
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <button",
+                "range": {
+                  "startLineNumber": 201,
+                  "startColumn": 1,
+                  "endLineNumber": 201,
+                  "endColumn": 20
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  onClick={() =>",
+                "range": {
+                  "startLineNumber": 202,
+                  "startColumn": 1,
+                  "endLineNumber": 202,
+                  "endColumn": 49
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    (onDeleteBooking ?? handleDeleteBooking)(booking.id)",
+                "range": {
+                  "startLineNumber": 203,
+                  "startColumn": 1,
+                  "endLineNumber": 203,
+                  "endColumn": 28
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  }",
+                "range": {
+                  "startLineNumber": 204,
+                  "startColumn": 1,
+                  "endLineNumber": 204,
+                  "endColumn": 23
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  className=\"p-2 text-red-600 bg-white hover:bg-red-100 rounded-lg transition-colors border border-red-300\"",
+                "range": {
+                  "startLineNumber": 205,
+                  "startColumn": 1,
+                  "endLineNumber": 205,
+                  "endColumn": 23
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  title=\"Delete Booking\"",
+                "range": {
+                  "startLineNumber": 206,
+                  "startColumn": 1,
+                  "endLineNumber": 206,
+                  "endColumn": 16
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  >",
+                "range": {
+                  "startLineNumber": 207,
+                  "startColumn": 1,
+                  "endLineNumber": 207,
+                  "endColumn": 15
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <Trash2 className=\"w-4 h-4\" />",
+                "range": {
+                  "startLineNumber": 208,
+                  "startColumn": 1,
+                  "endLineNumber": 208,
+                  "endColumn": 19
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </button>",
+                "range": {
+                  "startLineNumber": 209,
+                  "startColumn": 1,
+                  "endLineNumber": 209,
+                  "endColumn": 13
+                }
+              }
+            ],
+            [
+              {
+                "text": "                </div>",
+                "range": {
+                  "startLineNumber": 210,
+                  "startColumn": 1,
+                  "endLineNumber": 210,
+                  "endColumn": 15
+                }
+              }
+            ],
+            [
+              {
+                "text": "                </div>",
+                "range": {
+                  "startLineNumber": 211,
+                  "startColumn": 1,
+                  "endLineNumber": 211,
+                  "endColumn": 10
+                }
+              }
+            ],
+            [
+              {
+                "text": "              )",
+                "range": {
+                  "startLineNumber": 212,
+                  "startColumn": 1,
+                  "endLineNumber": 212,
+                  "endColumn": 5
+                }
+              }
+            ],
+            [
+              {
+                "text": "            )}",
+                "range": {
+                  "startLineNumber": 213,
+                  "startColumn": 1,
+                  "endLineNumber": 213,
+                  "endColumn": 2
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n            </div>",
+                "range": {
+                  "startLineNumber": 214,
+                  "startColumn": 1,
+                  "endLineNumber": 214,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n          )}",
+                "range": {
+                  "startLineNumber": 215,
+                  "startColumn": 1,
+                  "endLineNumber": 215,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n        </div>",
+                "range": {
+                  "startLineNumber": 216,
+                  "startColumn": 1,
+                  "endLineNumber": 216,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n      </>",
+                "range": {
+                  "startLineNumber": 217,
+                  "startColumn": 1,
+                  "endLineNumber": 217,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n  );",
+                "range": {
+                  "startLineNumber": 218,
+                  "startColumn": 1,
+                  "endLineNumber": 218,
+                  "endColumn": 1
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n}",
+                "range": {
+                  "startLineNumber": 219,
+                  "startColumn": 1,
+                  "endLineNumber": 219,
+                  "endColumn": 1
+                }
+              }
+            ],
+            []
+          ],
+          "done": true
+        }
+      ],
+      "responseId": "response_ea331623-5243-47a0-950e-afed9d15f4f5",
+      "isCanceled": false,
+      "contentReferences": [],
+      "codeCitations": [],
+      "timestamp": 1759574781802
+    }
+  ],
+  "sessionId": "4c098635-de21-4e73-b7ac-946894f202c6",
+  "creationDate": 1759574781792,
+  "isImported": false,
+  "lastMessageDate": 1759574781803
+}

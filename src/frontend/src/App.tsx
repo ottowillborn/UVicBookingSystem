@@ -5,6 +5,7 @@ import { StaffHome } from './components/Staff-Home';
 import { RegistrarHome } from './components/Registrar-Home';
 import { AdminHome } from './components/Admin-Home';
 import RoomBookingHome from './components/Room-Booking';
+import BookingHistory from './components/BookingHistory';
 import { decodeClaims } from './lib/auth';
 import AdminBookingView from './components/AdminBookingView';
 import AuditTrailView from './components/AuditTrailView';
@@ -34,6 +35,7 @@ function App() {
         <Route path="/bookings/registrar" element={<RegistrarHome />} />
         <Route path="/bookings/staff" element={<StaffHome />} />
         <Route path="/room-booking-home" element={<RoomBookingHome />} />
+        <Route path="/booking-history" element={<BookingHistory />} />
       </Routes>
     </Router>
   );

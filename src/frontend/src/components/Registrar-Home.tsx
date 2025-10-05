@@ -33,12 +33,12 @@ export const RegistrarHome: React.FC = () => {
         Manage Rooms
       </button>
 
-      <button
+      {/* <button
         onClick={() => navigate('/escalations')}
         style={buttonStyle('#10b981', '#34d399')}
       >
         Escalations
-      </button>
+      </button> */}
 
       <button onClick={handleLogout} style={buttonStyle('#ef4444', '#f59e42')}>
         Log Out

@@ -1,0 +1,432 @@
+{
+  "version": 3,
+  "requesterUsername": "Decruz24",
+  "requesterAvatarIconUri": {
+    "$mid": 1,
+    "path": "/u/66185145",
+    "scheme": "https",
+    "authority": "avatars.githubusercontent.com",
+    "query": "v=4"
+  },
+  "responderUsername": "GitHub Copilot",
+  "responderAvatarIconUri": {
+    "id": "copilot"
+  },
+  "initialLocation": "editor",
+  "requests": [
+    {
+      "requestId": "request_9c41b09c-8162-48ed-a3d3-368660449caa",
+      "message": {
+        "parts": [
+          {
+            "range": {
+              "start": 0,
+              "endExclusive": 27
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 28
+            },
+            "text": "fix indentation IN THE CODE",
+            "kind": "text"
+          }
+        ],
+        "text": "fix indentation IN THE CODE"
+      },
+      "variableData": {
+        "variables": []
+      },
+      "response": [
+        {
+          "kind": "textEditGroup",
+          "uri": {
+            "$mid": 1,
+            "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+            "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+            "scheme": "file"
+          },
+          "edits": [
+            [
+              {
+                "text": "      {/* Date Filter Bar */}",
+                "range": {
+                  "startLineNumber": 86,
+                  "startColumn": 1,
+                  "endLineNumber": 86,
+                  "endColumn": 32
+                }
+              }
+            ],
+            [
+              {
+                "text": "      <div className=\"flex items-center gap-4 mb-4 bg-white p-4 rounded-lg shadow-sm border border-gray-200\">",
+                "range": {
+                  "startLineNumber": 87,
+                  "startColumn": 1,
+                  "endLineNumber": 87,
+                  "endColumn": 112
+                }
+              }
+            ],
+            [
+              {
+                "text": "      <Calendar className=\"w-5 h-5 text-gray-500\" />",
+                "range": {
+                  "startLineNumber": 88,
+                  "startColumn": 1,
+                  "endLineNumber": 88,
+                  "endColumn": 55
+                }
+              }
+            ],
+            [
+              {
+                "text": "      <div className=\"flex-1\">",
+                "range": {
+                  "startLineNumber": 89,
+                  "startColumn": 1,
+                  "endLineNumber": 89,
+                  "endColumn": 33
+                }
+              }
+            ],
+            [
+              {
+                "text": "        htmlFor=\"booking-date-filter\"",
+                "range": {
+                  "startLineNumber": 91,
+                  "startColumn": 1,
+                  "endLineNumber": 91,
+                  "endColumn": 42
+                }
+              }
+            ],
+            [
+              {
+                "text": "        className=\"block text-xs font-medium text-gray-700 mb-1\"",
+                "range": {
+                  "startLineNumber": 92,
+                  "startColumn": 1,
+                  "endLineNumber": 92,
+                  "endColumn": 69
+                }
+              }
+            ],
+            [
+              {
+                "text": "        Filter by Date (Optional)",
+                "range": {
+                  "startLineNumber": 94,
+                  "startColumn": 1,
+                  "endLineNumber": 94,
+                  "endColumn": 38
+                }
+              }
+            ],
+            [
+              {
+                "text": "        id=\"booking-date-filter\"",
+                "range": {
+                  "startLineNumber": 97,
+                  "startColumn": 1,
+                  "endLineNumber": 97,
+                  "endColumn": 37
+                }
+              }
+            ],
+            [
+              {
+                "text": "        type=\"date\"",
+                "range": {
+                  "startLineNumber": 98,
+                  "startColumn": 1,
+                  "endLineNumber": 98,
+                  "endColumn": 24
+                }
+              }
+            ],
+            [
+              {
+                "text": "        value={filterDate}",
+                "range": {
+                  "startLineNumber": 99,
+                  "startColumn": 1,
+                  "endLineNumber": 99,
+                  "endColumn": 31
+                }
+              }
+            ],
+            [
+              {
+                "text": "        onChange={(e) => setFilterDate(e.target.value)}",
+                "range": {
+                  "startLineNumber": 100,
+                  "startColumn": 1,
+                  "endLineNumber": 100,
+                  "endColumn": 60
+                }
+              }
+            ],
+            [
+              {
+                "text": "        className=\"border border-gray-300 rounded px-3 py-1.5 text-sm w-full sm:w-auto\"",
+                "range": {
+                  "startLineNumber": 101,
+                  "startColumn": 1,
+                  "endLineNumber": 101,
+                  "endColumn": 92
+                }
+              }
+            ],
+            [
+              {
+                "text": "      </div>",
+                "range": {
+                  "startLineNumber": 103,
+                  "startColumn": 1,
+                  "endLineNumber": 103,
+                  "endColumn": 15
+                }
+              }
+            ],
+            [
+              {
+                "text": "      {filterDate && (",
+                "range": {
+                  "startLineNumber": 104,
+                  "startColumn": 1,
+                  "endLineNumber": 104,
+                  "endColumn": 25
+                }
+              }
+            ],
+            [
+              {
+                "text": "        onClick={() => setFilterDate(\"\")}",
+                "range": {
+                  "startLineNumber": 106,
+                  "startColumn": 1,
+                  "endLineNumber": 106,
+                  "endColumn": 46
+                }
+              }
+            ],
+            [
+              {
+                "text": "        className=\"p-2 text-sm bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition-colors flex items-center gap-1\"",
+                "range": {
+                  "startLineNumber": 107,
+                  "startColumn": 1,
+                  "endLineNumber": 107,
+                  "endColumn": 130
+                }
+              }
+            ],
+            [
+              {
+                "text": "        <X className=\"w-4 h-4\" /> Clear Filter",
+                "range": {
+                  "startLineNumber": 109,
+                  "startColumn": 1,
+                  "endLineNumber": 109,
+                  "endColumn": 51
+                }
+              }
+            ],
+            [
+              {
+                "text": "      )}",
+                "range": {
+                  "startLineNumber": 111,
+                  "startColumn": 1,
+                  "endLineNumber": 111,
+                  "endColumn": 11
+                }
+              }
+            ],
+            [
+              {
+                "text": "      </div>",
+                "range": {
+                  "startLineNumber": 112,
+                  "startColumn": 1,
+                  "endLineNumber": 112,
+                  "endColumn": 11
+                }
+              }
+            ],
+            [
+              {
+                "text": "\n    </>",
+                "range": {
+                  "startLineNumber": 112,
+                  "startColumn": 13,
+                  "endLineNumber": 112,
+                  "endColumn": 13
+                }
+              }
+            ],
+            []
+          ],
+          "state": {
+            "sha1": "932a707bb654f59ad48c9b488a29cafad7620ab4",
+            "applied": 1
+          }
+        }
+      ],
+      "responseId": "response_381d731a-7135-411a-a314-754672fa9194",
+      "result": {
+        "timings": {
+          "totalElapsed": 2509
+        },
+        "metadata": {
+          "codeBlocks": [],
+          "toolCallRounds": [
+            {
+              "response": "```tsx\n    <>\n      {/* Date Filter Bar */}\n      <div className=\"flex items-center gap-4 mb-4 bg-white p-4 rounded-lg shadow-sm border border-gray-200\">\n        <Calendar className=\"w-5 h-5 text-gray-500\" />\n        <div className=\"flex-1\">\n          <label\n            htmlFor=\"booking-date-filter\"\n            className=\"block text-xs font-medium text-gray-700 mb-1\"\n          >\n            Filter by Date (Optional)\n          </label>\n          <input\n            id=\"booking-date-filter\"\n            type=\"date\"\n            value={filterDate}\n            onChange={(e) => setFilterDate(e.target.value)}\n            className=\"border border-gray-300 rounded px-3 py-1.5 text-sm w-full sm:w-auto\"\n          />\n        </div>\n        {filterDate && (\n          <button\n            onClick={() => setFilterDate(\"\")}\n            className=\"p-2 text-sm bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition-colors flex items-center gap-1\"\n          >\n            <X className=\"w-4 h-4\" /> Clear Filter\n          </button>\n        )}\n      </div>\n    </>\n```",
+              "toolCalls": [],
+              "toolInputRetry": 0,
+              "id": "b2461071-3b51-40e9-bf9f-b935d7e69fff"
+            }
+          ],
+          "modelMessageId": "aa4c4800-187c-45dc-92ab-71d552a4d73d",
+          "responseId": "f14c8c2c-a199-40ba-a27e-cfdc684918a4",
+          "sessionId": "ea3492e6-ef5a-4e80-b81f-a32bcd7309c1",
+          "agentId": "github.copilot.editor"
+        },
+        "details": "GPT-4.1 • 0x"
+      },
+      "followups": [],
+      "isCanceled": false,
+      "agent": {
+        "extensionId": {
+          "value": "GitHub.copilot-chat",
+          "_lower": "github.copilot-chat"
+        },
+        "extensionVersion": "0.31.4",
+        "publisherDisplayName": "GitHub",
+        "extensionPublisherId": "GitHub",
+        "extensionDisplayName": "GitHub Copilot Chat",
+        "id": "github.copilot.editor",
+        "description": "Ask or edit in context",
+        "when": "!config.inlineChat.enableV2 && !config.github.copilot.chat.advanced.inlineChat2",
+        "metadata": {
+          "themeIcon": {
+            "id": "copilot"
+          },
+          "hasFollowups": false,
+          "supportIssueReporting": false
+        },
+        "name": "Copilot",
+        "fullName": "GitHub Copilot",
+        "isDefault": true,
+        "locations": [
+          "editor"
+        ],
+        "modes": [
+          "ask"
+        ],
+        "slashCommands": [
+          {
+            "name": "generate",
+            "description": "Generate new code",
+            "disambiguation": [
+              {
+                "category": "generate",
+                "description": "Generate new code",
+                "examples": [
+                  "Add a function that returns the sum of two numbers"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "edit",
+            "description": "Edit the selected code in your active editor",
+            "disambiguation": [
+              {
+                "category": "edit",
+                "description": "Make changes to existing code",
+                "examples": [
+                  "Change this method to use async/await"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "doc",
+            "description": "Add documentation comment for this symbol",
+            "disambiguation": [
+              {
+                "category": "doc",
+                "description": "Add documentation comment for this symbol",
+                "examples": [
+                  "Add jsdoc to this method"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "fix",
+            "description": "Propose a fix for the problems in the selected code",
+            "disambiguation": [
+              {
+                "category": "fix",
+                "description": "Propose a fix for the problems in the selected code",
+                "examples": [
+                  "There is a problem in this code. Rewrite the code to show it with the bug fixed."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "explain",
+            "description": "Explain how the code in your active editor works",
+            "disambiguation": [
+              {
+                "category": "explain",
+                "description": "Explain how the code in your active editor works",
+                "examples": [
+                  "Write an explanation for the code above as paragraphs of text."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "tests",
+            "description": "Generate unit tests for the selected code",
+            "disambiguation": [
+              {
+                "category": "tests",
+                "description": "Generate unit tests for the selected code. The user does not want to fix their existing tests.",
+                "examples": [
+                  "Write a set of detailed unit test functions for the code above."
+                ]
+              }
+            ]
+          }
+        ],
+        "disambiguation": [
+          {
+            "category": "unknown",
+            "description": "Intent of this command is unclear or is not related to information technologies",
+            "examples": [
+              "Add a dog to this comment."
+            ]
+          }
+        ]
+      },
+      "contentReferences": [],
+      "codeCitations": [],
+      "timestamp": 1759574712303,
+      "modelId": "copilot/gpt-4.1"
+    }
+  ],
+  "sessionId": "b84348aa-3d2f-4965-8fe3-24ad27d2f88e",
+  "creationDate": 1759574706483,
+  "isImported": false,
+  "lastMessageDate": 1759574712303
+}
