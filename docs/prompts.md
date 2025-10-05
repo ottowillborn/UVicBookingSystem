@@ -685,3 +685,119 @@ By using this import at top
 ```ts
 import Modal from "./modal/modal";
 ```
+## Prompt 10.1 With Claude:
+### Prompt: I want to add logs for booking transactions in this web application. The admin will be able to see them later.  Should I add a logger to the controller or the service?  
+For logging booking transactions that admins will review later, you should add the logger to the service layer (BookingsService). Here's why:  
+Reasons to Log in the Service Layer
+
+Business Logic Layer: The service contains the actual business operations (create, update, delete bookings). Logging here captures what actually happened in your system, not just what was requested.  
+Single Source of Truth: If you ever add other ways to modify bookings (background jobs, admin tools, migrations), they'll all go through the service and be logged consistently.  
+Database Transaction Context: You can log right after successful database operations, ensuring you only log transactions that actually completed.  
+Cleaner Separation: Controllers handle HTTP concerns (authentication, validation, routing), while services handle business logic and side effects like logging.    
+
+...
+
+Log files would involve less code change.
+For your MVP, you can use the existing NestJS Logger (which I showed in the previous example). This requires:
+
+Adding private readonly logger = new Logger(BookingsService.name); to your service
+Adding 3 log statements (one in each method: create, update, delete)
+
+That's it. Total of about 4-5 lines of code.
+
+... 
+
+``` ts
+
+// logs.controller.ts
+import { Controller, Get, UseGuards, Req, HttpException, HttpStatus } from '@nestjs/common';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import * as fs from 'fs/promises';
+import * as path from 'path';
+
+@Controller('logs')
+@UseGuards(JwtAuthGuard)
+export class LogsController {
+  @Get('audit')
+  async getAuditLogs(@Req() req: any) {
+    // Check for Administrator Permission
+    const userRole = req.user.permission;
+    if (userRole !== 'admin') {
+      throw new HttpException(
+        'Forbidden: Only administrators can access logs.',
+        HttpStatus.FORBIDDEN,
+      );
+    }
+
+    try {
+      const logPath = path.join(process.cwd(), 'logs', 'app.log');
+      const logContent = await fs.readFile(logPath, 'utf-8');
+      return logContent;
+    } catch (error) {
+      throw new HttpException(
+        'Log file not found or cannot be read',
+        HttpStatus.NOT_FOUND,
+      );
+    }
+  }
+}
+```
+
+``` ts 
+
+import { LogsController } from './logs/logs.controller';
+
+@Module({
+  controllers: [BookingsController, LogsController, /* other controllers */],
+  // ...
+})
+export class AppModule {}
+
+
+```
+
+``` ts
+
+const fetchLogs = async () => {
+  setLoading(true);
+  setError(null);
+  try {
+    // Use your API instance which already points to the backend
+    const { data } = await api.get("/logs/audit", {
+      responseType: "text",
+    });
+    setLogs(data);
+  } catch (e: any) {
+    setError(
+      e?.response?.data?.message || "Failed to load audit logs"
+    );
+  } finally {
+    setLoading(false);
+  }
+};
+
+```
+
+``` ts
+const fetchLogs = async () => {
+  setLoading(true);
+  setError(null);
+  try {
+    // Use your API instance which already points to the backend
+    const { data } = await api.get("/logs/audit", {
+      responseType: "text",
+    });
+    setLogs(data);
+  } catch (e: any) {
+    setError(
+      e?.response?.data?.message || "Failed to load audit logs"
+    );
+  } finally {
+    setLoading(false);
+  }
+};
+
+```
+
+^^^ This along with modifying a start script to build log directory, and the front end buttons to display made it to view audit trail for Admin users.
+

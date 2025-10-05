@@ -1,4 +1,4 @@
-import { Inject, Injectable, BadRequestException, ConflictException } from '@nestjs/common';
+import { Inject, Injectable, BadRequestException, ConflictException, Logger } from '@nestjs/common';
 import { Pool } from 'pg';
 import { PG_POOL } from '../db-access/db-access.module';
 import { DtoBooking, isTimeValid } from '../data/booking.dto';
@@ -23,6 +23,8 @@ export type AdminBooking = {
 
 @Injectable()
 export class BookingsService {
+    private readonly logger = new Logger(BookingsService.name);
+
     constructor(@Inject(PG_POOL) private readonly pool: Pool) { }
 
     async findDate(date: string, includeMasked: boolean, currentUserId: number): Promise<Booking[]> {
@@ -104,12 +106,16 @@ export class BookingsService {
             // A conflicting booking was found. Throw an error.
             throw new ConflictException('The requested time slot for this room is already booked.');
         }
-        return (await this.pool.query(`
+        const result = (await this.pool.query(`
             INSERT INTO bookings (room_id, user_id, title, day, start_time, end_time)
             VALUES ($1, $2, $3, $4, $5, $6)
             RETURNING *`,
             [dto.room_id, user_id, dto.title, dto.day, dto.start_time, dto.end_time]
         )).rows[0];
+
+        this.logger.log(`Booking created: ID=${result.id}, User=${user_id}, Room=${dto.room_id}, Day=${dto.day}, Time=${dto.start_time}-${dto.end_time}`);
+        
+        return result;
     }
 
     async updateBooking(user_id: number, dto: DtoBooking) {
@@ -138,7 +144,7 @@ export class BookingsService {
             throw new ConflictException('The requested time slot for this room is already booked by another reservation.');
         }
 
-        return (await this.pool.query(`
+        const result = (await this.pool.query(`
             UPDATE bookings
             SET
                 room_id = $1,
@@ -152,6 +158,10 @@ export class BookingsService {
             RETURNING *`,
             [dto.room_id, dto.title, dto.day, dto.start_time, dto.end_time, dto.id, user_id]
         )).rows[0];
+
+        this.logger.log(`Booking updated: ID=${dto.id}, User=${user_id}, Room=${dto.room_id}, Day=${dto.day}, Time=${dto.start_time}-${dto.end_time}`);
+
+        return result;
     }
 
     async fetchBookingOwner(booking_id: number) {
@@ -165,11 +175,15 @@ export class BookingsService {
     }
 
     async deleteBooking(booking_id: number) {
-        return (await this.pool.query(`
+        const result = (await this.pool.query(`
             DELETE FROM bookings
             WHERE
                 id = $1`,
             [booking_id]
         )).rows[0];
+
+        this.logger.log(`Booking deleted: ID=${booking_id}`);
+        
+        return result;
     }
 }
