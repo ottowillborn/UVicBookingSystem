@@ -1,0 +1,950 @@
+{
+  "version": 3,
+  "requesterUsername": "Decruz24",
+  "requesterAvatarIconUri": {
+    "$mid": 1,
+    "path": "/u/66185145",
+    "scheme": "https",
+    "authority": "avatars.githubusercontent.com",
+    "query": "v=4"
+  },
+  "responderUsername": "GitHub Copilot",
+  "responderAvatarIconUri": {
+    "id": "copilot"
+  },
+  "initialLocation": "editor",
+  "requests": [
+    {
+      "requestId": "request_f8dd09f2-39c5-4dad-b53e-11e1177aa32e",
+      "message": {
+        "parts": [
+          {
+            "range": {
+              "start": 0,
+              "endExclusive": 45
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 46
+            },
+            "text": "what is id here? is it booking id or user id?",
+            "kind": "text"
+          }
+        ],
+        "text": "what is id here? is it booking id or user id?"
+      },
+      "variableData": {
+        "variables": []
+      },
+      "response": [
+        {
+          "value": "Based on your selection (",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "id",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 13,
+                "startColumn": 45,
+                "endLineNumber": 13,
+                "endColumn": 45
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "02d7d5ab-4660-4d8b-b29e-4d411e7733be"
+        },
+        {
+          "value": ") from the file ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "$mid": 1,
+            "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+            "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+            "scheme": "file"
+          }
+        },
+        {
+          "value": ", it's not possible to definitively say whether ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "id",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 13,
+                "startColumn": 45,
+                "endLineNumber": 13,
+                "endColumn": 45
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "ba2cdf0a-fd75-41e4-81bc-1143cf847159"
+        },
+        {
+          "value": " refers to a booking ID or a user ID without more context.\n\n**How to determine what ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "id",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 13,
+                "startColumn": 45,
+                "endLineNumber": 13,
+                "endColumn": 45
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "0ea5eda7-5fc6-47c9-82d5-0c89fb6ba08f"
+        },
+        {
+          "value": " represents:**\n- Check how ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "id",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 13,
+                "startColumn": 45,
+                "endLineNumber": 13,
+                "endColumn": 45
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "ab97e512-21b6-4d1e-9178-f1bf74a809d6"
+        },
+        {
+          "value": " is used in the surrounding code. For example, if it's inside a loop like `bookings.map(booking => ...)`, then ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "id",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 13,
+                "startColumn": 45,
+                "endLineNumber": 13,
+                "endColumn": 45
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "6305d764-8eac-40f9-b46e-761dae04d6ca"
+        },
+        {
+          "value": " is likely a booking ID.\n- If it's part of a user object (e.g., `user.id`), then it's a user ID.\n- Look for variable names, comments, or prop names that clarify its meaning.\n\n**Common patterns:**\n- In a bookings list component, ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "id",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 13,
+                "startColumn": 45,
+                "endLineNumber": 13,
+                "endColumn": 45
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "c1bd0a0d-4f61-490f-b3c3-c878a90c1867"
+        },
+        {
+          "value": " usually refers to the booking's unique identifier.\n- If you see something like `booking.id`, it's almost always the booking ID.\n\n**Suggestion:**  \nIf you can share a few more lines of code around where ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "id",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 13,
+                "startColumn": 45,
+                "endLineNumber": 13,
+                "endColumn": 45
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "b9725ddb-d351-4d7b-a9dd-34e59e829171"
+        },
+        {
+          "value": " appears, I can give you a precise answer.",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        }
+      ],
+      "responseId": "response_afba9891-a684-422a-a245-929a4c61dc2e",
+      "result": {
+        "timings": {
+          "firstProgress": 347,
+          "totalElapsed": 1688
+        },
+        "metadata": {
+          "codeBlocks": [],
+          "toolCallRounds": [
+            {
+              "response": "Based on your selection (`id`) from the file `BookingsList.tsx`, it's not possible to definitively say whether `id` refers to a booking ID or a user ID without more context.\n\n**How to determine what `id` represents:**\n- Check how `id` is used in the surrounding code. For example, if it's inside a loop like `bookings.map(booking => ...)`, then `id` is likely a booking ID.\n- If it's part of a user object (e.g., `user.id`), then it's a user ID.\n- Look for variable names, comments, or prop names that clarify its meaning.\n\n**Common patterns:**\n- In a bookings list component, `id` usually refers to the booking's unique identifier.\n- If you see something like `booking.id`, it's almost always the booking ID.\n\n**Suggestion:**  \nIf you can share a few more lines of code around where `id` appears, I can give you a precise answer.",
+              "toolCalls": [],
+              "toolInputRetry": 0,
+              "id": "4e3d9d09-36bf-4961-ad67-ce1109fbd13d"
+            }
+          ],
+          "modelMessageId": "4886dc1c-fbbe-462c-84b9-998973b8fa21",
+          "responseId": "2381a84f-3fdc-4fbb-9336-0a7d301cc541",
+          "sessionId": "c2a1f922-4d4c-427f-93bb-78f84694449c",
+          "agentId": "github.copilot.editor",
+          "command": "explain"
+        },
+        "details": "GPT-4.1 • 0x"
+      },
+      "responseMarkdownInfo": [],
+      "followups": [],
+      "isCanceled": false,
+      "agent": {
+        "extensionId": {
+          "value": "GitHub.copilot-chat",
+          "_lower": "github.copilot-chat"
+        },
+        "extensionVersion": "0.31.4",
+        "publisherDisplayName": "GitHub",
+        "extensionPublisherId": "GitHub",
+        "extensionDisplayName": "GitHub Copilot Chat",
+        "id": "github.copilot.editor",
+        "description": "Ask or edit in context",
+        "when": "!config.inlineChat.enableV2 && !config.github.copilot.chat.advanced.inlineChat2",
+        "metadata": {
+          "themeIcon": {
+            "id": "copilot"
+          },
+          "hasFollowups": false,
+          "supportIssueReporting": false
+        },
+        "name": "Copilot",
+        "fullName": "GitHub Copilot",
+        "isDefault": true,
+        "locations": [
+          "editor"
+        ],
+        "modes": [
+          "ask"
+        ],
+        "slashCommands": [
+          {
+            "name": "generate",
+            "description": "Generate new code",
+            "disambiguation": [
+              {
+                "category": "generate",
+                "description": "Generate new code",
+                "examples": [
+                  "Add a function that returns the sum of two numbers"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "edit",
+            "description": "Edit the selected code in your active editor",
+            "disambiguation": [
+              {
+                "category": "edit",
+                "description": "Make changes to existing code",
+                "examples": [
+                  "Change this method to use async/await"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "doc",
+            "description": "Add documentation comment for this symbol",
+            "disambiguation": [
+              {
+                "category": "doc",
+                "description": "Add documentation comment for this symbol",
+                "examples": [
+                  "Add jsdoc to this method"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "fix",
+            "description": "Propose a fix for the problems in the selected code",
+            "disambiguation": [
+              {
+                "category": "fix",
+                "description": "Propose a fix for the problems in the selected code",
+                "examples": [
+                  "There is a problem in this code. Rewrite the code to show it with the bug fixed."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "explain",
+            "description": "Explain how the code in your active editor works",
+            "disambiguation": [
+              {
+                "category": "explain",
+                "description": "Explain how the code in your active editor works",
+                "examples": [
+                  "Write an explanation for the code above as paragraphs of text."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "tests",
+            "description": "Generate unit tests for the selected code",
+            "disambiguation": [
+              {
+                "category": "tests",
+                "description": "Generate unit tests for the selected code. The user does not want to fix their existing tests.",
+                "examples": [
+                  "Write a set of detailed unit test functions for the code above."
+                ]
+              }
+            ]
+          }
+        ],
+        "disambiguation": [
+          {
+            "category": "unknown",
+            "description": "Intent of this command is unclear or is not related to information technologies",
+            "examples": [
+              "Add a dog to this comment."
+            ]
+          }
+        ]
+      },
+      "slashCommand": {
+        "name": "explain",
+        "description": "Explain how the code in your active editor works",
+        "disambiguation": [
+          {
+            "category": "explain",
+            "description": "Explain how the code in your active editor works",
+            "examples": [
+              "Write an explanation for the code above as paragraphs of text."
+            ]
+          }
+        ]
+      },
+      "contentReferences": [],
+      "codeCitations": [],
+      "timestamp": 1759568915786,
+      "modelId": "copilot/gpt-4.1"
+    },
+    {
+      "requestId": "request_21bbaf27-8904-45c9-ba19-d3fcf9536963",
+      "message": {
+        "parts": [
+          {
+            "range": {
+              "start": 0,
+              "endExclusive": 19
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 20
+            },
+            "text": "when are these set?",
+            "kind": "text"
+          }
+        ],
+        "text": "when are these set?"
+      },
+      "variableData": {
+        "variables": []
+      },
+      "response": [
+        {
+          "value": "In TypeScript and React, the identifier ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "id",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 13,
+                "startColumn": 45,
+                "endLineNumber": 13,
+                "endColumn": 45
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "3838b2e8-f815-42f7-bb6d-17869976b039"
+        },
+        {
+          "value": " could refer to either a booking ID or a user ID, depending on the context in which it's used. Since you only provided the word ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "id",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 13,
+                "startColumn": 45,
+                "endLineNumber": 13,
+                "endColumn": 45
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "ff5cf601-3009-4752-8d2b-81b6ad901f2b"
+        },
+        {
+          "value": " from your active selection, I can't determine its exact meaning without more code context.\n\n**When are these set?**\n- If ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "id",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 13,
+                "startColumn": 45,
+                "endLineNumber": 13,
+                "endColumn": 45
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "4a42149c-d6fe-419b-ada4-8445425e070b"
+        },
+        {
+          "value": " is a prop: It's set when the parent component renders `BookingsList` and passes ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "id",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 13,
+                "startColumn": 45,
+                "endLineNumber": 13,
+                "endColumn": 45
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "db02daad-f36f-4e96-bf8a-cf13ae628444"
+        },
+        {
+          "value": " as a prop.\n- If ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "id",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 13,
+                "startColumn": 45,
+                "endLineNumber": 13,
+                "endColumn": 45
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "17c3ca8f-5552-4a14-9b38-4a679c5060ac"
+        },
+        {
+          "value": " is part of state: It's set when you call a state setter (e.g., `setId`) in response to user actions or data fetching.\n- If ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "id",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 13,
+                "startColumn": 45,
+                "endLineNumber": 13,
+                "endColumn": 45
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "e3d594e9-9555-4a15-83dd-02e3a9f01b78"
+        },
+        {
+          "value": " comes from an API response: It's set when you fetch data (e.g., bookings or users) and store the result in state or props.\n\n**Gotcha:**  \nIf you see ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "id",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 13,
+                "startColumn": 45,
+                "endLineNumber": 13,
+                "endColumn": 45
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "dc378e7c-fd40-43e7-812d-72201f569f44"
+        },
+        {
+          "value": " inside a map function like `bookings.map(booking => booking.id)`, it's likely a booking ID. If it's used for authentication or user-specific actions, it might be a user ID.\n\n**Suggestion:**  \nCheck the surrounding code for variable names, prop definitions, or API calls to clarify what ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "id",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 13,
+                "startColumn": 45,
+                "endLineNumber": 13,
+                "endColumn": 45
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "82384416-b318-4e59-b970-6b3140202391"
+        },
+        {
+          "value": " refers to. If you paste a larger code snippet, I can give a more precise answer.",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        }
+      ],
+      "responseId": "response_f187bbe0-7146-4c51-acce-692ac608e43f",
+      "result": {
+        "timings": {
+          "firstProgress": 355,
+          "totalElapsed": 2106
+        },
+        "metadata": {
+          "codeBlocks": [],
+          "toolCallRounds": [
+            {
+              "response": "In TypeScript and React, the identifier `id` could refer to either a booking ID or a user ID, depending on the context in which it's used. Since you only provided the word `id` from your active selection, I can't determine its exact meaning without more code context.\n\n**When are these set?**\n- If `id` is a prop: It's set when the parent component renders `BookingsList` and passes `id` as a prop.\n- If `id` is part of state: It's set when you call a state setter (e.g., `setId`) in response to user actions or data fetching.\n- If `id` comes from an API response: It's set when you fetch data (e.g., bookings or users) and store the result in state or props.\n\n**Gotcha:**  \nIf you see `id` inside a map function like `bookings.map(booking => booking.id)`, it's likely a booking ID. If it's used for authentication or user-specific actions, it might be a user ID.\n\n**Suggestion:**  \nCheck the surrounding code for variable names, prop definitions, or API calls to clarify what `id` refers to. If you paste a larger code snippet, I can give a more precise answer.",
+              "toolCalls": [],
+              "toolInputRetry": 0,
+              "id": "45fc7814-87d5-4cf1-86ae-796ff1ab189c"
+            }
+          ],
+          "modelMessageId": "4d72ac30-eca8-4138-9835-1c2c4a2d2051",
+          "responseId": "a7daaf7d-b2f2-41cf-9f93-c98d8da3b725",
+          "sessionId": "c2a1f922-4d4c-427f-93bb-78f84694449c",
+          "agentId": "github.copilot.editor",
+          "command": "explain"
+        },
+        "details": "GPT-4.1 • 0x"
+      },
+      "responseMarkdownInfo": [],
+      "followups": [],
+      "isCanceled": false,
+      "agent": {
+        "extensionId": {
+          "value": "GitHub.copilot-chat",
+          "_lower": "github.copilot-chat"
+        },
+        "extensionVersion": "0.31.4",
+        "publisherDisplayName": "GitHub",
+        "extensionPublisherId": "GitHub",
+        "extensionDisplayName": "GitHub Copilot Chat",
+        "id": "github.copilot.editor",
+        "description": "Ask or edit in context",
+        "when": "!config.inlineChat.enableV2 && !config.github.copilot.chat.advanced.inlineChat2",
+        "metadata": {
+          "themeIcon": {
+            "id": "copilot"
+          },
+          "hasFollowups": false,
+          "supportIssueReporting": false
+        },
+        "name": "Copilot",
+        "fullName": "GitHub Copilot",
+        "isDefault": true,
+        "locations": [
+          "editor"
+        ],
+        "modes": [
+          "ask"
+        ],
+        "slashCommands": [
+          {
+            "name": "generate",
+            "description": "Generate new code",
+            "disambiguation": [
+              {
+                "category": "generate",
+                "description": "Generate new code",
+                "examples": [
+                  "Add a function that returns the sum of two numbers"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "edit",
+            "description": "Edit the selected code in your active editor",
+            "disambiguation": [
+              {
+                "category": "edit",
+                "description": "Make changes to existing code",
+                "examples": [
+                  "Change this method to use async/await"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "doc",
+            "description": "Add documentation comment for this symbol",
+            "disambiguation": [
+              {
+                "category": "doc",
+                "description": "Add documentation comment for this symbol",
+                "examples": [
+                  "Add jsdoc to this method"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "fix",
+            "description": "Propose a fix for the problems in the selected code",
+            "disambiguation": [
+              {
+                "category": "fix",
+                "description": "Propose a fix for the problems in the selected code",
+                "examples": [
+                  "There is a problem in this code. Rewrite the code to show it with the bug fixed."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "explain",
+            "description": "Explain how the code in your active editor works",
+            "disambiguation": [
+              {
+                "category": "explain",
+                "description": "Explain how the code in your active editor works",
+                "examples": [
+                  "Write an explanation for the code above as paragraphs of text."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "tests",
+            "description": "Generate unit tests for the selected code",
+            "disambiguation": [
+              {
+                "category": "tests",
+                "description": "Generate unit tests for the selected code. The user does not want to fix their existing tests.",
+                "examples": [
+                  "Write a set of detailed unit test functions for the code above."
+                ]
+              }
+            ]
+          }
+        ],
+        "disambiguation": [
+          {
+            "category": "unknown",
+            "description": "Intent of this command is unclear or is not related to information technologies",
+            "examples": [
+              "Add a dog to this comment."
+            ]
+          }
+        ]
+      },
+      "slashCommand": {
+        "name": "explain",
+        "description": "Explain how the code in your active editor works",
+        "disambiguation": [
+          {
+            "category": "explain",
+            "description": "Explain how the code in your active editor works",
+            "examples": [
+              "Write an explanation for the code above as paragraphs of text."
+            ]
+          }
+        ]
+      },
+      "contentReferences": [],
+      "codeCitations": [],
+      "timestamp": 1759568945304,
+      "modelId": "copilot/gpt-4.1"
+    }
+  ],
+  "sessionId": "03cc23a7-d71c-47bd-97e7-9d3a419b4b9b",
+  "creationDate": 1759568906662,
+  "isImported": false,
+  "lastMessageDate": 1759568945304
+}

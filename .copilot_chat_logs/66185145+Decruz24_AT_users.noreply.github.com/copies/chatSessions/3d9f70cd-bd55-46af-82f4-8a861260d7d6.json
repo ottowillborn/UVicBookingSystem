@@ -1,0 +1,65 @@
+{
+  "version": 3,
+  "requesterUsername": "Decruz24",
+  "requesterAvatarIconUri": {
+    "$mid": 1,
+    "path": "/u/66185145",
+    "scheme": "https",
+    "authority": "avatars.githubusercontent.com",
+    "query": "v=4"
+  },
+  "responderUsername": "GitHub Copilot",
+  "responderAvatarIconUri": {
+    "id": "copilot"
+  },
+  "initialLocation": "editor",
+  "requests": [
+    {
+      "requestId": "request_184ce053-fcfd-4985-9535-be41ededbf8f",
+      "message": {
+        "text": "",
+        "parts": []
+      },
+      "variableData": {
+        "variables": []
+      },
+      "response": [
+        {
+          "kind": "textEditGroup",
+          "uri": {
+            "$mid": 1,
+            "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/EditBookingModal.tsx",
+            "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/EditBookingModal.tsx",
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/EditBookingModal.tsx",
+            "scheme": "file"
+          },
+          "edits": [
+            [],
+            [
+              {
+                "text": "import React from \"react\";\nimport { X } from \"lucide-react\";\n\ntype Room = {\n  id: number;\n  name: string;\n  building: string;\n};\n\ntype Booking = {\n  id: number;\n  room_id: number;\n  title: string;\n  start_time: string;\n  end_time: string;\n  active: boolean;\n  // add other fields as needed\n};\n\ntype EditBookingModalProps = {\n  open: boolean;\n  booking: Booking | null;\n  rooms: Room[];\n  timeSlots: string[];\n  onChange: (booking: Booking) => void;\n  onUpdate: () => void;\n  onCancel: () => void;\n};\n\nexport function EditBookingModal({\n  open,\n  booking,\n  rooms,\n  timeSlots,\n  onChange,\n  onUpdate,\n  onCancel,\n}: EditBookingModalProps) {\n  if (!open || !booking) return null;\n\n  return (\n    <div className=\"fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50\">\n      <div className=\"bg-white rounded-lg shadow-xl p-6 w-full max-w-md\">\n        <div className=\"flex items-center justify-between mb-4\">\n          <h2 className=\"text-xl font-semibold\">Edit Booking</h2>\n          <button onClick={onCancel} className=\"text-gray-400 hover:text-gray-600\">\n            <X className=\"w-5 h-5\" />\n          </button>\n        </div>\n        <div className=\"space-y-4\">\n          <div>\n            <label className=\"block text-sm font-medium text-gray-700 mb-1\">Room</label>\n            <select\n              value={booking.room_id}\n              onChange={(e) => onChange({ ...booking, room_id: Number(e.target.value) })}\n              className=\"w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent\"\n            >\n              {rooms.map(room => (\n                <option key={room.id} value={room.id}>\n                  {room.name} – {room.building}\n                </option>\n              ))}\n            </select>\n          </div>\n          <div>\n            <label className=\"block text-sm font-medium text-gray-700 mb-1\">Title/Purpose</label>\n            <input\n              type=\"text\"\n              value={booking.title}\n              onChange={(e) => onChange({ ...booking, title: e.target.value })}\n              className=\"w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent\"\n            />\n          </div>\n          <div className=\"grid grid-cols-2 gap-4\">\n            <div>\n              <label className=\"block text-sm font-medium text-gray-700 mb-1\">Start Time</label>\n              <select\n                value={booking.start_time}\n                onChange={(e) => onChange({ ...booking, start_time: e.target.value })}\n                className=\"w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent\"\n              >\n                {timeSlots.map(time => <option key={time} value={time}>{time}</option>)}\n              </select>\n            </div>\n            <div>\n              <label className=\"block text-sm font-medium text-gray-700 mb-1\">End Time</label>\n              <select\n                value={booking.end_time}\n                onChange={(e) => onChange({ ...booking, end_time: e.target.value })}\n                className=\"w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent\"\n              >\n                {timeSlots.map(time => <option key={time} value={time}>{time}</option>)}\n              </select>\n            </div>\n          </div>\n          <div className=\"flex gap-3 pt-4\">\n            <button onClick={onUpdate} className=\"flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors\">\n              Update Booking\n            </button>\n            <button onClick={onCancel} className=\"px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors\">\n              Cancel\n            </button>\n          </div>\n        </div>\n      </div>\n    </div>\n  );\n}",
+                "range": {
+                  "startLineNumber": 1,
+                  "startColumn": 1,
+                  "endLineNumber": 1,
+                  "endColumn": 1
+                }
+              }
+            ],
+            []
+          ],
+          "done": true
+        }
+      ],
+      "responseId": "response_bd1008da-af98-492a-bd3e-c5c6361c7850",
+      "isCanceled": false,
+      "contentReferences": [],
+      "codeCitations": [],
+      "timestamp": 1759618151723
+    }
+  ],
+  "sessionId": "3d9f70cd-bd55-46af-82f4-8a861260d7d6",
+  "creationDate": 1759618151714,
+  "isImported": false,
+  "lastMessageDate": 1759618151723
+}

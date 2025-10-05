@@ -47,6 +47,38 @@ export class BookingsService {
         });
     }
 
+    async findByUser(user_id: number): Promise<Booking[]> {
+        const query = `
+            SELECT
+                b.id,
+                b.room_id,
+                b.user_id,
+                b.title,
+                b.start_time,
+                b.end_time,
+                b.active,
+                b.day,
+                u.user_email AS user_email,
+                r.name AS room_name
+            FROM
+                bookings b
+            JOIN
+                users u ON b.user_id = u.id
+            JOIN
+                rooms r ON b.room_id = r.id
+            WHERE
+                b.user_id = $1
+            ORDER BY
+                b.start_time ASC;
+        `;
+
+        const res = await this.pool.query(query, [user_id]);
+
+        return res.rows.map(row => {
+            return row;
+        });
+    }
+
     async findAll(): Promise<AdminBooking[]> {
         // Query to get all bookings with user emails and room names
         const query = `
@@ -57,6 +89,7 @@ export class BookingsService {
                 b.title,
                 b.start_time,
                 b.end_time,
+                b.active,
                 u.user_email AS user_email,
                 r.name AS room_name
             FROM
@@ -92,6 +125,7 @@ export class BookingsService {
             FROM bookings
             WHERE room_id = $1
             AND day = $4
+            AND active = true
             AND (
                 start_time < $3 -- Existing booking starts before the new booking ends
                 AND end_time > $2 -- Existing booking ends after the new booking starts
@@ -101,10 +135,18 @@ export class BookingsService {
 
         // query for any conflicting bookings
         const { rows: conflictRows } = await this.pool.query(conflictQuery, [dto.room_id, dto.start_time, dto.end_time, dto.day]);
+        console.log(conflictRows);
+
+        const isActive = (r: any) => r.active === true || r.active === 1 || r.active === 'true';
 
         if (conflictRows.length > 0) {
-            // A conflicting booking was found. Throw an error.
-            throw new ConflictException('The requested time slot for this room is already booked.');
+            // if (conflictRows.some(isActive)) {
+            //     // A conflicting booking was found. Throw an error.
+            //     throw new ConflictException('The requested time slot for this room is already booked.');
+            // }
+            throw new ConflictException('The requested time slot for this room is already booked by another reservation.');
+            
+            
         }
         const result = (await this.pool.query(`
             INSERT INTO bookings (room_id, user_id, title, day, start_time, end_time)
@@ -176,9 +218,12 @@ export class BookingsService {
 
     async deleteBooking(booking_id: number) {
         const result = (await this.pool.query(`
-            DELETE FROM bookings
+            UPDATE bookings
+            SET
+                active = false
             WHERE
-                id = $1`,
+                id = $1
+            RETURNING *`,
             [booking_id]
         )).rows[0];
 

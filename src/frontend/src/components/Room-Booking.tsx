@@ -5,6 +5,8 @@ import { api } from '../lib/api';
 import { decodeClaims } from '../lib/auth';  
 import { useErrorModal } from "../hooks/UseErrorModal";
 import { useConfirmModal } from "../hooks/useConfirmModal";
+import { PageHeader } from "./PageHeader";
+import EditBookingModal from './EditBookingModal';
 
 type Role = 'staff' | 'registrar' | 'admin';
 
@@ -12,10 +14,11 @@ type RawBooking = {
   id: number;
   room_id: number;
   user_id: number;
-  day: string;
-  start_time: string;   /// "10:00 AM"
-  end_time: string;     // "5:30 PM"
+  day: string;          // "2025-10-01T00:00:00.000Z"
+  start_time: string;   // "10:00:00"
+  end_time: string;     // "17:30:00"
   title?: string;
+  active: boolean;
 };
 
 // The minimal shape  UI will use
@@ -27,6 +30,7 @@ interface Booking {
   end_time: string;    // "5:30 PM"
   title: string;
   day: string;       // "YYYY-MM-DD"
+  active: boolean;
 }
 
 interface Room {
@@ -75,6 +79,7 @@ export default function RoomBookingHome() {
 
   const { showError, ErrorModal } = useErrorModal();
   const { showConfirm, ConfirmModal } = useConfirmModal();
+  const showInactive = role === 'admin';
 
   // Rooms (server)
   // Start a empty state variable to hold all rooms
@@ -113,6 +118,8 @@ export default function RoomBookingHome() {
   // const [selectedDate, setSelectedDate] = useState('2025-09-30');
   const [selectedDate, setSelectedDate] = useState<string>(new Date().toISOString().slice(0, 10)); // YYYY-MM-DD
 
+  const asBool = (v: any) => v === true || v === 'true' || v === 1;
+
   const mapRawBooking = (b: RawBooking): Booking => {
     // b.start_time / b.end_time are naive local timestamps from DB
     return {
@@ -123,6 +130,7 @@ export default function RoomBookingHome() {
       end_time: toSlotLabel(b.end_time),
       title: b.title ?? 'Reserved',
       day: b.day.slice(0, 10),
+      active: asBool(b.active),
     };
   };
   
@@ -170,8 +178,14 @@ export default function RoomBookingHome() {
 
   // Only show MY bookings in the panel (unless registrar/admin)
   const panelBookings = useMemo(() => {
-    if (role === 'registrar' || role === 'admin') return bookings;
-    return bookings.filter(b => b.user_id === currentUserId);
+    if (role === 'admin') {
+      return bookings; // all, active+inactive
+    }
+    if (role === 'registrar') {
+      return bookings.filter(b => b.active === true); // all active
+    }
+    // staff
+    return bookings.filter(b => b.user_id === currentUserId && b.active === true); // my active
   }, [bookings, role, currentUserId]);
 
   const handleLogout = () => {
@@ -196,8 +210,7 @@ export default function RoomBookingHome() {
       setShowBookingModal(false);
       setNewBooking({ room_id: '', day: '', start_time: '', end_time: '', title: '' });
     } catch (e: any) {
-      console.error('Create booking failed:', e?.response?.data || e);
-
+      // console.error('Create booking failed:', e?.response?.data || e);
       if (e?.response?.status === 409) {
         showError("The requested time slot for this room is already booked.", "Booking error");
       }
@@ -214,11 +227,13 @@ export default function RoomBookingHome() {
     if (role !== 'staff' || !editingBooking) return;
     try {
       await api.put(`/bookings/${editingBooking.id}`, {
-        date: selectedDate,
-        time: editingBooking.start_time,
-        endTime: editingBooking.end_time,
+        day: selectedDate,
+        start_time: editingBooking.start_time,
+        end_time: editingBooking.end_time,
         title: editingBooking.title,
         room_id: Number(editingBooking.room_id),
+        id: Number(editingBooking.user_id),
+        active: editingBooking.active,
       });
 
       await refetchBookingsForDay();
@@ -273,7 +288,6 @@ export default function RoomBookingHome() {
     year: 'numeric',             // "2025"
   });
 
-  // top of file, outside component
   function dateFromDayAndSlot(dayIsoOrYmd: string, slot: string): Date {
     const d = new Date(dayIsoOrYmd); // "YYYY-MM-DD" or ISO
     const y = d.getUTCFullYear(), m = d.getUTCMonth(), dd = d.getUTCDate();
@@ -295,6 +309,7 @@ export default function RoomBookingHome() {
   // Find booking that starts at this slot
   const getBookingForSlot = (roomId: number, timeLabel: string) =>
     bookings.find(b =>
+      (showInactive || b.active === true) &&
       b.room_id === roomId &&
       b.day === normalizedSelDate &&
       b.start_time === timeLabel
@@ -307,55 +322,23 @@ export default function RoomBookingHome() {
       {/* Confirm Modal */}
       {ConfirmModal}
       {/* Header */}
-      <header className="bg-white shadow-sm border-b border-gray-200">
-        <div className="max-w-screen-2xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
-          <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-gray-900">
-              {role === 'registrar' ? 'Manage Study Room Bookings' : 'Book a Study Room'}
-            </h1>
-            <p className="text-sm text-gray-600 mt-1 flex items-center gap-2">
-              <Calendar className="w-4 h-4" />
-              <input
-                type="date"
-                value={selectedDate}
-                onChange={(e) => setSelectedDate(e.target.value)}
-                className="border border-gray-300 rounded px-2 py-1 text-sm"
-              />
-              {roomsLoading && <span className="text-gray-500">Loading rooms…</span>}
-              {roomsError && <span className="text-red-600">{roomsError}</span>}
-              {bookingsLoading && <span className="text-gray-500">Loading bookings…</span>}
-              {bookingsError && <span className="text-red-600">{bookingsError}</span>}
-            </p>
-          </div>
-          <div className="flex gap-2 sm:gap-3">
-            <button
-              onClick={() => setShowMyBookings(!showMyBookings)}
-              className="px-3 py-1.5 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
-            >
-              <User className="w-4 h-4" />
-              {role === 'registrar' || role === 'admin' ? 'All Bookings' : 'My Bookings'} ({panelBookings.length})
-            </button>
-
-            {role === 'staff' && (
-              <button
-                onClick={() => setShowBookingModal(true)}
-                className="px-3 py-1.5 text-sm bg-gradient-to-r from-red-500 to-orange-400 text-white rounded-lg hover:from-red-600 hover:to-orange-500 transition-colors flex items-center gap-2"
-              >
-                <Plus className="w-4 h-4" />
-                New Booking
-              </button>
-            )}
-
-            <button
-              onClick={handleLogout}
-              className="px-3 py-1.5 text-sm bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors flex items-center gap-2"
-            >
-              <LogOut className="w-4 h-4" />
-              Log Out
-            </button>
-          </div>
-        </div>
-      </header>
+      <PageHeader
+        role={role}
+        title={role === 'registrar' || role === 'admin' ? "All Bookings" : "My Bookings"}
+        selectedDate={selectedDate}
+        setSelectedDate={setSelectedDate}
+        showRoomInfo={true}
+        roomsLoading={roomsLoading}
+        roomsError={roomsError}
+        bookingsLoading={bookingsLoading}
+        bookingsError={bookingsError}
+        panelBookings={panelBookings}
+        showMyBookings={showMyBookings}
+        setShowMyBookings={setShowMyBookings}
+        setShowBookingModal={setShowBookingModal}
+        handleLogout={handleLogout}
+        setClock={true}
+      />
 
       {/* Main Content */}
       <main className="max-w-screen-2xl mx-auto w-full px-3 sm:px-6 lg:px-8 py-4">
@@ -478,46 +461,57 @@ export default function RoomBookingHome() {
               
               {/* Time slots for the grid */}
               <tbody>
-                {TIME_SLOTS.map((time, timeIdx) => (
+                {TIME_SLOTS.map((time, slotIdx) => (   // use slotIdx
                   <tr key={time}>
-                    <td
-                      className="sticky left-0 z-[50] bg-gray-50 border border-gray-300 p-3 text-sm font-medium text-gray-600"
-                    >
+                    <td className="sticky left-0 z-[50] bg-gray-50 border border-gray-300 p-3 text-sm font-medium text-gray-600">
                       {time}
                     </td>
 
                     {rooms.map(room => {
                       const booking = getBookingForSlot(room.id, time);
-                      const isStartOfBooking = Boolean(booking);
-                      const timeIdx = TIME_SLOTS.indexOf(time);
-                      
-                      // Check if booking exist for time slot
+
+                      // hide middle cells for visible bookings only
                       const isPartOfBooking = bookings.some(b => {
+                        if (!showInactive && b.active !== true) return false; // ignore inactive unless admin
                         if (b.room_id !== room.id) return false;
                         if (b.day !== normalizedSelDate) return false;
-
-                        const startIdx = TIME_SLOTS.indexOf(b.start_time.slice(0, 5));
-                        const endIdx = TIME_SLOTS.indexOf(b.end_time.slice(0, 5));
-                        return startIdx !== -1 && endIdx !== -1 && timeIdx > startIdx && timeIdx < endIdx;
+                        const startIdx = TIME_SLOTS.indexOf(b.start_time);
+                        const endIdx   = TIME_SLOTS.indexOf(b.end_time);
+                        return startIdx !== -1 && endIdx !== -1 && slotIdx > startIdx && slotIdx < endIdx;
                       });
                       if (isPartOfBooking) return null;
-                      
-                      if (isStartOfBooking && booking) { // Timeslot needs to be filled
-                        const span = 
-                          TIME_SLOTS.indexOf(booking.end_time) - 
+
+                      // render the start cell only if visible by role
+                      if (booking && (showInactive || booking.active === true)) {
+                        const span =
+                          TIME_SLOTS.indexOf(booking.end_time) -
                           TIME_SLOTS.indexOf(booking.start_time);
 
                         const isMyBooking = booking.user_id === currentUserId;
+                        const bookingClasses =
+                          booking.active !== true
+                            ? 'bg-gray-100 opacity-70' // admin sees inactive greyed out
+                            : isMyBooking
+                              ? 'bg-blue-100'
+                              : 'bg-blue-50';
+
                         return (
                           <td
                             key={room.id}
                             rowSpan={Math.max(1, span)}
-                            className={`border border-gray-300 p-3 ${isMyBooking ? 'bg-blue-100' : 'bg-blue-50'}`}
+                            className={`border border-gray-300 p-3 ${bookingClasses}`}
                           >
                             <div className="flex items-center justify-between">
-                              <span className="text-sm font-medium text-gray-800">{booking.title}</span>
+                              <span className="text-sm font-medium text-gray-800">
+                                {booking.title}
+                                {booking.active !== true && (
+                                  <span className="ml-2 text-xs px-2 py-0.5 rounded bg-gray-200 text-gray-700">
+                                    Cancelled
+                                  </span>
+                                )}
+                              </span>
                               <div className="flex gap-1">
-                                {role === 'staff' && isMyBooking && (
+                                {role === 'staff' && isMyBooking && booking.active === true && (
                                   <>
                                     <button onClick={() => setEditingBooking(booking)} className="p-1 text-blue-600 hover:bg-blue-200 rounded">
                                       <Edit2 className="w-3 h-3" />
@@ -527,7 +521,7 @@ export default function RoomBookingHome() {
                                     </button>
                                   </>
                                 )}
-                                {role === 'registrar' && (
+                                {(role === 'registrar' || role === 'admin') && (
                                   <button onClick={() => handleDeleteBooking(booking.id)} className="p-1 text-red-600 hover:bg-red-200 rounded">
                                     <Trash2 className="w-3 h-3" />
                                   </button>
@@ -538,6 +532,7 @@ export default function RoomBookingHome() {
                         );
                       }
 
+                      // empty slot
                       return (
                         <td
                           key={room.id}
@@ -549,9 +544,6 @@ export default function RoomBookingHome() {
                 ))}
               </tbody>
             </table>
-
-            {/* left guard mask ON TOP */}
-            {/* <div className="pointer-events-none absolute inset-y-0 left-0 w-4 bg-white z-[90]" /> */}
           </div>
         </div>
       </main>
@@ -632,6 +624,17 @@ export default function RoomBookingHome() {
 
       {/* Edit Booking Modal (staff + owner) */}
       {role === 'staff' && editingBooking && (
+        <EditBookingModal
+          editingBooking={editingBooking}
+          rooms={rooms}
+          TIME_SLOTS={TIME_SLOTS}
+          onClose={() => setEditingBooking(null)}
+          onUpdate={handleUpdateBooking}
+          setEditingBooking={setEditingBooking}
+        />
+      )}
+
+      {/* {role === 'staff' && editingBooking && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg shadow-xl p-6 w-full max-w-md">
             <div className="flex items-center justify-between mb-4">
@@ -697,7 +700,7 @@ export default function RoomBookingHome() {
             </div>
           </div>
         </div>
-      )}
+      )} */}
     </div>
   );
 

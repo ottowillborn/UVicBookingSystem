@@ -1,0 +1,1458 @@
+{
+  "version": 3,
+  "requesterUsername": "Decruz24",
+  "requesterAvatarIconUri": {
+    "$mid": 1,
+    "path": "/u/66185145",
+    "scheme": "https",
+    "authority": "avatars.githubusercontent.com",
+    "query": "v=4"
+  },
+  "responderUsername": "GitHub Copilot",
+  "responderAvatarIconUri": {
+    "id": "copilot"
+  },
+  "initialLocation": "editor",
+  "requests": [
+    {
+      "requestId": "request_30323377-091d-482c-9ec6-cceae4a9367d",
+      "message": {
+        "parts": [
+          {
+            "range": {
+              "start": 0,
+              "endExclusive": 11
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 12
+            },
+            "text": "indentation",
+            "kind": "text"
+          }
+        ],
+        "text": "indentation"
+      },
+      "variableData": {
+        "variables": []
+      },
+      "response": [
+        {
+          "kind": "textEditGroup",
+          "uri": {
+            "$mid": 1,
+            "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+            "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+            "scheme": "file"
+          },
+          "edits": [
+            [
+              {
+                "text": "            {filteredBookings.map((booking) =>",
+                "range": {
+                  "startLineNumber": 119,
+                  "startColumn": 1,
+                  "endLineNumber": 119,
+                  "endColumn": 49
+                }
+              }
+            ],
+            [
+              {
+                "text": "                renderBooking(booking)",
+                "range": {
+                  "startLineNumber": 121,
+                  "startColumn": 1,
+                  "endLineNumber": 121,
+                  "endColumn": 41
+                }
+              }
+            ],
+            [
+              {
+                "text": "                <div",
+                "range": {
+                  "startLineNumber": 123,
+                  "startColumn": 1,
+                  "endLineNumber": 123,
+                  "endColumn": 23
+                }
+              }
+            ],
+            [
+              {
+                "text": "                >",
+                "range": {
+                  "startLineNumber": 132,
+                  "startColumn": 1,
+                  "endLineNumber": 132,
+                  "endColumn": 20
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <div className=\"mb-2 sm:mb-0 flex items-center gap-2\">",
+                "range": {
+                  "startLineNumber": 133,
+                  "startColumn": 1,
+                  "endLineNumber": 133,
+                  "endColumn": 75
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    {/* Status Icon */}",
+                "range": {
+                  "startLineNumber": 134,
+                  "startColumn": 1,
+                  "endLineNumber": 134,
+                  "endColumn": 42
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    {booking.active ? (",
+                "range": {
+                  "startLineNumber": 135,
+                  "startColumn": 1,
+                  "endLineNumber": 135,
+                  "endColumn": 42
+                }
+              }
+            ],
+            [
+              {
+                "text": "                          <path strokeLinecap=\"round\" strokeLinejoin=\"round\" d=\"M5 13l4 4L19 7\" />",
+                "range": {
+                  "startLineNumber": 139,
+                  "startColumn": 1,
+                  "endLineNumber": 139,
+                  "endColumn": 97
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    ) : (",
+                "range": {
+                  "startLineNumber": 142,
+                  "startColumn": 1,
+                  "endLineNumber": 142,
+                  "endColumn": 28
+                }
+              }
+            ],
+            [
+              {
+                "text": "                          <path strokeLinecap=\"round\" strokeLinejoin=\"round\" d=\"M6 18L18 6M6 6l12 12\" />",
+                "range": {
+                  "startLineNumber": 146,
+                  "startColumn": 1,
+                  "endLineNumber": 146,
+                  "endColumn": 103
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    )}",
+                "range": {
+                  "startLineNumber": 149,
+                  "startColumn": 1,
+                  "endLineNumber": 149,
+                  "endColumn": 25
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    <p className=\"font-semibold text-gray-900\">{(booking as any).title}</p>",
+                "range": {
+                  "startLineNumber": 150,
+                  "startColumn": 1,
+                  "endLineNumber": 150,
+                  "endColumn": 94
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </div>",
+                "range": {
+                  "startLineNumber": 151,
+                  "startColumn": 1,
+                  "endLineNumber": 151,
+                  "endColumn": 27
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <div className=\"mb-2 sm:mb-0\">",
+                "range": {
+                  "startLineNumber": 152,
+                  "startColumn": 1,
+                  "endLineNumber": 152,
+                  "endColumn": 51
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    <p className=\"font-semibold text-gray-900\">{(booking as any).title}</p>",
+                "range": {
+                  "startLineNumber": 153,
+                  "startColumn": 1,
+                  "endLineNumber": 153,
+                  "endColumn": 94
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    <p className=\"text-sm text-gray-600 flex flex-wrap items-center gap-x-4 gap-y-1\">",
+                "range": {
+                  "startLineNumber": 154,
+                  "startColumn": 1,
+                  "endLineNumber": 154,
+                  "endColumn": 104
+                }
+              }
+            ],
+            [
+              {
+                "text": "                      <span className=\"flex items-center gap-1\">",
+                "range": {
+                  "startLineNumber": 155,
+                  "startColumn": 1,
+                  "endLineNumber": 155,
+                  "endColumn": 67
+                }
+              }
+            ],
+            [
+              {
+                "text": "                        <Calendar className=\"w-3 h-3\" />",
+                "range": {
+                  "startLineNumber": 156,
+                  "startColumn": 1,
+                  "endLineNumber": 156,
+                  "endColumn": 59
+                }
+              }
+            ],
+            [
+              {
+                "text": "                        {(booking as any).date}",
+                "range": {
+                  "startLineNumber": 157,
+                  "startColumn": 1,
+                  "endLineNumber": 157,
+                  "endColumn": 50
+                }
+              }
+            ],
+            [
+              {
+                "text": "                      </span>",
+                "range": {
+                  "startLineNumber": 158,
+                  "startColumn": 1,
+                  "endLineNumber": 158,
+                  "endColumn": 32
+                }
+              }
+            ],
+            [
+              {
+                "text": "                      <span className=\"flex items-center gap-1\">",
+                "range": {
+                  "startLineNumber": 159,
+                  "startColumn": 1,
+                  "endLineNumber": 159,
+                  "endColumn": 67
+                }
+              }
+            ],
+            [
+              {
+                "text": "                        <Clock className=\"w-3 h-3\" />",
+                "range": {
+                  "startLineNumber": 160,
+                  "startColumn": 1,
+                  "endLineNumber": 160,
+                  "endColumn": 56
+                }
+              }
+            ],
+            [
+              {
+                "text": "                        {(booking as any).time} - {(booking as any).endTime}",
+                "range": {
+                  "startLineNumber": 161,
+                  "startColumn": 1,
+                  "endLineNumber": 161,
+                  "endColumn": 79
+                }
+              }
+            ],
+            [
+              {
+                "text": "                      </span>",
+                "range": {
+                  "startLineNumber": 162,
+                  "startColumn": 1,
+                  "endLineNumber": 162,
+                  "endColumn": 32
+                }
+              }
+            ],
+            [
+              {
+                "text": "                      <span className=\"flex items-center gap-1\">",
+                "range": {
+                  "startLineNumber": 163,
+                  "startColumn": 1,
+                  "endLineNumber": 163,
+                  "endColumn": 67
+                }
+              }
+            ],
+            [
+              {
+                "text": "                        <MapPin className=\"w-3 h-3\" />",
+                "range": {
+                  "startLineNumber": 164,
+                  "startColumn": 1,
+                  "endLineNumber": 164,
+                  "endColumn": 57
+                }
+              }
+            ],
+            [
+              {
+                "text": "                        {(booking as any).roomName}",
+                "range": {
+                  "startLineNumber": 165,
+                  "startColumn": 1,
+                  "endLineNumber": 165,
+                  "endColumn": 54
+                }
+              }
+            ],
+            [
+              {
+                "text": "                      </span>",
+                "range": {
+                  "startLineNumber": 166,
+                  "startColumn": 1,
+                  "endLineNumber": 166,
+                  "endColumn": 32
+                }
+              }
+            ],
+            [
+              {
+                "text": "                      <span className=\"text-xs font-medium text-blue-700 bg-blue-200 px-2 py-0.5 rounded-full\">",
+                "range": {
+                  "startLineNumber": 167,
+                  "startColumn": 1,
+                  "endLineNumber": 167,
+                  "endColumn": 114
+                }
+              }
+            ],
+            [
+              {
+                "text": "                        User: {(booking as any).userEmail}",
+                "range": {
+                  "startLineNumber": 168,
+                  "startColumn": 1,
+                  "endLineNumber": 168,
+                  "endColumn": 61
+                }
+              }
+            ],
+            [
+              {
+                "text": "                      </span>",
+                "range": {
+                  "startLineNumber": 169,
+                  "startColumn": 1,
+                  "endLineNumber": 169,
+                  "endColumn": 32
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    </p>",
+                "range": {
+                  "startLineNumber": 170,
+                  "startColumn": 1,
+                  "endLineNumber": 170,
+                  "endColumn": 27
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </div>",
+                "range": {
+                  "startLineNumber": 171,
+                  "startColumn": 1,
+                  "endLineNumber": 171,
+                  "endColumn": 27
+                }
+              }
+            ],
+            [
+              {
+                "text": "                </div>",
+                "range": {
+                  "startLineNumber": 183,
+                  "startColumn": 1,
+                  "endLineNumber": 183,
+                  "endColumn": 25
+                }
+              }
+            ],
+            [
+              {
+                "text": "            )}",
+                "range": {
+                  "startLineNumber": 185,
+                  "startColumn": 1,
+                  "endLineNumber": 185,
+                  "endColumn": 17
+                }
+              }
+            ],
+            []
+          ],
+          "state": {
+            "sha1": "f66f4deb28b32e3a39a8db90ef222875869d50bc",
+            "applied": 2
+          }
+        }
+      ],
+      "responseId": "response_f979b562-7498-4224-9e0b-8282e9591817",
+      "result": {
+        "timings": {
+          "totalElapsed": 3837
+        },
+        "metadata": {
+          "codeBlocks": [],
+          "toolCallRounds": [
+            {
+              "response": "```tsx\n            <div className=\"space-y-3\">\n                {filteredBookings.map((booking) =>\n                    renderBooking ? (\n                        renderBooking(booking)\n                    ) : (\n                        <div\n                            key={booking.id}\n                            className={`flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-lg border\n                                ${booking.active\n                                    ? \"bg-blue-50 border-blue-200\"\n                                    : \"bg-gray-100 border-gray-300\"\n                                }\n                                hover:bg-blue-100 transition-colors`\n                            }\n                        >\n                            <div className=\"mb-2 sm:mb-0 flex items-center gap-2\">\n                                {/* Status Icon */}\n                                {booking.active ? (\n                                    <span title=\"Active\">\n                                        {/* You can use a checkmark or similar icon */}\n                                        <svg className=\"w-4 h-4 text-green-500\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" viewBox=\"0 0 24 24\">\n                                            <path strokeLinecap=\"round\" strokeLinejoin=\"round\" d=\"M5 13l4 4L19 7\" />\n                                        </svg>\n                                    </span>\n                                ) : (\n                                    <span title=\"Inactive\">\n                                        {/* You can use a clock or X icon */}\n                                        <svg className=\"w-4 h-4 text-gray-500\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" viewBox=\"0 0 24 24\">\n                                            <path strokeLinecap=\"round\" strokeLinejoin=\"round\" d=\"M6 18L18 6M6 6l12 12\" />\n                                        </svg>\n                                    </span>\n                                )}\n                                <p className=\"font-semibold text-gray-900\">{(booking as any).title}</p>\n                            </div>\n                            <div className=\"mb-2 sm:mb-0\">\n                                <p className=\"font-semibold text-gray-900\">{(booking as any).title}</p>\n                                <p className=\"text-sm text-gray-600 flex flex-wrap items-center gap-x-4 gap-y-1\">\n                                    <span className=\"flex items-center gap-1\">\n                                        <Calendar className=\"w-3 h-3\" />\n                                        {(booking as any).date}\n                                    </span>\n                                    <span className=\"flex items-center gap-1\">\n                                        <Clock className=\"w-3 h-3\" />\n                                        {(booking as any).time} - {(booking as any).endTime}\n                                    </span>\n                                    <span className=\"flex items-center gap-1\">\n                                        <MapPin className=\"w-3 h-3\" />\n                                        {(booking as any).roomName}\n                                    </span>\n                                    <span className=\"text-xs font-medium text-blue-700 bg-blue-200 px-2 py-0.5 rounded-full\">\n                                        User: {(booking as any).userEmail}\n                                    </span>\n                                </p>\n                            </div>\n                            <div className=\"flex gap-2\">\n                                <button\n                                    onClick={() =>\n                                        (onDeleteBooking ?? handleDeleteBooking)(booking.id)\n                                    }\n                                    className=\"p-2 text-red-600 bg-white hover:bg-red-100 rounded-lg transition-colors border border-red-300\"\n                                    title=\"Delete Booking\"\n                                >\n                                    <Trash2 className=\"w-4 h-4\" />\n                                </button>\n                            </div>\n                        </div>\n                    )\n                )}\n            </div>\n```",
+              "toolCalls": [],
+              "toolInputRetry": 0,
+              "id": "4399d4d7-00c2-4c0c-bdbd-e6df036f7937"
+            }
+          ],
+          "modelMessageId": "5b769c73-b4ef-4aa5-b713-0c47b0662fe8",
+          "responseId": "a91ba871-0fe9-47f3-a425-f7c61d029696",
+          "sessionId": "8c672a8f-c6ad-47a5-a2ce-c039a9ea7033",
+          "agentId": "github.copilot.editor"
+        },
+        "details": "GPT-4.1 • 0x"
+      },
+      "followups": [],
+      "isCanceled": false,
+      "agent": {
+        "extensionId": {
+          "value": "GitHub.copilot-chat",
+          "_lower": "github.copilot-chat"
+        },
+        "extensionVersion": "0.31.4",
+        "publisherDisplayName": "GitHub",
+        "extensionPublisherId": "GitHub",
+        "extensionDisplayName": "GitHub Copilot Chat",
+        "id": "github.copilot.editor",
+        "description": "Ask or edit in context",
+        "when": "!config.inlineChat.enableV2 && !config.github.copilot.chat.advanced.inlineChat2",
+        "metadata": {
+          "themeIcon": {
+            "id": "copilot"
+          },
+          "hasFollowups": false,
+          "supportIssueReporting": false
+        },
+        "name": "Copilot",
+        "fullName": "GitHub Copilot",
+        "isDefault": true,
+        "locations": [
+          "editor"
+        ],
+        "modes": [
+          "ask"
+        ],
+        "slashCommands": [
+          {
+            "name": "generate",
+            "description": "Generate new code",
+            "disambiguation": [
+              {
+                "category": "generate",
+                "description": "Generate new code",
+                "examples": [
+                  "Add a function that returns the sum of two numbers"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "edit",
+            "description": "Edit the selected code in your active editor",
+            "disambiguation": [
+              {
+                "category": "edit",
+                "description": "Make changes to existing code",
+                "examples": [
+                  "Change this method to use async/await"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "doc",
+            "description": "Add documentation comment for this symbol",
+            "disambiguation": [
+              {
+                "category": "doc",
+                "description": "Add documentation comment for this symbol",
+                "examples": [
+                  "Add jsdoc to this method"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "fix",
+            "description": "Propose a fix for the problems in the selected code",
+            "disambiguation": [
+              {
+                "category": "fix",
+                "description": "Propose a fix for the problems in the selected code",
+                "examples": [
+                  "There is a problem in this code. Rewrite the code to show it with the bug fixed."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "explain",
+            "description": "Explain how the code in your active editor works",
+            "disambiguation": [
+              {
+                "category": "explain",
+                "description": "Explain how the code in your active editor works",
+                "examples": [
+                  "Write an explanation for the code above as paragraphs of text."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "tests",
+            "description": "Generate unit tests for the selected code",
+            "disambiguation": [
+              {
+                "category": "tests",
+                "description": "Generate unit tests for the selected code. The user does not want to fix their existing tests.",
+                "examples": [
+                  "Write a set of detailed unit test functions for the code above."
+                ]
+              }
+            ]
+          }
+        ],
+        "disambiguation": [
+          {
+            "category": "unknown",
+            "description": "Intent of this command is unclear or is not related to information technologies",
+            "examples": [
+              "Add a dog to this comment."
+            ]
+          }
+        ]
+      },
+      "contentReferences": [],
+      "codeCitations": [],
+      "timestamp": 1759569439057,
+      "modelId": "copilot/gpt-4.1"
+    },
+    {
+      "requestId": "request_f35efa4a-ddc1-4666-9da4-c3b40913ddec",
+      "message": {
+        "parts": [
+          {
+            "range": {
+              "start": 0,
+              "endExclusive": 49
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 50
+            },
+            "text": "not indentention in webpage. indewntation in code",
+            "kind": "text"
+          }
+        ],
+        "text": "not indentention in webpage. indewntation in code"
+      },
+      "variableData": {
+        "variables": []
+      },
+      "response": [
+        {
+          "kind": "textEditGroup",
+          "uri": {
+            "$mid": 1,
+            "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+            "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+            "scheme": "file"
+          },
+          "edits": [
+            [
+              {
+                "text": "            <div className=\"space-y-3\">",
+                "range": {
+                  "startLineNumber": 118,
+                  "startColumn": 1,
+                  "endLineNumber": 118,
+                  "endColumn": 38
+                }
+              }
+            ],
+            [
+              {
+                "text": "              renderBooking(booking)",
+                "range": {
+                  "startLineNumber": 121,
+                  "startColumn": 1,
+                  "endLineNumber": 121,
+                  "endColumn": 39
+                }
+              }
+            ],
+            [
+              {
+                "text": "                key={booking.id}",
+                "range": {
+                  "startLineNumber": 124,
+                  "startColumn": 1,
+                  "endLineNumber": 124,
+                  "endColumn": 35
+                }
+              }
+            ],
+            [
+              {
+                "text": "                className={`flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-lg border",
+                "range": {
+                  "startLineNumber": 125,
+                  "startColumn": 1,
+                  "endLineNumber": 125,
+                  "endColumn": 122
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  ${booking.active",
+                "range": {
+                  "startLineNumber": 126,
+                  "startColumn": 1,
+                  "endLineNumber": 126,
+                  "endColumn": 37
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  ? \"bg-blue-50 border-blue-200\"",
+                "range": {
+                  "startLineNumber": 127,
+                  "startColumn": 1,
+                  "endLineNumber": 127,
+                  "endColumn": 53
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  : \"bg-gray-100 border-gray-300\"",
+                "range": {
+                  "startLineNumber": 128,
+                  "startColumn": 1,
+                  "endLineNumber": 128,
+                  "endColumn": 54
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  }",
+                "range": {
+                  "startLineNumber": 129,
+                  "startColumn": 1,
+                  "endLineNumber": 129,
+                  "endColumn": 22
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  hover:bg-blue-100 transition-colors`",
+                "range": {
+                  "startLineNumber": 130,
+                  "startColumn": 1,
+                  "endLineNumber": 130,
+                  "endColumn": 57
+                }
+              }
+            ],
+            [
+              {
+                "text": "                }",
+                "range": {
+                  "startLineNumber": 131,
+                  "startColumn": 1,
+                  "endLineNumber": 131,
+                  "endColumn": 20
+                }
+              }
+            ],
+            [
+              {
+                "text": "                <div className=\"mb-2 sm:mb-0 flex items-center gap-2\">",
+                "range": {
+                  "startLineNumber": 133,
+                  "startColumn": 1,
+                  "endLineNumber": 133,
+                  "endColumn": 73
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  {/* Status Icon */}",
+                "range": {
+                  "startLineNumber": 134,
+                  "startColumn": 1,
+                  "endLineNumber": 134,
+                  "endColumn": 40
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  {booking.active ? (",
+                "range": {
+                  "startLineNumber": 135,
+                  "startColumn": 1,
+                  "endLineNumber": 135,
+                  "endColumn": 40
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <span title=\"Active\">",
+                "range": {
+                  "startLineNumber": 136,
+                  "startColumn": 1,
+                  "endLineNumber": 136,
+                  "endColumn": 44
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    {/* You can use a checkmark or similar icon */}",
+                "range": {
+                  "startLineNumber": 137,
+                  "startColumn": 1,
+                  "endLineNumber": 137,
+                  "endColumn": 72
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    <svg className=\"w-4 h-4 text-green-500\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" viewBox=\"0 0 24 24\">",
+                "range": {
+                  "startLineNumber": 138,
+                  "startColumn": 1,
+                  "endLineNumber": 138,
+                  "endColumn": 135
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    <path strokeLinecap=\"round\" strokeLinejoin=\"round\" d=\"M5 13l4 4L19 7\" />",
+                "range": {
+                  "startLineNumber": 139,
+                  "startColumn": 1,
+                  "endLineNumber": 139,
+                  "endColumn": 99
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    </svg>",
+                "range": {
+                  "startLineNumber": 140,
+                  "startColumn": 1,
+                  "endLineNumber": 140,
+                  "endColumn": 31
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </span>",
+                "range": {
+                  "startLineNumber": 141,
+                  "startColumn": 1,
+                  "endLineNumber": 141,
+                  "endColumn": 30
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  ) : (",
+                "range": {
+                  "startLineNumber": 142,
+                  "startColumn": 1,
+                  "endLineNumber": 142,
+                  "endColumn": 26
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <span title=\"Inactive\">",
+                "range": {
+                  "startLineNumber": 143,
+                  "startColumn": 1,
+                  "endLineNumber": 143,
+                  "endColumn": 46
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    {/* You can use a clock or X icon */}",
+                "range": {
+                  "startLineNumber": 144,
+                  "startColumn": 1,
+                  "endLineNumber": 144,
+                  "endColumn": 62
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    <svg className=\"w-4 h-4 text-gray-500\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" viewBox=\"0 0 24 24\">",
+                "range": {
+                  "startLineNumber": 145,
+                  "startColumn": 1,
+                  "endLineNumber": 145,
+                  "endColumn": 134
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    <path strokeLinecap=\"round\" strokeLinejoin=\"round\" d=\"M6 18L18 6M6 6l12 12\" />",
+                "range": {
+                  "startLineNumber": 146,
+                  "startColumn": 1,
+                  "endLineNumber": 146,
+                  "endColumn": 105
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    </svg>",
+                "range": {
+                  "startLineNumber": 147,
+                  "startColumn": 1,
+                  "endLineNumber": 147,
+                  "endColumn": 31
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </span>",
+                "range": {
+                  "startLineNumber": 148,
+                  "startColumn": 1,
+                  "endLineNumber": 148,
+                  "endColumn": 30
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  )}",
+                "range": {
+                  "startLineNumber": 149,
+                  "startColumn": 1,
+                  "endLineNumber": 149,
+                  "endColumn": 23
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <p className=\"font-semibold text-gray-900\">{(booking as any).title}</p>",
+                "range": {
+                  "startLineNumber": 150,
+                  "startColumn": 1,
+                  "endLineNumber": 150,
+                  "endColumn": 92
+                }
+              }
+            ],
+            [
+              {
+                "text": "                </div>",
+                "range": {
+                  "startLineNumber": 151,
+                  "startColumn": 1,
+                  "endLineNumber": 151,
+                  "endColumn": 25
+                }
+              }
+            ],
+            [
+              {
+                "text": "                <div className=\"mb-2 sm:mb-0\">",
+                "range": {
+                  "startLineNumber": 152,
+                  "startColumn": 1,
+                  "endLineNumber": 152,
+                  "endColumn": 49
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <p className=\"font-semibold text-gray-900\">{(booking as any).title}</p>",
+                "range": {
+                  "startLineNumber": 153,
+                  "startColumn": 1,
+                  "endLineNumber": 153,
+                  "endColumn": 92
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <p className=\"text-sm text-gray-600 flex flex-wrap items-center gap-x-4 gap-y-1\">",
+                "range": {
+                  "startLineNumber": 154,
+                  "startColumn": 1,
+                  "endLineNumber": 154,
+                  "endColumn": 102
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <span className=\"flex items-center gap-1\">",
+                "range": {
+                  "startLineNumber": 155,
+                  "startColumn": 1,
+                  "endLineNumber": 155,
+                  "endColumn": 65
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    <Calendar className=\"w-3 h-3\" />",
+                "range": {
+                  "startLineNumber": 156,
+                  "startColumn": 1,
+                  "endLineNumber": 156,
+                  "endColumn": 57
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    {(booking as any).date}",
+                "range": {
+                  "startLineNumber": 157,
+                  "startColumn": 1,
+                  "endLineNumber": 157,
+                  "endColumn": 48
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </span>",
+                "range": {
+                  "startLineNumber": 158,
+                  "startColumn": 1,
+                  "endLineNumber": 158,
+                  "endColumn": 30
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <span className=\"flex items-center gap-1\">",
+                "range": {
+                  "startLineNumber": 159,
+                  "startColumn": 1,
+                  "endLineNumber": 159,
+                  "endColumn": 65
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    <Clock className=\"w-3 h-3\" />",
+                "range": {
+                  "startLineNumber": 160,
+                  "startColumn": 1,
+                  "endLineNumber": 160,
+                  "endColumn": 54
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    {(booking as any).time} - {(booking as any).endTime}",
+                "range": {
+                  "startLineNumber": 161,
+                  "startColumn": 1,
+                  "endLineNumber": 161,
+                  "endColumn": 77
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </span>",
+                "range": {
+                  "startLineNumber": 162,
+                  "startColumn": 1,
+                  "endLineNumber": 162,
+                  "endColumn": 30
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <span className=\"flex items-center gap-1\">",
+                "range": {
+                  "startLineNumber": 163,
+                  "startColumn": 1,
+                  "endLineNumber": 163,
+                  "endColumn": 65
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    <MapPin className=\"w-3 h-3\" />",
+                "range": {
+                  "startLineNumber": 164,
+                  "startColumn": 1,
+                  "endLineNumber": 164,
+                  "endColumn": 55
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    {(booking as any).roomName}",
+                "range": {
+                  "startLineNumber": 165,
+                  "startColumn": 1,
+                  "endLineNumber": 165,
+                  "endColumn": 52
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </span>",
+                "range": {
+                  "startLineNumber": 166,
+                  "startColumn": 1,
+                  "endLineNumber": 166,
+                  "endColumn": 30
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <span className=\"text-xs font-medium text-blue-700 bg-blue-200 px-2 py-0.5 rounded-full\">",
+                "range": {
+                  "startLineNumber": 167,
+                  "startColumn": 1,
+                  "endLineNumber": 167,
+                  "endColumn": 112
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    User: {(booking as any).userEmail}",
+                "range": {
+                  "startLineNumber": 168,
+                  "startColumn": 1,
+                  "endLineNumber": 168,
+                  "endColumn": 59
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </span>",
+                "range": {
+                  "startLineNumber": 169,
+                  "startColumn": 1,
+                  "endLineNumber": 169,
+                  "endColumn": 30
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </p>",
+                "range": {
+                  "startLineNumber": 170,
+                  "startColumn": 1,
+                  "endLineNumber": 170,
+                  "endColumn": 25
+                }
+              }
+            ],
+            [
+              {
+                "text": "                </div>",
+                "range": {
+                  "startLineNumber": 171,
+                  "startColumn": 1,
+                  "endLineNumber": 171,
+                  "endColumn": 25
+                }
+              }
+            ],
+            [
+              {
+                "text": "                <div className=\"flex gap-2\">",
+                "range": {
+                  "startLineNumber": 172,
+                  "startColumn": 1,
+                  "endLineNumber": 172,
+                  "endColumn": 47
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <button",
+                "range": {
+                  "startLineNumber": 173,
+                  "startColumn": 1,
+                  "endLineNumber": 173,
+                  "endColumn": 28
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  onClick={() =>",
+                "range": {
+                  "startLineNumber": 174,
+                  "startColumn": 1,
+                  "endLineNumber": 174,
+                  "endColumn": 37
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    (onDeleteBooking ?? handleDeleteBooking)(booking.id)",
+                "range": {
+                  "startLineNumber": 175,
+                  "startColumn": 1,
+                  "endLineNumber": 175,
+                  "endColumn": 77
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  }",
+                "range": {
+                  "startLineNumber": 176,
+                  "startColumn": 1,
+                  "endLineNumber": 176,
+                  "endColumn": 24
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  className=\"p-2 text-red-600 bg-white hover:bg-red-100 rounded-lg transition-colors border border-red-300\"",
+                "range": {
+                  "startLineNumber": 177,
+                  "startColumn": 1,
+                  "endLineNumber": 177,
+                  "endColumn": 128
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  title=\"Delete Booking\"",
+                "range": {
+                  "startLineNumber": 178,
+                  "startColumn": 1,
+                  "endLineNumber": 178,
+                  "endColumn": 45
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  >",
+                "range": {
+                  "startLineNumber": 179,
+                  "startColumn": 1,
+                  "endLineNumber": 179,
+                  "endColumn": 22
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <Trash2 className=\"w-4 h-4\" />",
+                "range": {
+                  "startLineNumber": 180,
+                  "startColumn": 1,
+                  "endLineNumber": 180,
+                  "endColumn": 53
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </button>",
+                "range": {
+                  "startLineNumber": 181,
+                  "startColumn": 1,
+                  "endLineNumber": 181,
+                  "endColumn": 30
+                }
+              }
+            ],
+            [
+              {
+                "text": "                </div>",
+                "range": {
+                  "startLineNumber": 182,
+                  "startColumn": 1,
+                  "endLineNumber": 182,
+                  "endColumn": 25
+                }
+              }
+            ],
+            [
+              {
+                "text": "            </div>",
+                "range": {
+                  "startLineNumber": 186,
+                  "startColumn": 1,
+                  "endLineNumber": 186,
+                  "endColumn": 17
+                }
+              }
+            ],
+            []
+          ],
+          "state": {
+            "sha1": "f66f4deb28b32e3a39a8db90ef222875869d50bc",
+            "applied": 1
+          }
+        }
+      ],
+      "responseId": "response_951be778-0b7e-47c6-b176-bfdf72d87b78",
+      "result": {
+        "timings": {
+          "totalElapsed": 3692
+        },
+        "metadata": {
+          "codeBlocks": [],
+          "toolCallRounds": [
+            {
+              "response": "```tsx\n          <div className=\"space-y-3\">\n            {filteredBookings.map((booking) =>\n              renderBooking ? (\n                renderBooking(booking)\n              ) : (\n                  <div\n                    key={booking.id}\n                    className={`flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-lg border\n                      ${booking.active\n                        ? \"bg-blue-50 border-blue-200\"\n                        : \"bg-gray-100 border-gray-300\"\n                      }\n                      hover:bg-blue-100 transition-colors`\n                    }\n                  >\n                    <div className=\"mb-2 sm:mb-0 flex items-center gap-2\">\n                      {/* Status Icon */}\n                      {booking.active ? (\n                        <span title=\"Active\">\n                          {/* You can use a checkmark or similar icon */}\n                          <svg className=\"w-4 h-4 text-green-500\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" viewBox=\"0 0 24 24\">\n                            <path strokeLinecap=\"round\" strokeLinejoin=\"round\" d=\"M5 13l4 4L19 7\" />\n                          </svg>\n                        </span>\n                      ) : (\n                        <span title=\"Inactive\">\n                          {/* You can use a clock or X icon */}\n                          <svg className=\"w-4 h-4 text-gray-500\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" viewBox=\"0 0 24 24\">\n                            <path strokeLinecap=\"round\" strokeLinejoin=\"round\" d=\"M6 18L18 6M6 6l12 12\" />\n                          </svg>\n                        </span>\n                      )}\n                      <p className=\"font-semibold text-gray-900\">{(booking as any).title}</p>\n                    </div>\n                    <div className=\"mb-2 sm:mb-0\">\n                      <p className=\"font-semibold text-gray-900\">{(booking as any).title}</p>\n                      <p className=\"text-sm text-gray-600 flex flex-wrap items-center gap-x-4 gap-y-1\">\n                        <span className=\"flex items-center gap-1\">\n                          <Calendar className=\"w-3 h-3\" />\n                          {(booking as any).date}\n                        </span>\n                        <span className=\"flex items-center gap-1\">\n                          <Clock className=\"w-3 h-3\" />\n                          {(booking as any).time} - {(booking as any).endTime}\n                        </span>\n                        <span className=\"flex items-center gap-1\">\n                          <MapPin className=\"w-3 h-3\" />\n                          {(booking as any).roomName}\n                        </span>\n                        <span className=\"text-xs font-medium text-blue-700 bg-blue-200 px-2 py-0.5 rounded-full\">\n                          User: {(booking as any).userEmail}\n                        </span>\n                      </p>\n                    </div>\n                    <div className=\"flex gap-2\">\n                      <button\n                        onClick={() =>\n                          (onDeleteBooking ?? handleDeleteBooking)(booking.id)\n                        }\n                        className=\"p-2 text-red-600 bg-white hover:bg-red-100 rounded-lg transition-colors border border-red-300\"\n                        title=\"Delete Booking\"\n                      >\n                        <Trash2 className=\"w-4 h-4\" />\n                      </button>\n                    </div>\n                  </div>\n                )\n            )}\n          </div>\n```",
+              "toolCalls": [],
+              "toolInputRetry": 0,
+              "id": "0b537154-8c4f-4d15-b623-e6626d79c98f"
+            }
+          ],
+          "modelMessageId": "9fe4d695-76e4-47ae-9652-e26542008f22",
+          "responseId": "e4ad2058-7ec2-4b5b-b4c6-8fec441216c7",
+          "sessionId": "8c672a8f-c6ad-47a5-a2ce-c039a9ea7033",
+          "agentId": "github.copilot.editor"
+        },
+        "details": "GPT-4.1 • 0x"
+      },
+      "followups": [],
+      "isCanceled": false,
+      "agent": {
+        "extensionId": {
+          "value": "GitHub.copilot-chat",
+          "_lower": "github.copilot-chat"
+        },
+        "extensionVersion": "0.31.4",
+        "publisherDisplayName": "GitHub",
+        "extensionPublisherId": "GitHub",
+        "extensionDisplayName": "GitHub Copilot Chat",
+        "id": "github.copilot.editor",
+        "description": "Ask or edit in context",
+        "when": "!config.inlineChat.enableV2 && !config.github.copilot.chat.advanced.inlineChat2",
+        "metadata": {
+          "themeIcon": {
+            "id": "copilot"
+          },
+          "hasFollowups": false,
+          "supportIssueReporting": false
+        },
+        "name": "Copilot",
+        "fullName": "GitHub Copilot",
+        "isDefault": true,
+        "locations": [
+          "editor"
+        ],
+        "modes": [
+          "ask"
+        ],
+        "slashCommands": [
+          {
+            "name": "generate",
+            "description": "Generate new code",
+            "disambiguation": [
+              {
+                "category": "generate",
+                "description": "Generate new code",
+                "examples": [
+                  "Add a function that returns the sum of two numbers"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "edit",
+            "description": "Edit the selected code in your active editor",
+            "disambiguation": [
+              {
+                "category": "edit",
+                "description": "Make changes to existing code",
+                "examples": [
+                  "Change this method to use async/await"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "doc",
+            "description": "Add documentation comment for this symbol",
+            "disambiguation": [
+              {
+                "category": "doc",
+                "description": "Add documentation comment for this symbol",
+                "examples": [
+                  "Add jsdoc to this method"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "fix",
+            "description": "Propose a fix for the problems in the selected code",
+            "disambiguation": [
+              {
+                "category": "fix",
+                "description": "Propose a fix for the problems in the selected code",
+                "examples": [
+                  "There is a problem in this code. Rewrite the code to show it with the bug fixed."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "explain",
+            "description": "Explain how the code in your active editor works",
+            "disambiguation": [
+              {
+                "category": "explain",
+                "description": "Explain how the code in your active editor works",
+                "examples": [
+                  "Write an explanation for the code above as paragraphs of text."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "tests",
+            "description": "Generate unit tests for the selected code",
+            "disambiguation": [
+              {
+                "category": "tests",
+                "description": "Generate unit tests for the selected code. The user does not want to fix their existing tests.",
+                "examples": [
+                  "Write a set of detailed unit test functions for the code above."
+                ]
+              }
+            ]
+          }
+        ],
+        "disambiguation": [
+          {
+            "category": "unknown",
+            "description": "Intent of this command is unclear or is not related to information technologies",
+            "examples": [
+              "Add a dog to this comment."
+            ]
+          }
+        ]
+      },
+      "contentReferences": [],
+      "codeCitations": [],
+      "timestamp": 1759569462733,
+      "modelId": "copilot/gpt-4.1"
+    }
+  ],
+  "sessionId": "fe6775a6-46d5-48c1-a4fb-8f6fe081e2fb",
+  "creationDate": 1759569434245,
+  "isImported": false,
+  "lastMessageDate": 1759569462733
+}

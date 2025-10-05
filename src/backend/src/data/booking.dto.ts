@@ -1,5 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
-import { IsString, IsInt, IsNotEmpty, IsDate, IsOptional } from 'class-validator'
+import { IsString, IsInt, IsNotEmpty, IsOptional, IsBoolean } from 'class-validator'
 
 export class DtoBooking {
     @IsInt()
@@ -24,6 +24,10 @@ export class DtoBooking {
     @IsString()
     @IsNotEmpty()
     end_time: string
+
+    @IsBoolean()
+    @IsNotEmpty()
+    active: boolean
 }
 
 // can't add a method to a dto class

@@ -1,0 +1,983 @@
+{
+  "version": 3,
+  "requesterUsername": "Decruz24",
+  "requesterAvatarIconUri": {
+    "$mid": 1,
+    "path": "/u/66185145",
+    "scheme": "https",
+    "authority": "avatars.githubusercontent.com",
+    "query": "v=4"
+  },
+  "responderUsername": "GitHub Copilot",
+  "responderAvatarIconUri": {
+    "id": "copilot"
+  },
+  "initialLocation": "editor",
+  "requests": [
+    {
+      "requestId": "request_0d83559d-ee86-4c89-93db-e46b984a37b5",
+      "message": {
+        "parts": [
+          {
+            "range": {
+              "start": 0,
+              "endExclusive": 115
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 116
+            },
+            "text": "I want the default delete booking handler (handleDeleteBooking) to run if nothing is passed in for onDeleteBooking ",
+            "kind": "text"
+          }
+        ],
+        "text": "I want the default delete booking handler (handleDeleteBooking) to run if nothing is passed in for onDeleteBooking "
+      },
+      "variableData": {
+        "variables": []
+      },
+      "response": [
+        {
+          "kind": "textEditGroup",
+          "uri": {
+            "$mid": 1,
+            "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+            "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+            "scheme": "file"
+          },
+          "edits": [
+            [
+              {
+                "text": "                  <p className=\"font-semibold text-gray-900\">{(booking as any).title}</p>",
+                "range": {
+                  "startLineNumber": 127,
+                  "startColumn": 1,
+                  "endLineNumber": 127,
+                  "endColumn": 92
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <p className=\"text-sm text-gray-600 flex flex-wrap items-center gap-x-4 gap-y-1\">",
+                "range": {
+                  "startLineNumber": 128,
+                  "startColumn": 1,
+                  "endLineNumber": 128,
+                  "endColumn": 102
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <span className=\"flex items-center gap-1\">",
+                "range": {
+                  "startLineNumber": 129,
+                  "startColumn": 1,
+                  "endLineNumber": 129,
+                  "endColumn": 63
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    <Calendar className=\"w-3 h-3\" />",
+                "range": {
+                  "startLineNumber": 130,
+                  "startColumn": 1,
+                  "endLineNumber": 130,
+                  "endColumn": 57
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    {(booking as any).date}",
+                "range": {
+                  "startLineNumber": 131,
+                  "startColumn": 1,
+                  "endLineNumber": 131,
+                  "endColumn": 48
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </span>",
+                "range": {
+                  "startLineNumber": 132,
+                  "startColumn": 1,
+                  "endLineNumber": 132,
+                  "endColumn": 28
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <span className=\"flex items-center gap-1\">",
+                "range": {
+                  "startLineNumber": 133,
+                  "startColumn": 1,
+                  "endLineNumber": 133,
+                  "endColumn": 63
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    <Clock className=\"w-3 h-3\" />",
+                "range": {
+                  "startLineNumber": 134,
+                  "startColumn": 1,
+                  "endLineNumber": 134,
+                  "endColumn": 54
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    {(booking as any).time} - {(booking as any).endTime}",
+                "range": {
+                  "startLineNumber": 135,
+                  "startColumn": 1,
+                  "endLineNumber": 135,
+                  "endColumn": 77
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </span>",
+                "range": {
+                  "startLineNumber": 136,
+                  "startColumn": 1,
+                  "endLineNumber": 136,
+                  "endColumn": 28
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <span className=\"flex items-center gap-1\">",
+                "range": {
+                  "startLineNumber": 137,
+                  "startColumn": 1,
+                  "endLineNumber": 137,
+                  "endColumn": 63
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    <MapPin className=\"w-3 h-3\" />",
+                "range": {
+                  "startLineNumber": 138,
+                  "startColumn": 1,
+                  "endLineNumber": 138,
+                  "endColumn": 55
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    {(booking as any).roomName}",
+                "range": {
+                  "startLineNumber": 139,
+                  "startColumn": 1,
+                  "endLineNumber": 139,
+                  "endColumn": 52
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </span>",
+                "range": {
+                  "startLineNumber": 140,
+                  "startColumn": 1,
+                  "endLineNumber": 140,
+                  "endColumn": 28
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <span className=\"text-xs font-medium text-blue-700 bg-blue-200 px-2 py-0.5 rounded-full\">",
+                "range": {
+                  "startLineNumber": 141,
+                  "startColumn": 1,
+                  "endLineNumber": 141,
+                  "endColumn": 110
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    User: {(booking as any).userEmail}",
+                "range": {
+                  "startLineNumber": 142,
+                  "startColumn": 1,
+                  "endLineNumber": 142,
+                  "endColumn": 59
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </span>",
+                "range": {
+                  "startLineNumber": 143,
+                  "startColumn": 1,
+                  "endLineNumber": 143,
+                  "endColumn": 28
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </p>",
+                "range": {
+                  "startLineNumber": 144,
+                  "startColumn": 1,
+                  "endLineNumber": 144,
+                  "endColumn": 25
+                }
+              }
+            ],
+            [
+              {
+                "text": "                <div className=\"flex gap-2\">",
+                "range": {
+                  "startLineNumber": 146,
+                  "startColumn": 1,
+                  "endLineNumber": 146,
+                  "endColumn": 38
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  <button",
+                "range": {
+                  "startLineNumber": 147,
+                  "startColumn": 1,
+                  "endLineNumber": 147,
+                  "endColumn": 49
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    onClick={() =>",
+                "range": {
+                  "startLineNumber": 148,
+                  "startColumn": 1,
+                  "endLineNumber": 148,
+                  "endColumn": 28
+                }
+              }
+            ],
+            [
+              {
+                "text": "                      (onDeleteBooking ?? handleDeleteBooking)(booking.id)",
+                "range": {
+                  "startLineNumber": 149,
+                  "startColumn": 1,
+                  "endLineNumber": 149,
+                  "endColumn": 68
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    }",
+                "range": {
+                  "startLineNumber": 150,
+                  "startColumn": 1,
+                  "endLineNumber": 150,
+                  "endColumn": 130
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    className=\"p-2 text-red-600 bg-white hover:bg-red-100 rounded-lg transition-colors border border-red-300\"",
+                "range": {
+                  "startLineNumber": 151,
+                  "startColumn": 1,
+                  "endLineNumber": 151,
+                  "endColumn": 47
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    title=\"Delete Booking\"",
+                "range": {
+                  "startLineNumber": 152,
+                  "startColumn": 1,
+                  "endLineNumber": 152,
+                  "endColumn": 22
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  >",
+                "range": {
+                  "startLineNumber": 153,
+                  "startColumn": 1,
+                  "endLineNumber": 153,
+                  "endColumn": 55
+                }
+              }
+            ],
+            [
+              {
+                "text": "                    <Trash2 className=\"w-4 h-4\" />",
+                "range": {
+                  "startLineNumber": 154,
+                  "startColumn": 1,
+                  "endLineNumber": 154,
+                  "endColumn": 30
+                }
+              }
+            ],
+            [
+              {
+                "text": "                  </button>",
+                "range": {
+                  "startLineNumber": 155,
+                  "startColumn": 1,
+                  "endLineNumber": 155,
+                  "endColumn": 27
+                }
+              }
+            ],
+            [
+              {
+                "text": "                </div>",
+                "range": {
+                  "startLineNumber": 156,
+                  "startColumn": 1,
+                  "endLineNumber": 156,
+                  "endColumn": 19
+                }
+              }
+            ],
+            []
+          ],
+          "state": {
+            "sha1": "b7cb9a8a96323ee11d5d6fbc904d11b01df5c329",
+            "applied": 1
+          }
+        }
+      ],
+      "responseId": "response_2d4fd802-b785-412d-b4a8-faf337ca49e4",
+      "result": {
+        "timings": {
+          "totalElapsed": 3061
+        },
+        "metadata": {
+          "codeBlocks": [],
+          "toolCallRounds": [
+            {
+              "response": "```tsx\n                <div\n                key={booking.id}\n                className=\"flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-blue-50 rounded-lg border border-blue-200 hover:bg-blue-100 transition-colors\"\n                >\n                <div className=\"mb-2 sm:mb-0\">\n                    <p className=\"font-semibold text-gray-900\">{(booking as any).title}</p>\n                    <p className=\"text-sm text-gray-600 flex flex-wrap items-center gap-x-4 gap-y-1\">\n                    <span className=\"flex items-center gap-1\">\n                        <Calendar className=\"w-3 h-3\" />\n                        {(booking as any).date}\n                    </span>\n                    <span className=\"flex items-center gap-1\">\n                        <Clock className=\"w-3 h-3\" />\n                        {(booking as any).time} - {(booking as any).endTime}\n                    </span>\n                    <span className=\"flex items-center gap-1\">\n                        <MapPin className=\"w-3 h-3\" />\n                        {(booking as any).roomName}\n                    </span>\n                    <span className=\"text-xs font-medium text-blue-700 bg-blue-200 px-2 py-0.5 rounded-full\">\n                        User: {(booking as any).userEmail}\n                    </span>\n                    </p>\n                </div>\n                <div className=\"flex gap-2\">\n                    <button\n                        onClick={() =>\n                            (onDeleteBooking ?? handleDeleteBooking)(booking.id)\n                        }\n                        className=\"p-2 text-red-600 bg-white hover:bg-red-100 rounded-lg transition-colors border border-red-300\"\n                        title=\"Delete Booking\"\n                    >\n                        <Trash2 className=\"w-4 h-4\" />\n                    </button>\n                </div>\n                </div>\n```",
+              "toolCalls": [],
+              "toolInputRetry": 0,
+              "id": "c7f1f888-d019-4d68-8b1a-a86932f19336"
+            }
+          ],
+          "modelMessageId": "d06257d9-fc1b-47ab-b99e-65aa987fba14",
+          "responseId": "610b9f34-76fb-40e4-86ac-fc1df797fab9",
+          "sessionId": "91bb9bc2-6251-4046-bc78-635e26cea4e8",
+          "agentId": "github.copilot.editor"
+        },
+        "details": "GPT-4.1 • 1x"
+      },
+      "followups": [],
+      "isCanceled": false,
+      "agent": {
+        "extensionId": {
+          "value": "GitHub.copilot-chat",
+          "_lower": "github.copilot-chat"
+        },
+        "extensionVersion": "0.31.4",
+        "publisherDisplayName": "GitHub",
+        "extensionPublisherId": "GitHub",
+        "extensionDisplayName": "GitHub Copilot Chat",
+        "id": "github.copilot.editor",
+        "description": "Ask or edit in context",
+        "when": "!config.inlineChat.enableV2 && !config.github.copilot.chat.advanced.inlineChat2",
+        "metadata": {
+          "themeIcon": {
+            "id": "copilot"
+          },
+          "hasFollowups": false,
+          "supportIssueReporting": false
+        },
+        "name": "Copilot",
+        "fullName": "GitHub Copilot",
+        "isDefault": true,
+        "locations": [
+          "editor"
+        ],
+        "modes": [
+          "ask"
+        ],
+        "slashCommands": [
+          {
+            "name": "generate",
+            "description": "Generate new code",
+            "disambiguation": [
+              {
+                "category": "generate",
+                "description": "Generate new code",
+                "examples": [
+                  "Add a function that returns the sum of two numbers"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "edit",
+            "description": "Edit the selected code in your active editor",
+            "disambiguation": [
+              {
+                "category": "edit",
+                "description": "Make changes to existing code",
+                "examples": [
+                  "Change this method to use async/await"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "doc",
+            "description": "Add documentation comment for this symbol",
+            "disambiguation": [
+              {
+                "category": "doc",
+                "description": "Add documentation comment for this symbol",
+                "examples": [
+                  "Add jsdoc to this method"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "fix",
+            "description": "Propose a fix for the problems in the selected code",
+            "disambiguation": [
+              {
+                "category": "fix",
+                "description": "Propose a fix for the problems in the selected code",
+                "examples": [
+                  "There is a problem in this code. Rewrite the code to show it with the bug fixed."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "explain",
+            "description": "Explain how the code in your active editor works",
+            "disambiguation": [
+              {
+                "category": "explain",
+                "description": "Explain how the code in your active editor works",
+                "examples": [
+                  "Write an explanation for the code above as paragraphs of text."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "tests",
+            "description": "Generate unit tests for the selected code",
+            "disambiguation": [
+              {
+                "category": "tests",
+                "description": "Generate unit tests for the selected code. The user does not want to fix their existing tests.",
+                "examples": [
+                  "Write a set of detailed unit test functions for the code above."
+                ]
+              }
+            ]
+          }
+        ],
+        "disambiguation": [
+          {
+            "category": "unknown",
+            "description": "Intent of this command is unclear or is not related to information technologies",
+            "examples": [
+              "Add a dog to this comment."
+            ]
+          }
+        ]
+      },
+      "contentReferences": [],
+      "codeCitations": [],
+      "timestamp": 1759566923973,
+      "modelId": "copilot/gpt-4.1"
+    },
+    {
+      "requestId": "request_1093187b-5a71-4a88-99c2-6c8073a92680",
+      "message": {
+        "parts": [
+          {
+            "range": {
+              "start": 0,
+              "endExclusive": 108
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 109
+            },
+            "text": "I dont think this is right. is it? what happens if onDeleteBooking gets passed in. what happens if it doesnt",
+            "kind": "text"
+          }
+        ],
+        "text": "I dont think this is right. is it? what happens if onDeleteBooking gets passed in. what happens if it doesnt"
+      },
+      "variableData": {
+        "variables": []
+      },
+      "response": [
+        {
+          "value": "Great question! Let's break down the code and its behavior:\n\n```tsx\n<button\n  onClick={() =>\n    (onDeleteBooking ?? handleDeleteBooking)(booking.id)\n  }\n  // ...other props\n>\n  <Trash2 className=\"w-4 h-4\" />\n</button>\n```\n\n### How it works\n\n- **onDeleteBooking**: This is a prop that may or may not be passed to your component.\n- **handleDeleteBooking**: This is your default handler defined in the component.\n\nThe expression `(onDeleteBooking ?? handleDeleteBooking)` uses the [nullish coalescing operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing_operator) (`??`). This operator returns the right-hand side if the left-hand side is `null` or `undefined`.\n\n#### Scenarios\n\n- **If ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "onDeleteBooking",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 18,
+                "startColumn": 5,
+                "endLineNumber": 18,
+                "endColumn": 5
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "5aa7b3e0-4d9a-4345-ad92-8fd999eca4aa"
+        },
+        {
+          "value": " is passed in (not null/undefined):**\n  - The button will call ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "onDeleteBooking(booking.id)",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 18,
+                "startColumn": 5,
+                "endLineNumber": 18,
+                "endColumn": 5
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "120ca434-e9da-45b1-877a-78a462a3375f"
+        },
+        {
+          "value": " when clicked.\n\n- **If ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "onDeleteBooking",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 18,
+                "startColumn": 5,
+                "endLineNumber": 18,
+                "endColumn": 5
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "3021ab83-e262-4cb9-a055-c2f3a2870e41"
+        },
+        {
+          "value": " is not passed in (is null/undefined):**\n  - The button will call ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "handleDeleteBooking(booking.id)",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 26,
+                "startColumn": 9,
+                "endLineNumber": 26,
+                "endColumn": 9
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "e8534ced-f2ba-41ef-9729-fcc9300b4f2c"
+        },
+        {
+          "value": " when clicked.\n\n### Gotcha\n\n- If ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "onDeleteBooking",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 18,
+                "startColumn": 5,
+                "endLineNumber": 18,
+                "endColumn": 5
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "0b585dd3-8042-4c25-b66a-bbc1f984891a"
+        },
+        {
+          "value": " is passed as `null` or `undefined`, the default will be used.\n- If ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "onDeleteBooking",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 18,
+                "startColumn": 5,
+                "endLineNumber": 18,
+                "endColumn": 5
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "fda136cb-5dba-42de-9d12-8659c1b1ba52"
+        },
+        {
+          "value": " is passed as `false`, `0`, or an empty string, those values will be used (which would cause an error if they're not functions). So, make sure ",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "inlineReference",
+          "inlineReference": {
+            "name": "onDeleteBooking",
+            "kind": 12,
+            "containerName": "",
+            "location": {
+              "range": {
+                "startLineNumber": 18,
+                "startColumn": 5,
+                "endLineNumber": 18,
+                "endColumn": 5
+              },
+              "uri": {
+                "$mid": 1,
+                "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/frontend/src/components/BookingsList.tsx",
+                "scheme": "file"
+              }
+            }
+          },
+          "resolveId": "8542eb4c-babc-4592-9e74-c3f7353a5170"
+        },
+        {
+          "value": " is either a function or not passed at all.\n\n### Suggestion\n\nIf you want to be extra safe and ensure only functions are called, you can use a type check:\n\n````tsx\n// ...existing code...\n<button\n  onClick={() =>\n    (typeof onDeleteBooking === \"function\"\n      ? onDeleteBooking\n      : handleDeleteBooking)(booking.id)\n  }\n  // ...other props\n>\n  <Trash2 className=\"w-4 h-4\" />\n</button>\n// ...existing code...\n````\n\nThis ensures that only valid functions are called.\n\nLet me know if you want a deeper explanation or further improvements!",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        }
+      ],
+      "responseId": "response_5295fd30-b0a7-48c4-9a57-00a06edbb7cb",
+      "result": {
+        "timings": {
+          "firstProgress": 381,
+          "totalElapsed": 3222
+        },
+        "metadata": {
+          "codeBlocks": [
+            {
+              "code": "<button\n  onClick={() =>\n    (onDeleteBooking ?? handleDeleteBooking)(booking.id)\n  }\n  // ...other props\n>\n  <Trash2 className=\"w-4 h-4\" />\n</button>\n",
+              "language": "tsx",
+              "markdownBeforeBlock": "Great question! Let's break down the code and its behavior:\n\n"
+            },
+            {
+              "code": "// ...existing code...\n<button\n  onClick={() =>\n    (typeof onDeleteBooking === \"function\"\n      ? onDeleteBooking\n      : handleDeleteBooking)(booking.id)\n  }\n  // ...other props\n>\n  <Trash2 className=\"w-4 h-4\" />\n</button>\n// ...existing code...\n",
+              "language": "tsx",
+              "markdownBeforeBlock": "\n### How it works\n\n- **onDeleteBooking**: This is a prop that may or may not be passed to your component.\n- **handleDeleteBooking**: This is your default handler defined in the component.\n\nThe expression `(onDeleteBooking ?? handleDeleteBooking)` uses the [nullish coalescing operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing_operator) (`??`). This operator returns the right-hand side if the left-hand side is `null` or `undefined`.\n\n#### Scenarios\n\n- **If  is passed in (not null/undefined):**\n  - The button will call  when clicked.\n\n- **If  is not passed in (is null/undefined):**\n  - The button will call  when clicked.\n\n### Gotcha\n\n- If  is passed as `null` or `undefined`, the default will be used.\n- If  is passed as `false`, `0`, or an empty string, those values will be used (which would cause an error if they're not functions). So, make sure  is either a function or not passed at all.\n\n### Suggestion\n\nIf you want to be extra safe and ensure only functions are called, you can use a type check:\n\n"
+            }
+          ],
+          "toolCallRounds": [
+            {
+              "response": "Great question! Let's break down the code and its behavior:\n\n```tsx\n<button\n  onClick={() =>\n    (onDeleteBooking ?? handleDeleteBooking)(booking.id)\n  }\n  // ...other props\n>\n  <Trash2 className=\"w-4 h-4\" />\n</button>\n```\n\n### How it works\n\n- **onDeleteBooking**: This is a prop that may or may not be passed to your component.\n- **handleDeleteBooking**: This is your default handler defined in the component.\n\nThe expression `(onDeleteBooking ?? handleDeleteBooking)` uses the [nullish coalescing operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing_operator) (`??`). This operator returns the right-hand side if the left-hand side is `null` or `undefined`.\n\n#### Scenarios\n\n- **If `onDeleteBooking` is passed in (not null/undefined):**\n  - The button will call `onDeleteBooking(booking.id)` when clicked.\n\n- **If `onDeleteBooking` is not passed in (is null/undefined):**\n  - The button will call `handleDeleteBooking(booking.id)` when clicked.\n\n### Gotcha\n\n- If `onDeleteBooking` is passed as `null` or `undefined`, the default will be used.\n- If `onDeleteBooking` is passed as `false`, `0`, or an empty string, those values will be used (which would cause an error if they're not functions). So, make sure `onDeleteBooking` is either a function or not passed at all.\n\n### Suggestion\n\nIf you want to be extra safe and ensure only functions are called, you can use a type check:\n\n````tsx\n// ...existing code...\n<button\n  onClick={() =>\n    (typeof onDeleteBooking === \"function\"\n      ? onDeleteBooking\n      : handleDeleteBooking)(booking.id)\n  }\n  // ...other props\n>\n  <Trash2 className=\"w-4 h-4\" />\n</button>\n// ...existing code...\n````\n\nThis ensures that only valid functions are called.\n\nLet me know if you want a deeper explanation or further improvements!",
+              "toolCalls": [],
+              "toolInputRetry": 0,
+              "id": "b128cc52-12df-4e7f-b397-157da430009f"
+            }
+          ],
+          "modelMessageId": "6af805c0-2dd1-46a9-b3e5-51f2a0059caa",
+          "responseId": "d2cb1b25-6b5e-4282-a942-f6875534d4c1",
+          "sessionId": "91bb9bc2-6251-4046-bc78-635e26cea4e8",
+          "agentId": "github.copilot.editor",
+          "command": "explain"
+        },
+        "details": "GPT-4.1 • 1x"
+      },
+      "responseMarkdownInfo": [
+        {
+          "suggestionId": "sgt-36934aa0-d48b-429b-bd4a-a707f00a796d"
+        }
+      ],
+      "followups": [],
+      "isCanceled": false,
+      "agent": {
+        "extensionId": {
+          "value": "GitHub.copilot-chat",
+          "_lower": "github.copilot-chat"
+        },
+        "extensionVersion": "0.31.4",
+        "publisherDisplayName": "GitHub",
+        "extensionPublisherId": "GitHub",
+        "extensionDisplayName": "GitHub Copilot Chat",
+        "id": "github.copilot.editor",
+        "description": "Ask or edit in context",
+        "when": "!config.inlineChat.enableV2 && !config.github.copilot.chat.advanced.inlineChat2",
+        "metadata": {
+          "themeIcon": {
+            "id": "copilot"
+          },
+          "hasFollowups": false,
+          "supportIssueReporting": false
+        },
+        "name": "Copilot",
+        "fullName": "GitHub Copilot",
+        "isDefault": true,
+        "locations": [
+          "editor"
+        ],
+        "modes": [
+          "ask"
+        ],
+        "slashCommands": [
+          {
+            "name": "generate",
+            "description": "Generate new code",
+            "disambiguation": [
+              {
+                "category": "generate",
+                "description": "Generate new code",
+                "examples": [
+                  "Add a function that returns the sum of two numbers"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "edit",
+            "description": "Edit the selected code in your active editor",
+            "disambiguation": [
+              {
+                "category": "edit",
+                "description": "Make changes to existing code",
+                "examples": [
+                  "Change this method to use async/await"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "doc",
+            "description": "Add documentation comment for this symbol",
+            "disambiguation": [
+              {
+                "category": "doc",
+                "description": "Add documentation comment for this symbol",
+                "examples": [
+                  "Add jsdoc to this method"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "fix",
+            "description": "Propose a fix for the problems in the selected code",
+            "disambiguation": [
+              {
+                "category": "fix",
+                "description": "Propose a fix for the problems in the selected code",
+                "examples": [
+                  "There is a problem in this code. Rewrite the code to show it with the bug fixed."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "explain",
+            "description": "Explain how the code in your active editor works",
+            "disambiguation": [
+              {
+                "category": "explain",
+                "description": "Explain how the code in your active editor works",
+                "examples": [
+                  "Write an explanation for the code above as paragraphs of text."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "tests",
+            "description": "Generate unit tests for the selected code",
+            "disambiguation": [
+              {
+                "category": "tests",
+                "description": "Generate unit tests for the selected code. The user does not want to fix their existing tests.",
+                "examples": [
+                  "Write a set of detailed unit test functions for the code above."
+                ]
+              }
+            ]
+          }
+        ],
+        "disambiguation": [
+          {
+            "category": "unknown",
+            "description": "Intent of this command is unclear or is not related to information technologies",
+            "examples": [
+              "Add a dog to this comment."
+            ]
+          }
+        ]
+      },
+      "slashCommand": {
+        "name": "explain",
+        "description": "Explain how the code in your active editor works",
+        "disambiguation": [
+          {
+            "category": "explain",
+            "description": "Explain how the code in your active editor works",
+            "examples": [
+              "Write an explanation for the code above as paragraphs of text."
+            ]
+          }
+        ]
+      },
+      "contentReferences": [],
+      "codeCitations": [],
+      "timestamp": 1759567012341,
+      "modelId": "copilot/gpt-4.1"
+    }
+  ],
+  "sessionId": "87bc3f13-f979-42a0-9772-ed6f9b164fc5",
+  "creationDate": 1759566621999,
+  "isImported": false,
+  "lastMessageDate": 1759567012341
+}

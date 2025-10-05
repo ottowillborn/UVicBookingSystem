@@ -334,7 +334,7 @@ describe('BookingsService', () => {
       const [sql, params] = mockPool.query.mock.calls[0];
 
       // Expect the SQL to match the service implementation: DELETE by id only
-      expect(sql).toMatch(/DELETE FROM bookings/i);
+      expect(sql).toMatch(/UPDATE bookings/i);
       // REMOVED: AND user_id = $2 check
       expect(sql).toMatch(/WHERE\s+id\s*=\s*\$1/i);
       // Expect only the booking ID as a parameter
@@ -357,7 +357,7 @@ describe('BookingsService', () => {
       const [sql, params] = mockPool.query.mock.calls[0];
 
       // Ensure the query structure is still correct for the call
-      expect(sql).toMatch(/DELETE FROM bookings/i);
+      expect(sql).toMatch(/UPDATE bookings/i);
       expect(sql).toMatch(/WHERE\s+id\s*=\s*\$1/i);
       expect(params).toEqual([BOOKING_ID + 1]);
 
