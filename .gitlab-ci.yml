@@ -10,6 +10,10 @@ variables:
   # Example: build images with a tag like registry.gitlab.com/namespace/project/service:branch
   IMAGE_TAG: $CI_COMMIT_REF_SLUG
 
+before_script:
+  - docker system prune -af --volumes
+  - docker builder prune -af
+
 build_job:
   stage: build
   script:

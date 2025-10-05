@@ -40,6 +40,13 @@ export const AdminHome: React.FC = () => {
         View All Bookings
       </button>
 
+      <button
+        onClick={() => navigate('/admin/audit-trail')} 
+        style={buttonStyle('#3b82f6', '#06b6d4')}
+      >
+        Audit Trail
+      </button>
+
       <button onClick={handleLogout} style={buttonStyle('#ef4444', '#f59e42')}>
         Log Out
       </button>
