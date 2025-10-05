@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import { api } from "../lib/api";
 import { decodeClaims } from "../lib/auth";
+import { useErrorModal } from "../hooks/UseErrorModal";
+import { useConfirmModal } from "../hooks/useConfirmModal";
 
 // Different from Booking type as it includes user email and room name
 interface AdminBooking {
@@ -38,7 +40,6 @@ export default function AdminBookingView() {
 
   // Now holds the filtered list to be displayed.
   const [bookingsLoading, setBookingsLoading] = useState(false);
-  const [bookingsError, setBookingsError] = useState<string | null>(null);
 
   // Date/Filter state for admin view
   const [filterDate, setFilterDate] = useState<string>("");
@@ -49,6 +50,9 @@ export default function AdminBookingView() {
     return isoTime.substring(11, 16);
   };
 
+  const { showError, ErrorModal } = useErrorModal();
+  const { showConfirm, ConfirmModal } = useConfirmModal();
+
   useEffect(() => {
     // Only proceed with the fetch if the role is 'admin'.
     if (role !== "admin") return;
@@ -56,7 +60,6 @@ export default function AdminBookingView() {
     let ignore = false;
     (async () => {
       setBookingsLoading(true);
-      setBookingsError(null);
       try {
         const params: any = { includeMasked: "false" };
         // Fetch data
@@ -104,7 +107,7 @@ export default function AdminBookingView() {
         if (!ignore) setAllBookingsRaw(sortedData);
       } catch (e: any) {
         if (!ignore)
-          setBookingsError(
+          showError(
             e?.response?.data?.message || "Failed to load all bookings"
           );
       } finally {
@@ -155,16 +158,19 @@ export default function AdminBookingView() {
 
   // The handleDeleteBooking handler must now update allBookingsRaw
   const handleDeleteBooking = async (id: string) => {
-    if (
-      !window.confirm(
-        "ADMIN ACTION: Are you sure you want to PERMANENTLY delete this booking?"
-      )
-    )
-      return;
-    try {
-      await api.delete(`/bookings/${id}`);
-      //TODO: add delete functionality once backend supports it
-    } catch (e: any) {}
+    showConfirm(
+      "ADMIN ACTION: Are you sure you want to PERMANENTLY delete this booking?",
+      "Delete Booking",
+      async () => {
+        try {
+          await api.delete(`/bookings/${id}`);
+          setAllBookingsRaw(prev => prev.filter(b => b.id !== id))
+          //TODO: add delete functionality once backend supports it
+        } catch (e: any) {
+          showError(e?.response?.data?.message || "Failed to delete booking", "Delete error");
+        }
+      }
+    );
   };
 
   const handleLogout = () => {
@@ -174,6 +180,10 @@ export default function AdminBookingView() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      {/* Error Modal */}
+      {ErrorModal}
+      {/* Confirmation Modal */}
+      {ConfirmModal}
       {/* Rest of Header */}
       <header className="bg-white shadow-sm border-b border-gray-200">
         <div className="max-w-screen-2xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
@@ -233,15 +243,6 @@ export default function AdminBookingView() {
             {isFiltered ? `Bookings for ${filterDate}` : "All Bookings"} (
             {filteredBookings.length})
           </h2>
-
-          {bookingsError && (
-            <div
-              className="p-4 mb-4 text-sm text-red-700 bg-red-100 rounded-lg"
-              role="alert"
-            >
-              <span className="font-medium">Error:</span> {bookingsError}
-            </div>
-          )}
 
           {bookingsLoading ? (
             <div className="flex items-center justify-center p-8 text-gray-500">

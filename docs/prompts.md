@@ -372,7 +372,9 @@ mockPool.query.mockResolvedValueOnce({ rows: fakeRows });
 ```
 
 ## Prompt 8.1 With Gemini:
+
 ### Prompt:
+
 """
 I have the current tests for creating bookings
 ...
@@ -381,73 +383,87 @@ I would like to add testing for updating and deleting bookings, using the follow
 and the following db query functions
 ...
 """
+
 ### Response
+
 ```ts
-describe('deleteBooking', () => {
-    const OWNER_ID = 100;
-    const BOOKING_ID = 5;
+describe("deleteBooking", () => {
+  const OWNER_ID = 100;
+  const BOOKING_ID = 5;
 
-    it('successfully deletes a booking owned by the user', async () => {
-      // Setup
-      // DELETE query result (rowCount=1)
-      mockPool.query.mockResolvedValueOnce({ command: 'DELETE', rowCount: 1, rows: [] });
-
-      // Trigger
-      const result = await service.deleteBooking(OWNER_ID, BOOKING_ID);
-
-      // Validation
-      expect(mockPool.query).toHaveBeenCalledTimes(1);
-      const [sql, params] = mockPool.query.mock.calls[0];
-
-      expect(sql).toMatch(/DELETE FROM bookings/i);
-      expect(sql).toMatch(/WHERE\s+id\s*=\s*\$1\s+AND\s+user_id\s*=\s*\$2/i);
-      expect(params).toEqual([BOOKING_ID, OWNER_ID]);
-
-      // The service returns the indexed result, which is undefined for DELETE operations
-      expect(result).toBeUndefined();
+  it("successfully deletes a booking owned by the user", async () => {
+    // Setup
+    // DELETE query result (rowCount=1)
+    mockPool.query.mockResolvedValueOnce({
+      command: "DELETE",
+      rowCount: 1,
+      rows: [],
     });
 
-    it('does nothing if the user tries to delete a booking they do not own (0 rows deleted)', async () => {
-      const ANOTHER_USER_ID = 999;
-      // Mock the query to return rowCount = 0 (0 rows deleted because user_id did not match)
-      mockPool.query.mockResolvedValueOnce({ command: 'DELETE', rowCount: 0, rows: [] });
+    // Trigger
+    const result = await service.deleteBooking(OWNER_ID, BOOKING_ID);
 
-      // Trigger
-      const result = await service.deleteBooking(ANOTHER_USER_ID, BOOKING_ID);
+    // Validation
+    expect(mockPool.query).toHaveBeenCalledTimes(1);
+    const [sql, params] = mockPool.query.mock.calls[0];
 
-      // Validation
-      expect(mockPool.query).toHaveBeenCalledTimes(1);
-      const [sql, params] = mockPool.query.mock.calls[0];
+    expect(sql).toMatch(/DELETE FROM bookings/i);
+    expect(sql).toMatch(/WHERE\s+id\s*=\s*\$1\s+AND\s+user_id\s*=\s*\$2/i);
+    expect(params).toEqual([BOOKING_ID, OWNER_ID]);
 
-      // Query should still be called with the wrong user ID
-      expect(params).toEqual([BOOKING_ID, ANOTHER_USER_ID]);
-
-      // The result is undefined as no row was returned/affected for the user, but the delete query returned a successful but empty result object
-      expect(result).toBeUndefined();
-    });
-
-    it('surfaces DB errors during deletion', async () => {
-      // Setup
-      const pgErr = Object.assign(new Error('db delete failed'), { code: 'P0001' });
-      mockPool.query.mockRejectedValueOnce(pgErr);
-
-      // Validation (Rejects)
-      await expect(service.deleteBooking(OWNER_ID, BOOKING_ID)).rejects.toBe(pgErr);
-      expect(mockPool.query).toHaveBeenCalledTimes(1);
-    });
+    // The service returns the indexed result, which is undefined for DELETE operations
+    expect(result).toBeUndefined();
   });
+
+  it("does nothing if the user tries to delete a booking they do not own (0 rows deleted)", async () => {
+    const ANOTHER_USER_ID = 999;
+    // Mock the query to return rowCount = 0 (0 rows deleted because user_id did not match)
+    mockPool.query.mockResolvedValueOnce({
+      command: "DELETE",
+      rowCount: 0,
+      rows: [],
+    });
+
+    // Trigger
+    const result = await service.deleteBooking(ANOTHER_USER_ID, BOOKING_ID);
+
+    // Validation
+    expect(mockPool.query).toHaveBeenCalledTimes(1);
+    const [sql, params] = mockPool.query.mock.calls[0];
+
+    // Query should still be called with the wrong user ID
+    expect(params).toEqual([BOOKING_ID, ANOTHER_USER_ID]);
+
+    // The result is undefined as no row was returned/affected for the user, but the delete query returned a successful but empty result object
+    expect(result).toBeUndefined();
+  });
+
+  it("surfaces DB errors during deletion", async () => {
+    // Setup
+    const pgErr = Object.assign(new Error("db delete failed"), {
+      code: "P0001",
+    });
+    mockPool.query.mockRejectedValueOnce(pgErr);
+
+    // Validation (Rejects)
+    await expect(service.deleteBooking(OWNER_ID, BOOKING_ID)).rejects.toBe(
+      pgErr
+    );
+    expect(mockPool.query).toHaveBeenCalledTimes(1);
+  });
+});
 ```
 
 ## Prompt 8.2 With Gemini:
+
 ### Prompt: Please add the booking conflict check to the updateBooking endpoint:
- ```ts
+
+```ts
 async createBooking(user_id: number, dto: DtoBooking) {
         BookingsService.validate(dto);
 
-        
-        // conflict check to prevent double bookings
-        const conflictQuery = `
-            SELECT id
+// conflict check to prevent double bookings
+        const conflictQuery = `            SELECT id
             FROM bookings
             WHERE room_id = $1
             AND day = $4
@@ -462,12 +478,12 @@ async createBooking(user_id: number, dto: DtoBooking) {
                     -- (start_time <= $2 AND end_time >= $3)
             )
             LIMIT 1;
-        `;
+       `;
 
-        // query for any conflicting bookings
+// query for any conflicting bookings
         const { rows: conflictRows } = await this.pool.query(conflictQuery, [dto.room_id, dto.start_time, dto.end_time, dto.day]);
 
-        if (conflictRows.length > 0) {
+if (conflictRows.length > 0) {
             // A conflicting booking was found. Throw an error.
             throw new ConflictException('The requested time slot for this room is already booked.');
         }
@@ -479,10 +495,10 @@ async createBooking(user_id: number, dto: DtoBooking) {
         )).rows[0];
     }
 
-    async updateBooking(user_id: number, dto: DtoBooking) {
+async updateBooking(user_id: number, dto: DtoBooking) {
         BookingsService.validate(dto);
 
-        return (await this.pool.query(`
+return (await this.pool.query(`
             UPDATE bookings
             SET
                 room_id = $1,
@@ -497,9 +513,12 @@ async createBooking(user_id: number, dto: DtoBooking) {
             [dto.room_id, dto.title, dto.day, dto.start_time, dto.end_time, dto.id, user_id]
         )).rows[0];
     }
+
 ```
+
 ### Response:
-``` ts
+
+```ts
  async updateBooking(user_id: number, dto: DtoBooking) {
         BookingsService.validate(dto);
 
@@ -519,7 +538,7 @@ async createBooking(user_id: number, dto: DtoBooking) {
                 -- New booking completely contains an existing booking
                 OR (start_time >= $2 AND end_time <= $3)
                 -- Existing booking completely contains the new booking (This case is covered by the first three, but including it for completeness/clarity)
-                OR (start_time <= $2 AND end_time >= $3) 
+                OR (start_time <= $2 AND end_time >= $3)
             )
             LIMIT 1;
         `;
@@ -549,118 +568,120 @@ async createBooking(user_id: number, dto: DtoBooking) {
     }
 ```
 
-## Prompt 9.1 With Claude:
-### Prompt: I want to add logs for booking transactions in this web application. The admin will be able to see them later.  Should I add a logger to the controller or the service?  
-For logging booking transactions that admins will review later, you should add the logger to the service layer (BookingsService). Here's why:  
-Reasons to Log in the Service Layer
+## Prompt 9.1 With ChatGtp: Error message modal
 
-Business Logic Layer: The service contains the actual business operations (create, update, delete bookings). Logging here captures what actually happened in your system, not just what was requested.  
-Single Source of Truth: If you ever add other ways to modify bookings (background jobs, admin tools, migrations), they'll all go through the service and be logged consistently.  
-Database Transaction Context: You can log right after successful database operations, ensuring you only log transactions that actually completed.  
-Cleaner Separation: Controllers handle HTTP concerns (authentication, validation, routing), while services handle business logic and side effects like logging.    
+### Prompt:
 
-...
+right now I use alert() to show error messages for booking a timeslot that is already reserved in front end. instead make a modal for me to use so I can alter the "localhost:3000 says" title to "Booking Error"
 
-Log files would involve less code change.
-For your MVP, you can use the existing NestJS Logger (which I showed in the previous example). This requires:
+### Response
 
-Adding private readonly logger = new Logger(BookingsService.name); to your service
-Adding 3 log statements (one in each method: create, update, delete)
+```ts
+import { useState } from "react";
 
-That's it. Total of about 4-5 lines of code.
+function BookingForm() {
+  const [error, setError] = useState<string | null>(null);
 
-... 
-
-``` ts
-
-// logs.controller.ts
-import { Controller, Get, UseGuards, Req, HttpException, HttpStatus } from '@nestjs/common';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-import * as fs from 'fs/promises';
-import * as path from 'path';
-
-@Controller('logs')
-@UseGuards(JwtAuthGuard)
-export class LogsController {
-  @Get('audit')
-  async getAuditLogs(@Req() req: any) {
-    // Check for Administrator Permission
-    const userRole = req.user.permission;
-    if (userRole !== 'admin') {
-      throw new HttpException(
-        'Forbidden: Only administrators can access logs.',
-        HttpStatus.FORBIDDEN,
-      );
+  const handleBooking = async () => {
+    // imagine API call here
+    const alreadyBooked = true;
+    if (alreadyBooked) {
+      setError("The requested time slot for this room is already booked.");
     }
+  };
 
-    try {
-      const logPath = path.join(process.cwd(), 'logs', 'app.log');
-      const logContent = await fs.readFile(logPath, 'utf-8');
-      return logContent;
-    } catch (error) {
-      throw new HttpException(
-        'Log file not found or cannot be read',
-        HttpStatus.NOT_FOUND,
-      );
-    }
-  }
+  return (
+    <>
+      {error && (
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+          <div className="bg-white rounded-lg shadow-lg p-6 w-96">
+            <h2 className="text-lg font-bold text-red-600 mb-4">
+              Booking error
+            </h2>
+            <p className="mb-4">{error}</p>
+            <button
+              className="px-4 py-2 bg-red-500 text-white rounded"
+              onClick={() => setError(null)}
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* your booking form */}
+      <button
+        onClick={handleBooking}
+        className="px-4 py-2 bg-blue-500 text-white rounded"
+      >
+        Try Booking
+      </button>
+    </>
+  );
 }
 ```
 
-``` ts 
+## Prompt 9.2 With ChatGtp: Error message modal
 
-import { LogsController } from './logs/logs.controller';
+### Prompt:
 
-@Module({
-  controllers: [BookingsController, LogsController, /* other controllers */],
-  // ...
-})
-export class AppModule {}
+How can I move this modal to a seperate file so it can be reused
 
+### Response
 
-```
+```ts
+import { ReactNode } from "react";
 
-``` ts
-
-const fetchLogs = async () => {
-  setLoading(true);
-  setError(null);
-  try {
-    // Use your API instance which already points to the backend
-    const { data } = await api.get("/logs/audit", {
-      responseType: "text",
-    });
-    setLogs(data);
-  } catch (e: any) {
-    setError(
-      e?.response?.data?.message || "Failed to load audit logs"
-    );
-  } finally {
-    setLoading(false);
-  }
+type ModalProps = {
+  open: boolean;
+  title?: string;
+  children: ReactNode;
+  onClose: () => void;
+  confirmLabel?: string;
 };
 
+export default function Modal({
+  open,
+  title,
+  children,
+  onClose,
+  confirmLabel = "OK",
+}: ModalProps) {
+  if (!open) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center">
+      <div className="absolute inset-0 bg-black/50" />
+      <div className="relative bg-white rounded-lg shadow-lg w-[22rem] p-6">
+        {title && <h2 className="text-lg font-semibold mb-3">{title}</h2>}
+        <div className="mb-4">{children}</div>
+        <button
+          className="w-full px-4 py-2 rounded bg-blue-600 text-white"
+          onClick={onClose}
+        >
+          {confirmLabel}
+        </button>
+      </div>
+    </div>
+  );
+}
 ```
 
-``` ts
-const fetchLogs = async () => {
-  setLoading(true);
-  setError(null);
-  try {
-    // Use your API instance which already points to the backend
-    const { data } = await api.get("/logs/audit", {
-      responseType: "text",
-    });
-    setLogs(data);
-  } catch (e: any) {
-    setError(
-      e?.response?.data?.message || "Failed to load audit logs"
-    );
-  } finally {
-    setLoading(false);
-  }
-};
+Use like this
 
+```ts
+<Modal
+  open={!!createBookingError}
+  title="Booking error"
+  onClose={() => setCreateBookingError(null)}
+  confirmLabel="OK"
+>
+  {createBookingError}
+</Modal>
 ```
 
-^^^ This along with modifying a start script to build log directory, and the front end buttons to display made it to view audit trail for Admin users.
+By using this import at top
+
+```ts
+import Modal from "./modal/modal";
+```
