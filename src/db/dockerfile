@@ -1,4 +1,4 @@
-FROM public.ecr.aws/docker/library/postgres:latest
+FROM postgres:latest
 
 ENV POSTGRES_DB=bookings
 ENV POSTGRES_USER=dev
