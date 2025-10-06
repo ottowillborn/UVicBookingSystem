@@ -21,6 +21,10 @@ export type AdminBooking = {
     end_time: Date;
 };
 
+/**
+ * Middleman between the endpoints and the database.
+ * Responsible for creating, fetching, updating, and deleting bookings.
+ */
 @Injectable()
 export class BookingsService {
     private readonly logger = new Logger(BookingsService.name);
@@ -47,6 +51,11 @@ export class BookingsService {
         });
     }
 
+    /**
+     * Fetch all bookings made by a given user.
+     * @param user_id owner of the booking
+     * @returns List of booking DTOs
+     */
     async findByUser(user_id: number): Promise<Booking[]> {
         const query = `
             SELECT
@@ -79,6 +88,10 @@ export class BookingsService {
         });
     }
 
+    /**
+     * Fetches all bookings from the database.
+     * @returns List of booking DTOs
+     */
     async findAll(): Promise<AdminBooking[]> {
         // Query to get all bookings with user emails and room names
         const query = `
@@ -115,6 +128,12 @@ export class BookingsService {
         );
     }
 
+    /**
+     * Creates a new booking.
+     * @param user_id booking owner
+     * @param dto new booking dto from frontend
+     * @returns the new booking dto as fetched from postgres
+     */
     async createBooking(user_id: number, dto: DtoBooking) {
         BookingsService.validate(dto);
 
@@ -160,6 +179,12 @@ export class BookingsService {
         return result;
     }
 
+    /**
+     * Update a booking's parameters.
+     * @param user_id owner of the booking
+     * @param dto current booking dto
+     * @returns the updated booking dto
+     */
     async updateBooking(user_id: number, dto: DtoBooking) {
         BookingsService.validate(dto);
 
@@ -206,6 +231,11 @@ export class BookingsService {
         return result;
     }
 
+    /**
+     * Fetch the owner of a booking.
+     * @param booking_id booking to query
+     * @returns `user_id` of the owner
+     */
     async fetchBookingOwner(booking_id: number) {
         return (await this.pool.query(`
             SELECT user_id
@@ -216,6 +246,11 @@ export class BookingsService {
         )).rows[0].user_id;
     }
 
+    /**
+     * Delete a booking by its id.
+     * @param booking_id id of the booking
+     * @returns the booking deleted
+     */
     async deleteBooking(booking_id: number) {
         const result = (await this.pool.query(`
             UPDATE bookings
