@@ -23,8 +23,8 @@ Error handling
 E.g. Calling the View Timeslots endpoint will check if the user is authorized then return a list of all available time slots for the given time range.
 
 ### Performance Tests
-Framework / tool: Jmeter
-Performance tests will help find how the applications handle various loads and what the limits of the system are. This will help us specifically with Scenario 3 as it is time related. While this can also be done by firing off a single request, this would not be a regular load of the systems so the response time would not be as valuable. Jmeter can easily spin up multiple threads and keep track of reporting to easily analyze results. 
+Framework / tool: ~~Jmeter~~ K6 (For moderntiy and ease of use)  
+Performance tests will help find how the applications handle various loads and what the limits of the system are. This will help us specifically with Scenario 3 as it is time related. While this can also be done by firing off a single request, this would not be a regular load of the systems so the response time would not be as valuable. ~~Jmeter~~ K6 can easily spin up multiple ~~threads~~ virtual users and keep track of reporting to easily analyze results. 
 
 Key risk to test against:
 High number of concurrent users
