@@ -9,7 +9,7 @@ This is our cycle 1 rendition of a web application used to facilitate UVic room 
 | V00953791 | Otto Willborn    |
 | V00975436 | Markus Swoveland |
 
-## Starting all services
+## ⚙️ Starting All Services
 
 first navigate to the source directory:
 
@@ -27,7 +27,7 @@ the `-d` flag indicates logging to the background; remove this flag to view logs
 
 now you can connect to the frontend server on `http://localhost:3000/`
 
-## Stopping all services
+## 🛑 Stopping All Services
 
 within the `src` directory, simply run
 
@@ -35,7 +35,7 @@ within the `src` directory, simply run
 group_7_proj/src> docker compose down
 ```
 
-## Running backend tests
+## 🧪 Running Backend Tests
 
 **All commands must be run from `src` directory**
 
@@ -67,7 +67,7 @@ group_7_proj/src> docker compose run backend npm run test
 group_7_proj/src> docker compose down db
 ```
 
-## Running performance tests
+## 🏎️ Running Performance Tests
 
 1. Start all services as dictated above
 
@@ -79,7 +79,7 @@ docker compose run --rm k6 run /scripts/test_api_performance.js
 
 to run performance tests locally
 
-## Using Swagger
+## 💃 Using Swagger
 
 1. Start all services as dictated above.
 
