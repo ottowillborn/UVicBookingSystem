@@ -20,7 +20,7 @@ services:
     depends_on:
       - db
   k6:
-    image: public.ecr.aws/bitnami/grafana-k6:latest
+    image: grafana/k6:latest
     working_dir: /scripts
     volumes:
       - ${PWD}/tests/performance:/scripts
