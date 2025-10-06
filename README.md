@@ -73,7 +73,7 @@ group_7_proj/src> docker compose down db
 
 2. Then use
 
-```
+```bash
 docker compose run --rm k6 run /scripts/test_api_performance.js
 ```
 
@@ -83,7 +83,7 @@ to run performance tests locally
 
 1. Start all services as dictated above.
 
-2. Open "localhost:4000/api-docs" in browser
+2. Open [localhost:4000/api-docs](localhost:4000/api-docs) in browser
 
 3. To use end-points with JWT auth:
 
