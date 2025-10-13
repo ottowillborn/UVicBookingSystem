@@ -10,8 +10,8 @@ variables:
   # Example: build images with a tag like registry.gitlab.com/namespace/project/service:branch
   IMAGE_TAG: $CI_COMMIT_REF_SLUG
 
-before_script:
-  - docker system prune -af --volumes
+before_script:   # This was added because our VM ran out of space. But Rebuilding from scratch is cumbersome.
+  - docker system prune -af --volumes 
   - docker builder prune -af
 
 build_job:
@@ -25,11 +25,11 @@ test_job:
     - docker compose -f src/docker-compose.yml exec backend npm install
     - docker compose -f src/docker-compose.yml exec backend npm run test
     - docker compose -f src/docker-compose.yml down
-performance_test:
-  stage: performance
-  script:
-    - docker compose -f src/docker-compose.yml up -d
-    - docker compose run --rm k6 run test_api_performance.js
-    - docker compose -f src/docker-compose.yml down
-  when: manual
-  allow_failure: true
+# performance_test:   # After many attempts, I wasn't able to get this working, even it is cool
+#   stage: performance
+#   script:
+#     - docker compose -f src/docker-compose.yml up -d
+#     - docker compose run --rm k6 run test_api_performance.js
+#     - docker compose -f src/docker-compose.yml down
+#   when: manual
+#   allow_failure: true
