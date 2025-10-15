@@ -22,19 +22,19 @@ graph TD
         DbNode["PostgreSQL"]
     end
 
-    ClientApp -- "API Requests" --> AppModule
+    ClientApp -. "API Requests" .-> AppModule
 
-    AppModule -- imports --> AuthModule
-    AppModule -- imports --> UsersModule
-    AppModule -- imports --> BookingsModule
-    AppModule -- imports --> RoomsModule
+    AppModule -. "imports" .-> AuthModule
+    AppModule -. "imports" .-> UsersModule
+    AppModule -. "imports" .-> BookingsModule
+    AppModule -. "imports" .-> RoomsModule
 
-    AuthModule -- depends on --> UsersModule
-    AuthModule -- uses --> JwtPassportModule
+    AuthModule -. "depends on" .-> UsersModule
+    AuthModule -. "uses" .-> JwtPassportModule
 
-    UsersModule -- uses --> DbAccessModule
-    BookingsModule -- uses --> DbAccessModule
-    RoomsModule -- uses --> DbAccessModule
+    UsersModule -. "uses" .-> DbAccessModule
+    BookingsModule -. "uses" .-> DbAccessModule
+    RoomsModule -. "uses" .-> DbAccessModule
 
-    DbAccessModule -- "manages connection to" --> Database
+    DbAccessModule -. "manages connection to" .-> DbNode
 ```
