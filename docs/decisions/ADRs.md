@@ -57,5 +57,6 @@ Context: Where to place DTO classes in the backend for database objects.
 | Maintainability | Spread amongst services | closer to the relevant service syntactically | modifications to db schema require modifying multiple files |
 
 
-Decision: We will place all DTO classes in a central `db` module.
-Current status: Accepted
+Decision: We will place all DTO classes in a central `data` folder in the backend.
+Current status: Revised  
+Consequences: Central location to find all DTO's, some searching might be required to find the desired DTO.
