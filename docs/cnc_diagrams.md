@@ -1,6 +1,6 @@
 # User Creation and Login Process Diagrams
 
-Here are the diagrams for the user creation (sign-up) and login (sign-in) processes.
+This file lists Component and Connector diagrams for key processes in the application.
 
 ## Component & Connector Diagram
 
