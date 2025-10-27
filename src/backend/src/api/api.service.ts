@@ -32,4 +32,22 @@ export class ApiService {
 
         return { apiKey: result.rows[0].api_key };
     }
+
+    async hasApiKey(userId: string): Promise<{ hasKey: boolean }> {
+        const result = await this.pool.query(`
+            SELECT api_key
+            FROM users
+            WHERE id = $1;
+        `, [userId]);
+
+        if (result.rowCount === 0) {
+            this.logger.warn(`User with ID ${userId} not found when checking API key.`);
+            throw new Error('User not found');
+        }
+
+        const hasKey = result.rows[0].api_key !== null;
+
+        this.logger.log(`Check: User ${userId}  has API Key = ${hasKey}`);
+        return { hasKey: hasKey };
+    }
 }

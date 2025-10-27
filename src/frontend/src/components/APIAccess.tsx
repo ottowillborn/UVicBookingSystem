@@ -65,7 +65,7 @@ function GenerateApiKeyWidget() {
 
     // Backend routes (generated in ApiController)
     const GENERATE_ENDPOINT = '/api/generate-key'; // POST
-    const STATUS_ENDPOINT = '/api/status';         // GET (placeholder until implemented)
+    const STATUS_ENDPOINT = '/api/has-key';         // GET (placeholder until implemented)
     const REVOKE_ENDPOINT = '/api/revoke-key';     // DELETE (placeholder until implemented)
 
     useEffect(() => {
@@ -74,9 +74,11 @@ function GenerateApiKeyWidget() {
                 const res = await api.get(STATUS_ENDPOINT);
                 const has = Boolean(res?.data?.hasKey ?? res?.data?.exists ?? res?.data?.has_api_key);
                 setHasExisting(has);
+                console.log('API key existence status:', has);
             } catch {
                 // If status endpoint not implemented yet, assume unknown -> hide revoke until generated
                 setHasExisting(false);
+                console.log('Failed to fetch API key status; assuming no existing key.');
             }
         })();
     }, []);
