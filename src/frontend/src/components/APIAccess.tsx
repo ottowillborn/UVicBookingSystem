@@ -1,8 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { PageHeader } from "./PageHeader";
 import { decodeClaims } from '../lib/auth';  
 import { api } from '../lib/api';
-import { Key, ShieldCheck, Loader2, Clipboard, Eye, EyeOff, CheckCircle2 } from 'lucide-react';
+import { Key, ShieldCheck, Loader2, Clipboard, Eye, EyeOff, CheckCircle2, Trash2 } from 'lucide-react';
 
 type Role = 'staff' | 'registrar' | 'admin';
 
@@ -61,8 +61,24 @@ function GenerateApiKeyWidget() {
     const [accessKey, setAccessKey] = useState<string | null>(null);
     const [copied, setCopied] = useState(false);
     const [reveal, setReveal] = useState(false);
+    const [hasExisting, setHasExisting] = useState<boolean | null>(null);
 
     const GENERATE_ENDPOINT = '/api-keys/generate'; // adjust if backend differs
+    const STATUS_ENDPOINT = '/api-keys/status';     // should return { hasKey: boolean }
+    const REVOKE_ENDPOINT = '/api-keys';            // DELETE to revoke current key
+
+    useEffect(() => {
+        (async () => {
+            try {
+                const res = await api.get(STATUS_ENDPOINT);
+                const has = Boolean(res?.data?.hasKey ?? res?.data?.exists ?? res?.data?.has_api_key);
+                setHasExisting(has);
+            } catch {
+                // If status endpoint not implemented yet, assume unknown -> hide revoke until generated
+                setHasExisting(false);
+            }
+        })();
+    }, []);
 
     async function onGenerate() {
         setGenerating(true);
@@ -88,6 +104,21 @@ function GenerateApiKeyWidget() {
         setTimeout(() => setCopied(false), 2000);
     }
 
+    async function onRevoke() {
+        if (!(await Promise.resolve(window.confirm('Revoke and delete your current API key? This cannot be undone.')))) return;
+        setGenerating(true);
+        setError(null);
+        try {
+            await api.delete(REVOKE_ENDPOINT);
+            setAccessKey(null);
+            setHasExisting(false);
+        } catch (e: any) {
+            setError(e?.response?.data?.message || e?.message || 'Failed to revoke access key');
+        } finally {
+            setGenerating(false);
+        }
+    }
+
     return (
         <div>
             {error && (
@@ -109,6 +140,18 @@ function GenerateApiKeyWidget() {
                     )}
                     {generating ? 'Generating…' : 'Generate New Key'}
                 </button>
+
+                {(hasExisting || accessKey) && (
+                    <button
+                        onClick={onRevoke}
+                        disabled={generating}
+                        className="px-4 py-2 bg-white text-red-600 rounded-lg border border-red-300 hover:bg-red-50 disabled:opacity-60 flex items-center gap-2"
+                        title="Revoke/Delete existing key"
+                    >
+                        <Trash2 className="w-4 h-4" />
+                        Delete Key
+                    </button>
+                )}
 
                 {accessKey && (
                     <div className="w-full sm:w-auto flex-1 sm:flex-initial">
