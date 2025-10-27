@@ -50,4 +50,24 @@ export class ApiService {
         this.logger.log(`Check: User ${userId}  has API Key = ${hasKey}`);
         return { hasKey: hasKey };
     }
+
+    async deleteApiKey(userId: string): Promise<{ revoked: boolean }> {
+        const result = await this.pool.query(`
+            UPDATE 
+                users
+            SET 
+                api_key = NULL
+            WHERE 
+                id = $1
+            RETURNING *;
+        `, [userId]);
+        
+        if (result.rowCount === 0) {
+            this.logger.warn(`User with ID ${userId} not found when deleting API key.`);
+            throw new Error('User not found');
+        }
+        this.logger.log(`Revoked API key for user ${userId}`);
+        
+        return { revoked: true };
+    }
 }

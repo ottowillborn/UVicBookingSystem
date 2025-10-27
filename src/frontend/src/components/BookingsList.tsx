@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo, use } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import { Calendar, Trash2, Loader2, X, MapPin, Clock } from "lucide-react";
 import { api } from '../lib/api';           
 import { useErrorModal } from "../hooks/UseErrorModal";
@@ -218,7 +218,6 @@ export function BookingListView<T extends { id: string; day?: string; active?: b
                       </svg>
                     </span>
                     )}
-                    <p className="font-semibold text-gray-900">{(booking as any).title}</p>
                 </div>
                 <div className="mb-2 sm:mb-0">
                   <p className="font-semibold text-gray-900">{(booking as any).title}</p>
@@ -241,18 +240,6 @@ export function BookingListView<T extends { id: string; day?: string; active?: b
                   </p>
                 </div>
                 <div className="flex gap-3">
-                  {/* <button
-                    onClick={() => {setEditingBooking(editingBooking)}}
-                    className="p-2 text-blue-600 bg-white hover:bg-blue-100 rounded-lg transition-colors border border-blue-300"
-                    title="Edit Booking"
-                    disabled={!booking.active}
-                  >
-                    Pencil icon (Lucide)
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                      <path d="M12 20h9" />
-                      <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
-                    </svg>
-                  </button> */}
                   {booking.active ? (
                     <button
                       onClick={() =>

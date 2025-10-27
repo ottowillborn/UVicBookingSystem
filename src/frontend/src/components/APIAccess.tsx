@@ -3,6 +3,7 @@ import { PageHeader } from "./PageHeader";
 import { decodeClaims } from '../lib/auth';  
 import { api } from '../lib/api';
 import { Key, ShieldCheck, Loader2, Clipboard, Eye, EyeOff, CheckCircle2, Trash2 } from 'lucide-react';
+import { useConfirmModal } from "../hooks/useConfirmModal";
 
 type Role = 'staff' | 'registrar' | 'admin';
 
@@ -62,6 +63,7 @@ function GenerateApiKeyWidget() {
     const [copied, setCopied] = useState(false);
     const [reveal, setReveal] = useState(false);
     const [hasExisting, setHasExisting] = useState<boolean | null>(null);
+    const { showConfirm, ConfirmModal } = useConfirmModal();
 
     // Backend routes (generated in ApiController)
     const GENERATE_ENDPOINT = '/api/generate-key'; // POST
@@ -74,11 +76,9 @@ function GenerateApiKeyWidget() {
                 const res = await api.get(STATUS_ENDPOINT);
                 const has = Boolean(res?.data?.hasKey ?? res?.data?.exists ?? res?.data?.has_api_key);
                 setHasExisting(has);
-                console.log('API key existence status:', has);
             } catch {
                 // If status endpoint not implemented yet, assume unknown -> hide revoke until generated
                 setHasExisting(false);
-                console.log('Failed to fetch API key status; assuming no existing key.');
             }
         })();
     }, []);
@@ -108,22 +108,29 @@ function GenerateApiKeyWidget() {
     }
 
     async function onRevoke() {
-        if (!(await Promise.resolve(window.confirm('Revoke and delete your current API key? This cannot be undone.')))) return;
-        setGenerating(true);
-        setError(null);
-        try {
-            await api.delete(REVOKE_ENDPOINT);
-            setAccessKey(null);
-            setHasExisting(false);
-        } catch (e: any) {
-            setError(e?.response?.data?.message || e?.message || 'Failed to revoke access key');
-        } finally {
-            setGenerating(false);
-        }
+        showConfirm(
+            'Revoke and delete your current API key? This cannot be undone.',
+            'Delete API Key',
+            async () => {
+                setGenerating(true);
+                setError(null);
+                try {
+                    await api.delete(REVOKE_ENDPOINT);
+                    setAccessKey(null);
+                    setHasExisting(false);
+                } catch (e: any) {
+                    setError(e?.response?.data?.message || e?.message || 'Failed to revoke access key');
+                } finally {
+                    setGenerating(false);
+                }
+            }
+        );
     }
 
     return (
-        <div>
+        <>
+            {ConfirmModal}
+            <div>
             {error && (
                 <div className="p-3 mb-4 text-sm text-red-700 bg-red-100 rounded-lg" role="alert">
                     <span className="font-medium">Error:</span> {error}
@@ -182,6 +189,7 @@ function GenerateApiKeyWidget() {
                     </div>
                 )}
             </div>
-        </div>
+            </div>
+        </>
     );
 }
