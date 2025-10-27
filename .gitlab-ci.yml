@@ -1,5 +1,12 @@
 default: {}
 
+# Only create pipelines for pushes to main and MRs targeting main
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+    - when: never
+
 stages:
   - build
   - test
@@ -10,8 +17,8 @@ variables:
   # Example: build images with a tag like registry.gitlab.com/namespace/project/service:branch
   IMAGE_TAG: $CI_COMMIT_REF_SLUG
 
-before_script:   # This was added because our VM ran out of space. But Rebuilding from scratch is cumbersome.
-  - docker system prune -af --volumes 
+before_script: # This was added because our VM ran out of space. But Rebuilding from scratch is cumbersome.
+  - docker system prune -af --volumes
   - docker builder prune -af
 
 build_job:

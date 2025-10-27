@@ -1,41 +1,59 @@
 import React from "react";
-import { Calendar, User, Plus, LogOut } from "lucide-react";
+import { Calendar, User, Plus, LogOut, Home } from "lucide-react";
+import { useNavigate } from 'react-router-dom';
+import type { Booking } from "../types/models";
 
-type PageHeaderProps = {
+// Discriminated union for self-documenting, safe props
+type BaseHeaderProps = {
   role: string;
   title: string;
   selectedDate: string;
   setSelectedDate: (date: string) => void;
-  showRoomInfo?: boolean;
-  roomsLoading: boolean;    
+  roomsLoading: boolean;
   roomsError: string | null;
   bookingsLoading: boolean;
   bookingsError: string | null;
-  panelBookings: any[]; // Replace 'any' with your booking type if available
+  handleLogout: () => void;
+  // Whether to show date picker/clock area
+  setClock?: boolean;
+};
+
+type HeaderWithRoomInfo = BaseHeaderProps & {
+  showRoomInfo: true;
+  panelBookings: Booking[];
   showMyBookings: boolean;
   setShowMyBookings: (show: boolean) => void;
   setShowBookingModal: (show: boolean) => void;
-  handleLogout: () => void;
-  setClock: boolean;
 };
 
-export function PageHeader({
-  role,
-  title,
-  selectedDate,
-  setSelectedDate,
-  showRoomInfo = false,
-  roomsLoading,
-  roomsError,
-  bookingsLoading,
-  bookingsError,
-  panelBookings,
-  showMyBookings,
-  setShowMyBookings,
-  setShowBookingModal,
-  handleLogout,
-  setClock = true,
-}: PageHeaderProps) {
+type HeaderWithoutRoomInfo = BaseHeaderProps & {
+  showRoomInfo?: false;
+  // These are intentionally disallowed in this mode
+  panelBookings?: never;
+  showMyBookings?: never;
+  setShowMyBookings?: never;
+  setShowBookingModal?: never;
+};
+
+export type PageHeaderProps = HeaderWithRoomInfo | HeaderWithoutRoomInfo;
+
+export function PageHeader(props: PageHeaderProps) {
+  const {
+    role,
+    title,
+    selectedDate,
+    setSelectedDate,
+    roomsLoading,
+    roomsError,
+    bookingsLoading,
+    bookingsError,
+    handleLogout,
+  } = props;
+
+  const setClock = props.setClock ?? true;
+  const showRoomInfo = props.showRoomInfo === true;
+  const navigate = useNavigate();
+  const homePath = role === 'staff' ? '/bookings/staff' : (role === 'registrar' ? '/bookings/registrar' : '/admin');
   return (
     <header className="bg-white shadow-sm border-b border-gray-200">
       <div className="max-w-screen-2xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
@@ -75,20 +93,28 @@ export function PageHeader({
           </p>
         </div>
         <div className="flex gap-2 sm:gap-3">
+      {/* Go Home */}
+      <button
+        onClick={() => navigate(homePath)}
+        className="px-3 py-1.5 text-sm bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors flex items-center gap-2"
+      >
+        <Home className="w-4 h-4" />
+        Home
+      </button>
 
-            {showRoomInfo && (
+            {showRoomInfo && 'setShowMyBookings' in props && 'showMyBookings' in props && 'panelBookings' in props && (
                 <button
-                    onClick={() => setShowMyBookings(!showMyBookings)}
+                    onClick={() => props.setShowMyBookings(!props.showMyBookings)}
                     className="px-3 py-1.5 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
                 >
                     <User className="w-4 h-4" />
-                    {role === 'registrar' || role === 'admin' ? 'All Bookings' : 'My Bookings'} ({panelBookings.length})
+                    {role === 'registrar' || role === 'admin' ? 'All Bookings' : 'My Bookings'} ({props.panelBookings.length})
                 </button>
             )}
             
-            {showRoomInfo && role === 'staff' && (
+            {showRoomInfo && role === 'staff' && 'setShowBookingModal' in props && (
                 <button
-                onClick={() => setShowBookingModal(true)}
+                onClick={() => props.setShowBookingModal(true)}
                 className="px-3 py-1.5 text-sm bg-gradient-to-r from-red-500 to-orange-400 text-white rounded-lg hover:from-red-600 hover:to-orange-500 transition-colors flex items-center gap-2"
                 >
                 <Plus className="w-4 h-4" />

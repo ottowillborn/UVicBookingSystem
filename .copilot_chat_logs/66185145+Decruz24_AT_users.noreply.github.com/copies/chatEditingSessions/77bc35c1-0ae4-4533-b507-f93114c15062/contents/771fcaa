@@ -1,0 +1,22 @@
+import { Test, TestingModule } from '@nestjs/testing';
+import { ApiService } from './api.service';
+import { PG_POOL } from '../db-access/db-access.module';
+
+describe('ApiService', () => {
+  let service: ApiService;
+
+  beforeEach(async () => {
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        ApiService,
+        { provide: PG_POOL, useValue: { query: jest.fn() } },
+      ],
+    }).compile();
+
+    service = module.get<ApiService>(ApiService);
+  });
+
+  it('should be defined', () => {
+    expect(service).toBeDefined();
+  });
+});

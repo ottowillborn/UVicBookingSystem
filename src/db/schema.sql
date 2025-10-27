@@ -41,7 +41,8 @@ CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     user_email TEXT UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL,
-    user_permission USER_PERMS NOT NULL
+    user_permission USER_PERMS NOT NULL,
+    api_key Text UNIQUE DEFAULT NULL
 );
 
 -- See Prompt 2.1 in docs/prompts.md

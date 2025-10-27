@@ -35,9 +35,16 @@ export const StaffHome: React.FC = () => {
 
       <button
         onClick={() => navigate('/booking-history')}
-        style={buttonStyle('#10b981', '#34d399')}
+        style={buttonStyle('#ea70e0', '#f08fe8')}
       >
         View Booking History
+      </button>
+
+      <button
+        onClick={() => navigate('/api-access')}
+        style={buttonStyle('#10b981', '#34d399')}
+      >
+        API Access
       </button>
 
       <button onClick={handleLogout} style={buttonStyle('#ef4444', '#f59e42')}>

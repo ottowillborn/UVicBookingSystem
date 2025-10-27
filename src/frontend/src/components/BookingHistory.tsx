@@ -101,10 +101,6 @@ export default function BookingHistory() {
             roomsError={null}
             bookingsLoading={bookingsLoading}
             bookingsError={bookingsError}
-            panelBookings={panelBookings}
-            showMyBookings={showMyBookings}
-            setShowMyBookings={setShowMyBookings}
-            setShowBookingModal={setShowBookingModal}
             handleLogout={handleLogout}
             setClock={false}
         />

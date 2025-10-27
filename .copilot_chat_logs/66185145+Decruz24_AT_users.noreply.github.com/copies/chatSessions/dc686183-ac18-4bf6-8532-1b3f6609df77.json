@@ -1,0 +1,287 @@
+{
+  "version": 3,
+  "requesterUsername": "Decruz24",
+  "requesterAvatarIconUri": {
+    "$mid": 1,
+    "path": "/u/66185145",
+    "scheme": "https",
+    "authority": "avatars.githubusercontent.com",
+    "query": "v=4"
+  },
+  "responderUsername": "GitHub Copilot",
+  "responderAvatarIconUri": {
+    "id": "copilot"
+  },
+  "initialLocation": "editor",
+  "requests": [
+    {
+      "requestId": "request_e40c6430-9949-43f6-aa0a-9d3bd57e0fee",
+      "message": {
+        "parts": [
+          {
+            "range": {
+              "start": 0,
+              "endExclusive": 4
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 5
+            },
+            "command": {
+              "name": "fix",
+              "description": "Propose a fix for the problems in the selected code",
+              "disambiguation": [
+                {
+                  "category": "fix",
+                  "description": "Propose a fix for the problems in the selected code",
+                  "examples": [
+                    "There is a problem in this code. Rewrite the code to show it with the bug fixed."
+                  ]
+                }
+              ]
+            },
+            "kind": "subcommand"
+          },
+          {
+            "range": {
+              "start": 4,
+              "endExclusive": 98
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 5,
+              "endLineNumber": 1,
+              "endColumn": 99
+            },
+            "text": " A function whose declared type is neither 'undefined', 'void', nor 'any' must return a value.",
+            "kind": "text"
+          }
+        ],
+        "text": "/fix A function whose declared type is neither 'undefined', 'void', nor 'any' must return a value."
+      },
+      "variableData": {
+        "variables": []
+      },
+      "response": [
+        {
+          "value": "Add a return value by implementing the function to generate and return an API key (and import crypto to create a secure random key).\n\n",
+          "supportThemeIcons": false,
+          "supportHtml": false,
+          "baseUri": {
+            "$mid": 1,
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/",
+            "scheme": "file"
+          }
+        },
+        {
+          "kind": "progressMessage",
+          "content": {
+            "value": "Generating edits...",
+            "uris": {}
+          }
+        },
+        {
+          "kind": "textEditGroup",
+          "uri": {
+            "$mid": 1,
+            "fsPath": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/backend/src/api/api.service.ts",
+            "external": "file:///Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/backend/src/api/api.service.ts",
+            "path": "/Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/backend/src/api/api.service.ts",
+            "scheme": "file"
+          },
+          "edits": [
+            [
+              {
+                "text": "import { Injectable, Logger } from '@nestjs/common';\nimport { randomBytes } from 'crypto';\n\n@Injectable()\nexport class ApiService {\n\n    private readonly logger = new Logger(ApiService.name);\n\n    async generateApiKey(userId: string): Promise<{ apiKey: string }> {\n        // Generate a secure 32-byte API key (hex-encoded)\n        const apiKey = randomBytes(32).toString('hex');\n        this.logger.log(`Generated API key for user ${userId}`);\n        return { apiKey };\n    }\n}\n",
+                "range": {
+                  "startLineNumber": 1,
+                  "startColumn": 1,
+                  "endLineNumber": 10,
+                  "endColumn": 1
+                }
+              }
+            ]
+          ],
+          "state": {
+            "sha1": "3acfdfbe062b9152ed30b633b43ebd2e72f400d9",
+            "applied": 1
+          }
+        }
+      ],
+      "responseId": "response_94a679bc-4110-4524-99c1-730d14957ca3",
+      "result": {
+        "timings": {
+          "firstProgress": 13224,
+          "totalElapsed": 17952
+        },
+        "metadata": {
+          "codeBlocks": [],
+          "toolCallRounds": [
+            {
+              "response": "Add a return value by implementing the function to generate and return an API key (and import crypto to create a secure random key).\n\n---FILEPATH /Users/dougcruz/Desktop/School/Fall2025/SENG350/project/group_7_proj/src/backend/src/api/api.service.ts\n---FIND\n```typescript\nimport { Injectable, Logger } from '@nestjs/common';\n\n@Injectable()\nexport class ApiService {\n\n    private readonly logger = new Logger(ApiService.name);\n\n    async generateApiKey(userId: string): Promise<{ apiKey: string }> {\n}\n```\n---REPLACE\n```typescript\nimport { Injectable, Logger } from '@nestjs/common';\nimport { randomBytes } from 'crypto';\n\n@Injectable()\nexport class ApiService {\n\n    private readonly logger = new Logger(ApiService.name);\n\n    async generateApiKey(userId: string): Promise<{ apiKey: string }> {\n        // Generate a secure 32-byte API key (hex-encoded)\n        const apiKey = randomBytes(32).toString('hex');\n        this.logger.log(`Generated API key for user ${userId}`);\n        return { apiKey };\n    }\n}\n```\n---COMPLETE",
+              "toolCalls": [],
+              "toolInputRetry": 0,
+              "id": "2ed50e93-7afd-4662-a283-ecb15750d0cb",
+              "statefulMarker": "xTz3IhcHcpTrxI3bL2bN6B8opq7kaTNLClyGWi+M2szvndW+yL42YBqVZsrZxey+GfRMfcVZZPaDEB9WZYfLvoRotnCetvanHwaTk6XSH09kvq7+9XabSjwNrC7RedoXlkEU1XU7F5gxTitNHbmwoxdYY3YDVB5rPU934fStbyvd7rCVYsUQcz0MVDKTI45drtgIPcLi25I49BkrMqgIw4mnwzjU2zGBX8HUl1P4PMa5hVRIuJf7IeHECjWrjdFULQQvcOFx9OzYScsdF6ODmer5IM1jByktU3bSgGBH5rXbSL7GaHJ/emVALg8ki5toexLyxgqW7DPGtamGosqAKSYXrIQcXpJiVKKR0f/Kyh6wJB+mALI/TviCpAU+rzc/SoOi3k/C8mCqZxxaHKWWZAxTgbqf",
+              "thinking": {
+                "id": "uxK/MHJ3ui7U/ioll8ot0t01qiH/4tHyX989Mi5Q6OlJmientSd/Mi9L4ILDC/SVLIKSRBMfYVpPEP9q4QzSGdmZvQiuGTi8Nt983x8ruIhK1T6CILMfwvYV7Z16+Cxu5IUufxmCbDfBu55yClZ4Lwn4kMK8cH9xGH4Jx1cvh7mgqbWqQmlt4cevE8pCv1cNTQgMcr1pk/U69jSyM+Re6ytjz3M+SegLy5IjseRXSmf0ivLQ7iNlwkcaUW5sUdD/iGRPdYKTyt1S1RuK20VyTBNMs+15IL9mqbDvN7ljM1QXcvLH/OfBpDDddKjuccwvhTBdqjBPoMcVnEzReafWeNDldVoIo+2NDbtKBh59ktPkkuqYTbt8hoalHE7t29fds9px8/Q+Oa6b2L/OCyviJK245w==",
+                "text": [],
+                "encrypted": "i7Ap6MNAtPlq6bzlsnkSpdGQxZTuf2UMlbZ3WQDFx1UUj6DS1oDb+4pocAzE43UZKVIWd5idBx5j+N8ykffFlzVz/0xYepFP9ABQHLWWSKEzOgd789nLjzY7iyc4FgcxQrQan2wNnZ0PUXcLKUvGNCurzlngXeNfVs0rCYD+ptm1EcsEkKpkS+q/EOedAs9GLHxSfFFqKdwTskjmrCI/6Qc3yPI5COodxw+3MrO2Fu0T36DR2K7Js/uAGlbKPFVtgPDR1G6o6wCYeSBs023PhsYFdgWJfg6NWwwYtfU/iKEAo+GrkNTOmI3h9UwJZvPNkqP8p2ERy6qGmhfSXiVvtebR66SAqdKjK2WZt3U2YPlwd+lLcjy8K1YXcGcC5V8jIh1YG9NiMJbDeajazQKXEX7RJ6fXbtETiegImmMVGKp57MZXMgrUeyJeiNhpGCBB5f9yqgU6gQwV8cwBVVkYZa2TGKFkadXz6DpE83IapX0pmXJpFMm9MfiE88qOPewiwfJVXP+kH9oBZZmqJF3YMB4gbdFCNPT+LeET6sMq3/xpl3txqY9Lv6CUKApQjOw3CLSsZFsXqtt06ey1TBEt3m2jXqT3zL7GqMRpTdOHTgWWt1wkPauwXdio26EIg9YHUqbwW1/SetBVM/LVTguIISgI8+hdhZ3tfnyL2PecwFsxjpYvqqkQPT8LT95c488UlGMCV7j60nMP4bvXVivMbChhBno4xC2uk/OC8iNeCXoVStaHKOQzNZhFin6rXuFhVWXW2i1OcQnDPM100rnx5v+JvX0CkCiu0eoYy5Supl8ieKLb3RYWY/adyB9Y/R1JOYPWXrnyhJiLzkuvLXzfBSEfNWgy29O7wi/85IAJDkftOJi/yQ9rRuVXrjnVsfV7Y/rIvl9bluY9Wt93/cx+nphh+9cu6Ze12J5DY+KbK3X7aU/W9JRocQBIi3u4wfepywVmQWoYhLnwXS2/yBezl9wGyjGwjEj6El8LJoDQJUU1g4WLWZECq5JFY4aliV28fYPADf3gkUYsWsqNmiiqXaj0rPl1yGV8duTOcxpH5FLYbCHaPiSgNbt4PsjbgaS2slo29id1XVWlzj5vbv+SuI0FZXBvtzD2ANllesW+yyZLDY+tCiTUGzw10ozTn/vjsY6RvBQROMYVR2TrXbObyN4Tx5jNGoqcCkLRi1VbgIXwjJ9GD19SkxbFRmOuzIHKCbiytekxIdVFqKCsgl4awcQrh6dDxq/iJPNY1TTeY5clr6Yw0SFp0XE4O820EE1CqVCvbBL30Et9K6X7R20FLFsXgTefqMa11Myd3cB1YuhSqKDoLYgo4xbxcuBelvoTFnR8TuEKAEZKWMHftVmObiB/xaovahBs14wDE0DkZFkKl7HpWrqL9vD4P3BYRB8iCYRkb0uW5VN84x0s3AoTcdFoMyh9LuCmX2FCYo8Uccqnjq1ANVfhPwo550VE5SYpLfVCYKnI8KfKgEFlfih9esrjLN7UrBmAQPSPau4m2eL6vwdnnJRSTcds5NzRRuMCWLnpJoUUbRisnIIk8h0Ei/tafSbB+4pglTX6PRhEWtrAIEvDE6ET7ytA1q4Bg2fxRoSbmb34qpXTpD7eEr7sRx19iAN9GACTgOQmgYP0PQm4WZ+XbU0GonbKySlpkNeuhpUvirkcdIAhGgHSeYs8znCgDgJ/I2d06jnwZ6Zl2budmZmZQ/+17RoJKsxst81Ygi0NBNYP7Ofr20JO3+3Kt1GUiT714/QqLT2mJDRJLX3H80OcuK41eSIl4ai9U9OUP5cN8EhsaMdutvht+MN840J2uAzcNQabA5AgtxvCv9csiKQCUJMliiuDXtrdDcN5ULQzltKBSe2G40/CCKKNHmafL5+DwRay2ULNmPHCSmk7sGti7iOrbitk3LeQ7pS1Thjy4iYYQ049A1pNnZwD7BKT4hAVPZRUav8eXrPg/3pQVB66EhbL0dMfdqOqLNISNLo1GO7Xf5UXLjIwPpMYnh7sRk39pMWMMjx9PBqnxCn6FJYB207SbgXz57q2F/5oFEZq3mHYIRhhv7W3xXFdlKeXZXV4SiE6KB5WKA6VKctVHBgGNiO0FHw9BapVMnSB/hkxBSVyTnKY1M2r2Zaakj6lqKEFsOdbGipNc5HCgx2NIZ0Wgukerx463rPHNK/vPKLk1Z6gIDMNwblCw+e3NyWQPwcZNQ2kYwlqjn5EODuYFcLH1t3PGsjOvvbSwHyRddMgnuFnk6pn5zGLZ+9Hx4n74wasECPZaaOIMeNrg2IjMUCoO+gjKo1JifrgfIbedBRRCjAVkao2mdjeCz+fg8ckLPpT5ojfrhvTl0sChNu/GksLAqG7fe6THdkfuUNYrSRHZJWfd4RcEDnaUDXtFP7p3Z4m/5W9NhszKCO4TnQeKL6ZKLH9jOwTnWbIPdeCW71/sQZfhMLIVqLEBU4INrDLV02koTLLaRgx5i2kEA+ZGj91US0A93qTrZlRtCVSVK8wFvWKL+AYiLsd74ZqWmgoZLkNs7Efs1LgGs9vdXWEikcHDWJJjMkVOfr8tUxwP94Bnn4w85uLp5WfhCHaMY5ZLmtghMGgHJ6r5hnVS4lkqPwxUSeu/xuuQf+APTVaBvXtybyucgQMvZWm3kdr1/O7FUblg8zd1nAsF6TEGFCRlrhnucImOsmHn8fjYMTMVslagL01WBKLznEk66P8vmb+uQKbK0Rjn1D5xqWWH51yMY7/q7GM7cGnGwSaV3ISBdpMxQZDwBkovOpMInajzRARLwAJmPyQmYiKzk3pOghuE9Wrhj13yv4Qoa6dD7wRayMwdiRIzCajJcvlUWo51imYgLs0yNwnZrtgY3KElbHSbVFoRpFm5Bvfw34xckxAg+CYrEPE6Hiaz7TD2vJzKGE0IB3uoDZ+1oLjkLDyGfYVTAFvqLD6+aQe/rhaQTVsqjmwmF578VmM34tDgPuRiEe8yY5CJf8uy+T0ZVyHpycyJ7ZjC0B8Ff0WEaMqplD23+u/kl5KpKIUTaXaMYQdE/zgZmxfEkhbaWspn1WEYNlNlaVTHvnhXfrYoT/3TdPhoM4v/9U651vkn9J8FCYrvxWubDBBLQYAM8twy2/Wfj2sxWFw6o+YS408BvG6LhkWf2lcWzUFEHqMcsJiCfqkv8qTS0+RvnYLBfmAt8acpjCnx74h9WMLq+MAVG+jenbS5slc7iIeWpKBVhbazVoEO/H9EYWgCbkP8TAy5vXmJXV5iMOCu2kdRyfe2eJPIBlF/BhXwCuPKzaRjB+s57bJiWSaA4gcZQeuXSt9cReiLrjhD4fkq8YA68VBN2ig6kGXZWXERkqtYZJrZNnNj6l+vf7sf0SOiNexfyiugfmCHXtqt0J2e4k7zPyTisamaQ7VqK+cX2Lz3Iy8fD52LhC4Lfn+t1fnKQT0B73Yf6koGhpLGI1m4Dtj+PoLhWH4Mx3+3SQduHpRFqjnbCPZLHAgYvpsBze+U9BiSW/rh2Dl1G7VOxFbOGZ3XMXd1jr3TVIjRU6h4zjgp2Vg5T3RRhkN1YJvOzO0OWMGJ09tBwPT6vCovBXiesC7+/EV02W4uz6e2AgUIqxizXLMRU7GXpfMdH/1Hfh4Q2IXgImQsmzK8La+KG1xbzmVA+cWWnAPiECl+S5rd02SuvDTB/6s0m7jsP9/MtreWuTKAnMAs/XEmjmlfty39xcAapVjKd4Mgq9Jk5jXRQIkL6JtB8+FzbVhg7G5zxXqFwG5409DThccwRwQC8rco2S9obfuZ/F8XAP4J/wdkPo89yHEqsyHgzj/6j0lemseiLxrN+Q7uqSBu2SBWj55+gRf9a+LJhLxggDRLJHS6Fm6Z82qHX2XBcXNnkqB/aXMfpqKDa8DdSvlDFMjXBzhBYGZINY90hxpluTKKbVkdNIVFa0cDRauSCHJJtZosXLm858GEOERKW2xwHb3+KYrPfVUSy9UNwUG9YSgRweDFTE7x3aiXudd6B+pENT22Pgu9wZwf3YfKy0Pi7boVyU3AhPuKqcM+GA7tHe40RkHwenLH+GIwNU+eVN9tgfCHGrvQpIJbiEtfHG/73m8/qGBmFyXuOPf9vpJo7AxaTM5focg+fLCe2rLukFi6CSE36XJskIS+deklrwwxoBx3ZYyOq6Nbq+V6kXbyyDG+FASsLdanOVJj7+NoegjD/mec44P2l9WkyBvhLcbmwch0ehhjBNGTlasmPe1AEl6hsvqQM4YeNCdpY/c6f7uzXfOJ5DgNzxSSb9ADUhUjGN4xittMS2RlQJk/uCacdPJzKO3yhecvxGJ+MXdVocxBKo/UcP06XEOqrYUya5Vyi0UwiYjlsEN46svvE8W1Dj3fhO5zA3WvsMIN7v/MQemZodKA1J9kLKEXkHtkxqVl6Aao6aFapnfjX8CVjuJJZA3fj57rPXCPIKE9db/jU+W/4aZfhGKZPw60/qX8SM3aVGq4isl6uoiEe3nUQs6391RQfLS9n90axIZ4zxao34WIo/2F8xoelvgFJBNNnkZqq8bO28YPPSlTvD3tTfeUrtsB7z8DV8xZWULqlaUYv5szO6NTGOfXXIH6C9W1w2JOr8Y4IFH7wdNCWJgs/4Nsn1DIQhX+OGlQx/C3ps2YyTAyrdjFsVrPG/2YcGFrEABE9OBu4XeE7gGXJ7PVYvcMVmZCOXP6/2rpeJY5IYm/1qVTDRMSC7/RmT2dNMvtNBU94uVmbGrUPnSYpGCQaf3wQ1XL6JpFbsV1Yzq5gKOPoOLgHaOpgRMqIPsWPrBJg7fG03MKra0udY4li96KHCGk8rdlRueQXbAF+pmKg6ECMJW7UvdrE6a0b3WRaA4vbB65GUd/uh5NDd3GND5FXo431999CmZSgIXEUasdhl6c9Sfop8F1jYEi4ixVtgzjxWkUZIG5yxjCD+22zR7AXj8ZaJ1b+NuAPwI/5nr/209dPTdO/2kCkC9c5Blg7wgZ9+HWP1kMmmEF9CpTfX0A/DBC5hz1OacMOY0NfrFAnAXFqdM12QgL5k3mwr6zJkJSZl7IesQ3zxJ6EX2CMoWr3xRq5Ce4ltdElzACUjtvHB5KZeLkBj/5s5MUCtjuixTTXg/PvzIOh5WZgpOACeJz/lPMCGNM/y3oNIeV3WZibQZMj89N04Jn1sgWB39SdneaM0JtLS4dIMnEb1MvkOSVhI56rkLj4aOkHFVigN2sjalNyixCsosQCFibDtWWxIeg5RLE3Q/v0401pCnjH3ckjm21rGJ7jnIfL/vxhp3izvMNHWVITmPyfJg+aajVGXo0T/RjD0yDAbEeYcGzZz0OmpVbRzEILS8YKCr0nwjxBrwJp2Z78xmwCHR/2QPExhY58cWPrSAx5ht1jC8LJOj/ZU/rlhbZOJ7HqfsEGparWK1WAWhr9axMRJFWGwzxTr5gswoIG/KjWRvrcUJnVkfIHO6yOHqBLOcKRROZQ8tjAodlZrWDf3ZFtg1TToE1QCmX6ZNLttUh5MjwZDhzsyNwLsepsZU8EzuG+3cBHFMvYLhBwPzELUrVVRnSEDWOKOesxofChYxFkjQtPIjmIbKzhXPkcV5XRzEf+H9rPtcnuBZujo2sJmC1qvQKl/eQs1UEVjqRMY6QoUXSDvq8aXhxKjTKy0m1nKilr38652Akm3pftqRcRowq0/IrBCClB+Ird6wdfkL94jnu6ycdkxGHwl5yuWmsprByBvAq1vpQleQOpl5rc89JA6bIq0ULTWmIaM64AUrjxEimO3Pm52Xz9h7fN5B9LQqaTkby5V7dxmO1Rl002I0Rs758IQnB1QHHBKHXxVir9LNcT35qxlib8j+lp0znYVgCZkNl3n4hkp+h9+/yM3Mcrz/DLflgm2RLK+OY2HRDSL8C0hzjBtl9Rbx65LKcmcEygD/cB5jB07SNV8ZonEapikRVOk3XmpcI53G6ie2gp9x3kjvtIuXvQNMCTn+ICYcHF+DvTitkiHxVG8TnZ6WL7yinre3z2396VF95E+Z1FqS9juOZ+NaI6wOazl44D1KOqVWn4OFFfkNGEyTDzEQECThCkWLXKsbTWY+slX4tHmaG4mGCcG+7MptdL2kyCB8puIDi9148xamAHu/9pRVOwXGNUVa29mTXkR4JMnIgWu/NrOiq3O7OWuPW3JdP3k7fHtlFXPiJzwoRtgaxUWyoiL01un5wYQ1sY/W4S09FP8R7ThCr/DDTqd2KGyj3CkdWLGWO5tzZhRpGGwq9pMYNmqGlvg36eyG6aCoB7+p00xWCfupckPKcZc25O54CEn19jL4HNSP+Nyb4ObW6lPOT+tLLOY0NioTv3vuPogQuGC5S6aoL+KVjJNftHqVFLCbra4ALGPvhz0H0/AAramDNWFlKaJy4D8htORbFmoV",
+                "tokens": 512
+              }
+            }
+          ],
+          "modelMessageId": "af5dc1ae-a163-4ae4-b827-ca2ce89d0a05",
+          "responseId": "c402bdd2-ad73-4176-9c6f-b8645d52a5c1",
+          "sessionId": "6f901749-fb0c-42c9-a191-a90c566f8fdf",
+          "agentId": "github.copilot.editor",
+          "command": "fix"
+        },
+        "details": "GPT-5 mini • 0x"
+      },
+      "followups": [],
+      "isCanceled": false,
+      "agent": {
+        "extensionId": {
+          "value": "GitHub.copilot-chat",
+          "_lower": "github.copilot-chat"
+        },
+        "extensionVersion": "0.32.3",
+        "publisherDisplayName": "GitHub",
+        "extensionPublisherId": "GitHub",
+        "extensionDisplayName": "GitHub Copilot Chat",
+        "id": "github.copilot.editor",
+        "description": "Ask or edit in context",
+        "when": "!config.inlineChat.enableV2 && !config.github.copilot.chat.advanced.inlineChat2",
+        "metadata": {
+          "themeIcon": {
+            "id": "copilot"
+          },
+          "hasFollowups": false,
+          "supportIssueReporting": false
+        },
+        "name": "Copilot",
+        "fullName": "GitHub Copilot",
+        "isDefault": true,
+        "locations": [
+          "editor"
+        ],
+        "modes": [
+          "ask"
+        ],
+        "slashCommands": [
+          {
+            "name": "generate",
+            "description": "Generate new code",
+            "disambiguation": [
+              {
+                "category": "generate",
+                "description": "Generate new code",
+                "examples": [
+                  "Add a function that returns the sum of two numbers"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "edit",
+            "description": "Edit the selected code in your active editor",
+            "disambiguation": [
+              {
+                "category": "edit",
+                "description": "Make changes to existing code",
+                "examples": [
+                  "Change this method to use async/await"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "doc",
+            "description": "Add documentation comment for this symbol",
+            "disambiguation": [
+              {
+                "category": "doc",
+                "description": "Add documentation comment for this symbol",
+                "examples": [
+                  "Add jsdoc to this method"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "fix",
+            "description": "Propose a fix for the problems in the selected code",
+            "disambiguation": [
+              {
+                "category": "fix",
+                "description": "Propose a fix for the problems in the selected code",
+                "examples": [
+                  "There is a problem in this code. Rewrite the code to show it with the bug fixed."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "explain",
+            "description": "Explain how the code in your active editor works",
+            "disambiguation": [
+              {
+                "category": "explain",
+                "description": "Explain how the code in your active editor works",
+                "examples": [
+                  "Write an explanation for the code above as paragraphs of text."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "tests",
+            "description": "Generate unit tests for the selected code",
+            "disambiguation": [
+              {
+                "category": "tests",
+                "description": "Generate unit tests for the selected code. The user does not want to fix their existing tests.",
+                "examples": [
+                  "Write a set of detailed unit test functions for the code above."
+                ]
+              }
+            ]
+          }
+        ],
+        "disambiguation": [
+          {
+            "category": "unknown",
+            "description": "Intent of this command is unclear or is not related to information technologies",
+            "examples": [
+              "Add a dog to this comment."
+            ]
+          }
+        ]
+      },
+      "slashCommand": {
+        "name": "fix",
+        "description": "Propose a fix for the problems in the selected code",
+        "disambiguation": [
+          {
+            "category": "fix",
+            "description": "Propose a fix for the problems in the selected code",
+            "examples": [
+              "There is a problem in this code. Rewrite the code to show it with the bug fixed."
+            ]
+          }
+        ]
+      },
+      "contentReferences": [],
+      "codeCitations": [],
+      "timestamp": 1761579084458,
+      "modelId": "copilot/gpt-5-mini"
+    }
+  ],
+  "sessionId": "dc686183-ac18-4bf6-8532-1b3f6609df77",
+  "creationDate": 1761579084405,
+  "isImported": false,
+  "lastMessageDate": 1761579084458
+}
