@@ -7,9 +7,11 @@ import { DbAccessModule } from './db-access/db-access.module';
 import { RoomsModule } from './rooms/rooms.module';
 import { BookingsModule } from './bookings/bookings.module';
 import { DbPopulateModule } from './data/db-populate.module';
+import { ApiModule } from './api/api.module';
+import { LogsModule } from './logs/logs.module';
 
 @Module({
-  imports: [UsersModule, AuthModule, DbAccessModule, RoomsModule, BookingsModule, DbPopulateModule],
+  imports: [UsersModule, AuthModule, DbAccessModule, RoomsModule, BookingsModule, DbPopulateModule, ApiModule, LogsModule],
   controllers: [AppController],
   providers: [AppService],
 })

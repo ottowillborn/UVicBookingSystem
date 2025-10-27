@@ -63,9 +63,10 @@ function GenerateApiKeyWidget() {
     const [reveal, setReveal] = useState(false);
     const [hasExisting, setHasExisting] = useState<boolean | null>(null);
 
-    const GENERATE_ENDPOINT = '/api-keys/generate'; // adjust if backend differs
-    const STATUS_ENDPOINT = '/api-keys/status';     // should return { hasKey: boolean }
-    const REVOKE_ENDPOINT = '/api-keys';            // DELETE to revoke current key
+    // Backend routes (generated in ApiController)
+    const GENERATE_ENDPOINT = '/api/generate-key'; // POST
+    const STATUS_ENDPOINT = '/api/status';         // GET (placeholder until implemented)
+    const REVOKE_ENDPOINT = '/api/revoke-key';     // DELETE (placeholder until implemented)
 
     useEffect(() => {
         (async () => {
