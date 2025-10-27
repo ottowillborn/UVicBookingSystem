@@ -1,0 +1,45 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { PageHeader } from "./PageHeader";
+import { decodeClaims } from '../lib/auth';  
+
+type Role = 'staff' | 'registrar' | 'admin';
+
+const [selectedDate, setSelectedDate] = useState<string>("");
+const [bookingsLoading, setBookingsLoading] = useState(false);
+const [bookingsError, setBookingsError] = useState<string | null>(null);
+
+const handleLogout = () => {
+        localStorage.removeItem('access_token');
+        window.location.replace('/');
+    };
+
+export default function APIAccessPage() {
+
+    // who am i
+    const claims = useMemo(() => decodeClaims(localStorage.getItem('access_token')), []);
+    const role = (claims?.permission as Role) || 'staff';
+
+    // Start a empty state variable to hold all bookings
+    const [selectedDate, setSelectedDate] = useState<string>("");
+const [bookingsLoading, setBookingsLoading] = useState(false);
+const [bookingsError, setBookingsError] = useState<string | null>(null);
+
+    return (
+        <div className="min-h-screen bg-gray-50">
+            {/* Header */}
+            <PageHeader
+                role={role}
+                title="Booking History"
+                selectedDate={selectedDate}
+                setSelectedDate={setSelectedDate}
+                showRoomInfo={false}
+                roomsLoading={false}
+                roomsError={null}
+                bookingsLoading={bookingsLoading}
+                bookingsError={bookingsError}
+                handleLogout={handleLogout}
+                setClock={false}
+            />
+        </div>
+    );
+}

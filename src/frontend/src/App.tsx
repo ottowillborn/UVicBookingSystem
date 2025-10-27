@@ -9,6 +9,7 @@ import BookingHistory from './components/BookingHistory';
 import { decodeClaims } from './lib/auth';
 import AdminBookingView from './components/AdminBookingView';
 import AuditTrailView from './components/AuditTrailView';
+import APIAccessPage from './components/APIAccess';
 
 function RoleLanding() {
   const token = localStorage.getItem('access_token');
@@ -36,6 +37,7 @@ function App() {
         <Route path="/bookings/staff" element={<StaffHome />} />
         <Route path="/room-booking-home" element={<RoomBookingHome />} />
         <Route path="/booking-history" element={<BookingHistory />} />
+        <Route path="/api-access" element={<APIAccessPage />} />
       </Routes>
     </Router>
   );

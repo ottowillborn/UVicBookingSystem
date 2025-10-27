@@ -23,6 +23,13 @@ function timeStringToDate(timeStr: string) {
   return now;
 }
 
+function ymdToDate(ymd?: string) {
+  if (!ymd) return new Date();
+  const [y, m, d] = ymd.split("-").map(Number);
+  // Construct in local time to avoid timezone shifting of bare YYYY-MM-DD
+  return new Date(y, (m || 1) - 1, d || 1);
+}
+
 
 
 // const TIME_SLOTS = [
@@ -52,11 +59,6 @@ export function BookingListView<T extends { id: string; day?: string; active?: b
   // Modal variables
   const { showError, ErrorModal } = useErrorModal();
   const { showConfirm, ConfirmModal } = useConfirmModal();  
-  // const [editingBooking, setEditingBooking] = useState<Booking | null>(null);
-  // Room Variables
-  // const [rooms, setRooms] = useState<Room[]>([]);
-  // const [roomsLoading, setRoomsLoading] = useState(false);
-  // const [roomsError, setRoomsError] = useState<string | null>(null);
 
   const handleDeleteBooking = async (id: string) => {
     showConfirm(
@@ -86,45 +88,6 @@ export function BookingListView<T extends { id: string; day?: string; active?: b
     day: 'numeric',              // "3"
     year: 'numeric',             // "2025"
   });
-
-  // const handleUpdateBooking = async () => {
-  //     if (!editingBooking) return;
-  //     try {
-  //       await api.put(`/bookings/${editingBooking.id}`, {
-  //         day: selectedDate,
-  //         start_time: editingBooking.start_time,
-  //         end_time: editingBooking.end_time,
-  //         title: editingBooking.title,
-  //         room_id: Number(editingBooking.room_id),
-  //         id: Number(editingBooking.user_id),
-  //         active: editingBooking.active,
-  //       });
-  
-  //       await refetchBookingsForDay();
-  //       setEditingBooking(null);
-  //     } catch (e: any) {
-  //       console.error('Update booking failed:', e?.response?.data || e);
-  //       showError('Failed to update booking', "Update error");
-  //     }
-  //   };
-
-  // Get room data
-  // useEffect(() => {
-  //   let ignore = false;
-  //   (async () => {
-  //     setRoomsLoading(true);
-  //     setRoomsError(null);
-  //     try {
-  //       const { data } = await api.get<Room[]>('/rooms');
-  //       if (!ignore) setRooms(data);
-  //     } catch (e: any) {
-  //       if (!ignore) setRoomsError(e?.response?.data?.message ?? 'Failed to load rooms');
-  //     } finally {
-  //       if (!ignore) setRoomsLoading(false);
-  //     }
-  //   })();
-  //   return () => { ignore = true; };
-  // }, [fetchRooms]);
   
   // Get Bookings data
   useEffect(() => {
@@ -162,16 +125,6 @@ export function BookingListView<T extends { id: string; day?: string; active?: b
         {/* Modals */}
         {ErrorModal}
         {ConfirmModal}
-        {/* {editingBooking && (
-          <EditBookingModal
-            editingBooking={editingBooking}
-            rooms={rooms}
-            TIME_SLOTS={TIME_SLOTS}
-            onClose={() => setEditingBooking(null)}
-            onUpdate={handleUpdateBooking}
-            setEditingBooking={setEditingBooking}
-          />
-        )} */}
         {/* Date Filter Bar */}
         <div className="flex items-center gap-4 mb-4 bg-white p-4 rounded-lg shadow-sm border border-gray-200">
           <Calendar className="w-5 h-5 text-gray-500" />
@@ -272,7 +225,7 @@ export function BookingListView<T extends { id: string; day?: string; active?: b
                   <p className="text-sm text-gray-600 flex flex-wrap items-center gap-x-4 gap-y-1">
                   <span className="flex items-center gap-1">
                     <Calendar className="w-3 h-3" />
-                    {dateFmt.format(new Date)}
+                    {dateFmt.format(ymdToDate((booking as any).day))}
                   </span>
                   <span className="flex items-center gap-1">
                     <Clock className="w-3 h-3" />
